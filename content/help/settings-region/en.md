@@ -18,7 +18,7 @@ steps:
     android:
       image: ./assets/en/android/2.webp
     ios:
-      text: "In iPhone Settings, tap “Apps”, then “Intake” and “Language”, and choose a language. Intake then restarts in it."
+      text: "Tap “Language” to open iPhone Settings, then choose a language under Apps > Intake. Intake restarts in it."
   - text: "Under “Measurements”, set “Metric” or “Imperial”."
     android:
       text: "Under “Measurements”, choose “Metric” or “Imperial”."
@@ -34,6 +34,6 @@ steps:
       image: ./assets/en/ios/4.webp
 ---
 
-Intake comes in English, German, Spanish, French, Portuguese, Italian, Dutch and Japanese. The language applies to the whole app, whatever language your phone uses. On iPhone, widgets and the Apple Watch follow it too.
+Intake comes in English, German, Spanish, French, Portuguese, Italian, Dutch and Japanese. The language applies to the whole app, independent of the language your phone uses. On iPhone, widgets follow it too.
 
 The search treats products from the extra countries like products from your own. That helps if you live near a border.
