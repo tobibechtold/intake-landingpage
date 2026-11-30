@@ -18,7 +18,7 @@ steps:
     android:
       image: ./assets/de/android/2.webp
     ios:
-      image: ./assets/de/ios/2.webp
+      text: "Öffne die Einstellungen-App des iPhone, tippe auf „Apps“, dann auf „Intake“ und auf „Sprache“ und wähle eine Sprache. Intake startet danach in dieser Sprache neu."
   - text: "Stell unter „Maßeinheiten“ „Metrisch“ oder „Imperial“ ein."
     android:
       text: "Unter „Maßeinheiten“ wählst du „Metrisch“ oder „Imperial“."
