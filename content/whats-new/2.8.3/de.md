@@ -34,6 +34,12 @@ highlights:
 - **Portionen im dunklen Modus.** Die ausgewählte Portion ist im dunklen Modus jetzt gut zu erkennen.
 - **Aktivität wie in Apple Health.** Aktivität über Mitternacht zählt anteilig für beide Tage, wie in der Health-App, und das Widget zeigt immer den heutigen Tag.
 
+### Android
+
+- **Gekocht bleibt gekocht.** Gekochter Reis, Nudeln und andere gekochte Grundnahrungsmittel springen später nicht mehr auf die Kalorien im Rohzustand.
+- **Große Schrift beim Hinzufügen.** Bei großer Schrift sind beide Optionen über dem Lebensmittelformular gleich hoch.
+- **Vorschau des Wasser-Widgets.** Das Wasser-Widget zeigt wieder seine Vorschau, wenn du es zum Startbildschirm hinzufügst.
+
 Das komplette Changelog findest du wie immer [hier](https://featurevoting.tobibechtold.dev/app/intake/changelog).
 
 Vielen Dank, dass du Intake nutzt.

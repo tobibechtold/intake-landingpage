@@ -34,6 +34,12 @@ highlights:
 - **Servings in dark mode.** The selected serving now stands out clearly in dark mode.
 - **Activity matches Apple Health.** Activity that runs past midnight counts on each day, like in the Health app, and the widget always shows today.
 
+### Android
+
+- **Cooked stays cooked.** Cooked rice, pasta and other cooked staples no longer switch to their raw calories later on.
+- **Large text when adding food.** With large text, both options above the food form keep the same height.
+- **Water widget preview.** The water widget shows its preview again when you add it to your home screen.
+
 As always, the full changelog is [here](https://featurevoting.tobibechtold.dev/app/intake/changelog).
 
 Thank you for using Intake.
