@@ -19,6 +19,7 @@ steps:
       image: ./assets/en/android/2.webp
     ios:
       text: "Tap “Language” to open iPhone Settings, then choose a language under Apps > Intake. Intake restarts in it."
+      image: ./assets/en/ios/2.webp
   - text: "Under “Measurements”, set “Metric” or “Imperial”."
     android:
       text: "Under “Measurements”, choose “Metric” or “Imperial”."
