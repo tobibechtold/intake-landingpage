@@ -81,6 +81,8 @@
     { "source": "/en/help/move-entry", "destination": "https://docs.getintake.de/en/move-entry", "permanent": true },
     { "source": "/hilfe/mahlzeit-kopieren", "destination": "https://docs.getintake.de/copy-meal", "permanent": true },
     { "source": "/en/help/copy-meal", "destination": "https://docs.getintake.de/en/copy-meal", "permanent": true },
+    { "source": "/hilfe/mahlzeit-verschieben", "destination": "https://docs.getintake.de/move-meal", "permanent": true },
+    { "source": "/en/help/move-meal", "destination": "https://docs.getintake.de/en/move-meal", "permanent": true },
     { "source": "/hilfe/mahlzeit-teilen", "destination": "https://docs.getintake.de/share-meal", "permanent": true },
     { "source": "/en/help/share-meal", "destination": "https://docs.getintake.de/en/share-meal", "permanent": true },
     { "source": "/hilfe/fotos-an-eintraegen", "destination": "https://docs.getintake.de/food-photos", "permanent": true },

@@ -19,7 +19,7 @@ steps:
       image: ./assets/de/android/2.webp
     ios:
       image: ./assets/de/ios/2.webp
-  - text: "Wähle eine Akzentfarbe, weitere findest du unter „Mehr Farben“."
+  - text: "Wähle eine Akzentfarbe, weitere findest du unter „Mehr Farben“. Schwarz wird im dunklen Modus hell."
     android:
       image: ./assets/de/android/3.webp
     ios:
