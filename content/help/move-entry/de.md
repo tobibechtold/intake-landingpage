@@ -1,8 +1,9 @@
 ---
 id: move-entry
 title: "Eintrag verschieben"
-short: "Mahlzeit und Uhrzeit änderst du direkt im Eintrag. Ein Datum lässt sich dort nicht ändern: Für einen anderen Tag kopierst du den Eintrag dorthin und löschst ihn danach am alten Tag."
+short: "Mahlzeit und Uhrzeit änderst du direkt im Eintrag. Auf einen anderen Tag bringst du ihn mit „Mahlzeit verschieben“."
 related:
+  - move-meal
   - copy-meal
   - edit-entry
 steps:
@@ -30,4 +31,4 @@ steps:
       image: ./assets/de/android/4.webp
 ---
 
-**Auf einen anderen Tag:** Kopiere den Eintrag mit [„Mahlzeit kopieren“](/hilfe/mahlzeit-kopieren) auf den neuen Tag und lass dabei nur ihn angehakt. Öffne ihn danach am alten Tag und lösche ihn mit dem Papierkorb oben.
+**Auf einen anderen Tag:** Tippe auf den Namen der Mahlzeit, wähle im Menü [„Mahlzeit verschieben“](/hilfe/mahlzeit-verschieben) und lass nur diesen Eintrag angehakt.

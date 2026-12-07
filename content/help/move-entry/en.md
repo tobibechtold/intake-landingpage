@@ -1,8 +1,9 @@
 ---
 id: move-entry
 title: "Move an entry"
-short: "You change the meal and the time right in the entry. The date can’t be changed there: to move an entry to another day, copy it over and then delete it on the old day."
+short: "You change the meal and the time right in the entry. To take it to another day, use “Move Meal”."
 related:
+  - move-meal
   - copy-meal
   - edit-entry
 steps:
@@ -30,4 +31,4 @@ steps:
       image: ./assets/en/android/4.webp
 ---
 
-**To another day:** copy the entry to the new day with [“Copy Meal”](/en/help/copy-meal), leaving only that entry ticked. Then open it on the old day and delete it with the trash icon at the top.
+**To another day:** tap the meal’s name, choose [“Move Meal”](/en/help/move-meal) from the menu and leave only this entry checked.

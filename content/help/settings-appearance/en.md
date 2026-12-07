@@ -19,7 +19,7 @@ steps:
       image: ./assets/en/android/2.webp
     ios:
       image: ./assets/en/ios/2.webp
-  - text: "Pick an accent color; there are more under “More Colors”."
+  - text: "Pick an accent color; there are more under “More Colors”. Black turns light in dark mode."
     android:
       image: ./assets/en/android/3.webp
     ios:
