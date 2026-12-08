@@ -3,6 +3,7 @@ import type { VercelRequest, VercelResponse } from "@vercel/node";
 // extensionless relative specifiers do not resolve at runtime.
 import type { ClickInput } from "../src/lib/clickTracking.js";
 import { deferOrAwait, recordClick } from "../src/lib/clickWriter.js";
+import { recordPostHogSmartlinkClick } from "../src/lib/posthogSmartlink.js";
 import { buildSmartLinkRedirect, LANDING_PAGE_URL } from "../src/lib/smartlink.js";
 
 export default async function handler(req: VercelRequest, res: VercelResponse): Promise<void> {
@@ -39,12 +40,14 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
     secret: process.env.SMARTLINK_HASH_SECRET,
   };
 
-  // With a platform request context the insert is deferred and the redirect is
-  // sent immediately; without one it is awaited instead — bounded by the
-  // insert's own 2s timeout — because a promise left in flight after the
-  // response is sent is not guaranteed to run. deferOrAwait never rejects, so
-  // the redirect below is reached either way.
-  await deferOrAwait(() => recordClick(input));
+  // These independent sinks share one background task; on runtimes without
+  // waitUntil they are awaited in parallel, each with a bounded timeout.
+  await deferOrAwait(async () => {
+    await Promise.all([
+      process.env.SMARTLINK_SUPABASE_ENABLED === "false" ? undefined : recordClick(input),
+      recordPostHogSmartlinkClick(input, redirect.platform, req.method),
+    ]);
+  });
 
   res.redirect(302, redirect.url);
 }

@@ -25,6 +25,7 @@ type HandlerArgs = Parameters<typeof handler>;
 
 const makeReq = (slug: string, userAgent = ANDROID_UA): HandlerArgs[0] =>
   ({
+    method: "GET",
     query: { slug },
     headers: { "user-agent": userAgent, "accept-language": "de-DE" },
   }) as unknown as HandlerArgs[0];
@@ -62,6 +63,8 @@ describe("/go handler", () => {
     vi.stubEnv("SUPABASE_URL", "https://project.supabase.co");
     vi.stubEnv("SUPABASE_SERVICE_ROLE_KEY", "service-key");
     vi.stubEnv("SMARTLINK_HASH_SECRET", "hash-secret");
+    vi.stubEnv("POSTHOG_SMARTLINK_KEY", "");
+    vi.stubEnv("SMARTLINK_SUPABASE_ENABLED", "true");
   });
 
   afterEach(() => {
@@ -173,6 +176,90 @@ describe("/go handler", () => {
       await handler(makeReq("ugc-lisa-1", INSTAGRAM_ANDROID_UA), res);
 
       expect(redirect.mock.calls[0][1]).toContain("play.google.com");
+    });
+  });
+
+  describe("PostHog smartlink capture", () => {
+    beforeEach(() => {
+      vi.stubEnv("POSTHOG_SMARTLINK_KEY", "phc_test");
+      vi.stubEnv("SMARTLINK_SUPABASE_ENABLED", "false");
+    });
+
+    it("keeps the original App Store link and sends only anonymous campaign data", async () => {
+      const fetchMock = vi.fn(async (_url: string, _init: RequestInit) => ({ ok: true, status: 200 }));
+      vi.stubGlobal("fetch", fetchMock);
+      const req = makeReq("meta-ios-reel-v2", INSTAGRAM_IOS_UA);
+      req.query.fbclid = "raw-ad-click-id";
+      req.headers["x-real-ip"] = "192.0.2.1";
+      const { res, redirect } = makeRes();
+
+      await handler(req, res);
+
+      expect(redirect).toHaveBeenCalledWith(
+        302,
+        "https://apps.apple.com/de/app/id6757768955?pt=128030281&ct=meta-ios-reel-v2&mt=8",
+      );
+      expect(fetchMock).toHaveBeenCalledTimes(1);
+      const [url, options] = fetchMock.mock.calls[0];
+      expect(url).toBe("https://eu.i.posthog.com/i/v0/e/");
+      expect(options.body).not.toContain("raw-ad-click-id");
+      expect(options.body).not.toContain("192.0.2.1");
+      expect(options.body).not.toContain("Mozilla");
+      const payload = JSON.parse(String(options.body));
+      expect(payload.distinct_id).toBe(payload.uuid);
+      expect(payload).toMatchObject({
+        event: "smartlink_redirect",
+        properties: {
+          campaign: "meta-ios-reel-v2",
+          source: "meta",
+          platform: "ios",
+          is_test: false,
+          $process_person_profile: false,
+          $geoip_disable: true,
+        },
+      });
+    });
+
+    it.each(["HEAD", "preview", "crawler"])("does not capture %s requests", async (kind) => {
+      const fetchMock = vi.fn();
+      vi.stubGlobal("fetch", fetchMock);
+      const req = makeReq("meta-ios-reel-v2", INSTAGRAM_IOS_UA);
+      // A paid ad ID is not a reason to count a link preview.
+      req.query.fbclid = "test-ad-click-id";
+      if (kind === "HEAD") req.method = "HEAD";
+      if (kind === "preview") req.headers["sec-purpose"] = "prefetch";
+      if (kind === "crawler") req.headers["user-agent"] = "facebookexternalhit/1.1";
+      const { res, redirect } = makeRes();
+      await handler(req, res);
+      expect(fetchMock).not.toHaveBeenCalled();
+      expect(redirect).toHaveBeenCalledOnce();
+    });
+
+    it("keeps the redirect even if PostHog fails", async () => {
+      vi.spyOn(console, "error").mockImplementation(() => {});
+      vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new Error("network down")));
+      const { res, redirect } = makeRes();
+      await expect(handler(makeReq("meta-ios-reel-v2"), res)).resolves.toBeUndefined();
+      expect(redirect).toHaveBeenCalledWith(302, expect.stringContaining("play.google.com"));
+    });
+
+    it("defers PostHog without waiting for the response and flags QA events", async () => {
+      const work: Array<Promise<unknown>> = [];
+      globalWithContext[REQUEST_CONTEXT_SYMBOL] = {
+        get: () => ({ waitUntil: (promise: Promise<unknown>) => work.push(promise) }),
+      };
+      const pending = deferred<{ ok: boolean; status: number }>();
+      const fetchMock = vi.fn((_url: string, _init: RequestInit) => pending.promise);
+      vi.stubGlobal("fetch", fetchMock);
+      const { res, redirect } = makeRes();
+
+      await handler(makeReq("qa-posthog-go"), res);
+
+      expect(redirect).toHaveBeenCalledOnce();
+      expect(work).toHaveLength(1);
+      expect(JSON.parse(String(fetchMock.mock.calls[0][1].body)).properties.is_test).toBe(true);
+      pending.resolve({ ok: true, status: 200 });
+      await work[0];
     });
   });
 
