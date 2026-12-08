@@ -23,27 +23,26 @@ const defaultStorage = (): Storage | null => {
 export const captureUtmParams = (
   search: string,
   storage: Storage | null = defaultStorage(),
-): void => {
-  if (!storage) {
-    return;
-  }
+): StoredAttribution | null => {
   const params = new URLSearchParams(search);
-  const campaign = params.get("utm_campaign");
-  const source = params.get("utm_source");
-  if (!campaign && !source) {
-    return;
+  const campaign = params.get("utm_campaign")?.trim();
+  const source = params.get("utm_source")?.trim();
+  const resolvedCampaign = campaign || source;
+  if (!resolvedCampaign) {
+    return getStoredAttribution(storage);
   }
-  const resolvedCampaign = campaign ?? source ?? "";
+
   const attribution: StoredAttribution = {
     campaign: resolvedCampaign,
-    source: source ?? sourceFromSlug(resolvedCampaign),
-    medium: params.get("utm_medium") ?? "website",
+    source: source || sourceFromSlug(resolvedCampaign),
+    medium: params.get("utm_medium")?.trim() || "website",
   };
   try {
-    storage.setItem(STORAGE_KEY, JSON.stringify(attribution));
+    storage?.setItem(STORAGE_KEY, JSON.stringify(attribution));
   } catch {
-    // Storage full or blocked — store links fall back to the "website" campaign.
+    // When storage is blocked, the current page can still use its own UTMs.
   }
+  return attribution;
 };
 
 export const getStoredAttribution = (

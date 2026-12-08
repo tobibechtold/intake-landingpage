@@ -38,13 +38,14 @@ export const appendGooglePlayAttribution = (
   return `${baseUrl}&referrer=${encodeURIComponent(referrer)}`;
 };
 
-const resolveAttribution = (): StoredAttribution => getStoredAttribution() ?? WEBSITE_ATTRIBUTION;
+export const getAppStoreUrl = (
+  language: Language,
+  attribution: StoredAttribution | null = getStoredAttribution(),
+): string => appendAppStoreAttribution(APP_STORE_URLS[language], (attribution ?? WEBSITE_ATTRIBUTION).campaign);
 
-export const getAppStoreUrl = (language: Language): string =>
-  appendAppStoreAttribution(APP_STORE_URLS[language], resolveAttribution().campaign);
-
-export const getGooglePlayUrl = (): string =>
-  appendGooglePlayAttribution(GOOGLE_PLAY_URL, resolveAttribution());
+export const getGooglePlayUrl = (
+  attribution: StoredAttribution | null = getStoredAttribution(),
+): string => appendGooglePlayAttribution(GOOGLE_PLAY_URL, attribution ?? WEBSITE_ATTRIBUTION);
 
 export type ClientPlatform = "ios" | "android" | "unknown";
 
