@@ -1,5 +1,5 @@
 import type { PostHog } from "posthog-js";
-import { getStoredAttribution } from "./attribution";
+import { getStoredAttribution, type StoredAttribution } from "./attribution";
 
 const POSTHOG_HOST = "https://eu.i.posthog.com";
 
@@ -48,17 +48,18 @@ export type CtaLocation = "hero" | "cta" | "footer" | "navbar";
 export const trackStoreCtaClick = async (
   platform: "ios" | "android" | "unknown",
   location: CtaLocation,
+  attribution: StoredAttribution | null = getStoredAttribution(),
 ): Promise<void> => {
   const posthog = await initAnalytics();
   if (!posthog) {
     return;
   }
 
-  const attribution = getStoredAttribution();
   posthog.capture("store_cta_click", {
     platform,
     location,
     campaign: attribution?.campaign ?? "website",
     source: attribution?.source ?? "website",
+    medium: attribution?.medium ?? "website",
   });
 };

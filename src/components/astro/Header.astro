@@ -10,7 +10,7 @@ import type { Language } from '@/i18n/translations';
  * page for a drawer; it is a native <dialog> now, driven by src/scripts/nav.ts.
  *
  * The download link renders its safe fallback (#hero) and is upgraded to the store URL
- * by that script once the user agent is known, so it is never broken before hydration.
+ * by bootstrap.ts once the user agent and campaign are known.
  */
 interface Props {
   lang: Language;
