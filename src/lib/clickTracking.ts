@@ -55,7 +55,7 @@ const hashVisitor = (
     .digest("hex");
 };
 
-const extractClickId = (query: Record<string, string | string[] | undefined>): string | null => {
+export const extractClickId = (query: Record<string, string | string[] | undefined>): string | null => {
   for (const key of CLICK_ID_KEYS) {
     const value = firstValue(query[key])?.trim();
     if (value) {
