@@ -4,6 +4,14 @@
   "rewrites": [
     { "source": "/go/:slug", "destination": "/api/go?slug=:slug" },
     { "source": "/go", "destination": "/api/go" },
+    {
+      "source": "/.well-known/skadnetwork/report-attribution",
+      "destination": "/api/attribution-postback?framework=skadnetwork"
+    },
+    {
+      "source": "/.well-known/appattribution/report-attribution",
+      "destination": "/api/attribution-postback?framework=adattributionkit"
+    },
     { "source": "/sitemap.xml", "destination": "/sitemap-index.xml" }
   ],
   "redirects": [
