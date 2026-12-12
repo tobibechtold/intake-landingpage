@@ -1,6 +1,5 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "trailingSlash": false,
   "rewrites": [
     { "source": "/go/:slug", "destination": "/api/go?slug=:slug" },
     { "source": "/go", "destination": "/api/go" },
@@ -9,12 +8,31 @@
       "destination": "/api/attribution-postback?framework=skadnetwork"
     },
     {
+      "source": "/.well-known/skadnetwork/report-attribution/",
+      "destination": "/api/attribution-postback?framework=skadnetwork"
+    },
+    {
       "source": "/.well-known/appattribution/report-attribution",
+      "destination": "/api/attribution-postback?framework=adattributionkit"
+    },
+    {
+      "source": "/.well-known/appattribution/report-attribution/",
       "destination": "/api/attribution-postback?framework=adattributionkit"
     },
     { "source": "/sitemap.xml", "destination": "/sitemap-index.xml" }
   ],
   "redirects": [
+    {
+      "source": "/:path((?!\\.well-known/).*)",
+      "has": [{ "type": "host", "value": "getintake.de" }],
+      "destination": "https://www.getintake.de/:path",
+      "permanent": false
+    },
+    {
+      "source": "/:path((?!\\.well-known/).+)/",
+      "destination": "/:path",
+      "permanent": true
+    },
     {
       "source": "/",
       "has": [
