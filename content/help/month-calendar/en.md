@@ -25,6 +25,6 @@ steps:
       image: ./assets/en/ios/3.webp
 ---
 
-Use the arrows to go to other months. Days without entries stay uncolored.
+Use the arrows to go to other months. Days without entries stay uncolored. With the goal Gain, a day is green once you nearly or fully reach your calorie target, even above it, and orange when you stay well below it.
 
 The week strip at the top of Today shows the same colors. On iPhone you can hide them there under Settings > “Appearance” > “Show calorie status in day strip”, on Android with “Day strip indicators”.

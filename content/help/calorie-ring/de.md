@@ -26,4 +26,4 @@ steps:
       image: ./assets/de/ios/3.webp
 ---
 
-Tippst du auf den Ring, zeigt er die gegessenen statt der übrigen Kalorien. Seine Farbe zeigt, wie dein Tag läuft: grün im Plan, orange knapp, rot über dem Ziel.
+Tippst du auf den Ring, zeigt er die gegessenen statt der übrigen Kalorien. Seine Farbe zeigt, wie dein Tag läuft: grün im Plan, orange knapp, rot über dem Ziel. Mit dem Ziel „Zunehmen“ wird er grün, kurz bevor du dein Ziel erreichst, und bleibt es auch darüber. Liegst du deutlich darunter, ist er orange.
