@@ -20,8 +20,8 @@ export const SITE_ORIGIN = 'https://www.getintake.de';
 const STATIC_PAGE_SEO: Record<string, PageSeo> = {
   "/": {
     "lang": "de",
-    "title": "Intake App - Kalorienzähler ohne Abo für iPhone & Android",
-    "description": "Intake ist ein Kalorienzähler ohne Abo und ohne Konto. Tracke Kalorien, Makros, 30+ Nährwerte, Fasten, Wasser, Widgets, Apple Watch und PDF-Export mit optionalem iCloud- oder Google-Drive-Sync.",
+    "title": "Intake – Kalorienzähler ohne Abo-Zwang für iPhone & Android",
+    "description": "Einmal kaufen und Kalorien, Makros und über 30 Nährwerte ohne Konto tracken. Intake AI gibt es als optionales Abo.",
     "canonical": "https://www.getintake.de/",
     "ogLocale": "de_DE"
   },
@@ -34,15 +34,15 @@ const STATIC_PAGE_SEO: Record<string, PageSeo> = {
   },
   "/en": {
     "lang": "en",
-    "title": "Intake App - Calorie Counter for iPhone & Android | No Subscription",
-    "description": "Intake is a private calorie counter app with no subscription and no account system. Track calories, macros, 30+ nutrients, fasting, water, widgets, Apple Watch, and PDF export with optional iCloud (iOS) or Google Drive (Android) sync.",
+    "title": "Intake – One-Time Purchase Calorie Tracker for iPhone & Android",
+    "description": "Pay once to track calories, macros and over 30 nutrients without an account. Intake AI is an optional subscription.",
     "canonical": "https://www.getintake.de/en",
     "ogLocale": "en_US"
   },
   "/en/calorie-counter-no-subscription": {
     "lang": "en",
-    "title": "Calorie Counter Without Subscription | Intake",
-    "description": "Intake is a calorie counter without a subscription and without a premium wall. Track calories, macros, nutrients, widgets, Apple Watch, fasting, and water without recurring monthly fees.",
+    "title": "Intake – What your one-time purchase includes",
+    "description": "Track calories without a required subscription. Compare the included features, the optional Intake AI subscription and using your own API key.",
     "canonical": "https://www.getintake.de/en/calorie-counter-no-subscription",
     "ogLocale": "en_US"
   },
@@ -146,8 +146,8 @@ const STATIC_PAGE_SEO: Record<string, PageSeo> = {
   },
   "/kalorienzaehler-ohne-abo": {
     "lang": "de",
-    "title": "Kalorienzähler ohne Abo - Intake",
-    "description": "Intake ist ein Kalorienzähler ohne Abo und ohne Premium-Wall. Tracke Kalorien, Makros, Nährwerte, Widgets, Apple Watch, Wasser und Intervallfasten ohne monatliche Kosten.",
+    "title": "Intake – Was im Einmalkauf enthalten ist",
+    "description": "Kalorien zählen ohne Pflichtabo. Erfahre, was der Einmalkauf umfasst und wie sich Intake AI vom eigenen API-Schlüssel unterscheidet.",
     "canonical": "https://www.getintake.de/kalorienzaehler-ohne-abo",
     "ogLocale": "de_DE"
   },

@@ -23,7 +23,7 @@
     --secondary-foreground: 0 0% 96%;
 
     --muted: 240 8% 11%;
-    --muted-foreground: 240 5% 58%;
+    --muted-foreground: 240 5% 66%;
 
     --accent: 240 8% 11%;
     --accent-foreground: 0 0% 96%;
@@ -111,7 +111,7 @@
     @apply glass-card p-6 transition-colors duration-200;
   }
 
-  .feature-card:hover {
+  a.feature-card:is(:hover, :focus-visible) {
     @apply border-white/[0.16] bg-white/[0.04];
   }
 
@@ -294,4 +294,118 @@
 
 
 
+}
+
+/* Shared Intake Dark layout for marketing, help, releases and legal pages. */
+html {scroll-padding-top: 5rem}
+main h1 {letter-spacing:-.05em; text-wrap:balance; font-weight:700}
+main h2 {text-wrap:balance; letter-spacing:-.04em}
+main .hero-gradient {
+  background:radial-gradient(ellipse 66% 95% at 75% 0%,hsl(var(--primary)/.1),transparent 82%);
+}
+main .text-foreground\/50, main .prose .text-muted-foreground {color:hsl(var(--foreground)/.78)}
+main :is(.feature-card,.glass-card) {border-radius:1.25rem;box-shadow:none}
+main :where(.btn-primary) {
+  border-radius:999px;
+}
+.store-row img {
+  height:clamp(2rem,10vw,3.2rem);
+  border-radius:8px;
+  outline:1px solid #ffffff50;
+  outline-offset:-1px;
+}
+.store-row img[alt*="App Store"] {filter:invert(1)}
+.explore {border-bottom:1px solid #ffffff1f}
+.explore > summary {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:1.4rem 0;
+  cursor:pointer;
+  font-size:clamp(1rem,2vw,1.3rem);
+  font-weight:600;
+}
+.explore > summary::-webkit-details-marker {display:none}
+.explore > summary::after {content:'+';color:hsl(var(--primary))}
+.explore[open] > summary::after {content:'−'}
+#cta {background:linear-gradient(transparent,hsl(var(--primary)/.05))}
+
+/* The header button has a pink fill. Other buttons use foreground/background. */
+html.dark {
+  color-scheme: dark;
+  --primary-foreground: 240 16% 5%;
+}
+html.light {
+  color-scheme: light;
+  --background: 30 33% 99%;
+  --foreground: 242 20% 12%;
+  --primary: 339 80% 41%;
+  --ring: var(--primary);
+  --muted-foreground: 242 7% 36%;
+  --card: 0 0% 100%;
+  --card-foreground: var(--foreground);
+  --border: 240 12% 86%;
+  --input: var(--border);
+  --muted: 240 14% 96%;
+  --secondary: var(--muted);
+  --secondary-foreground: var(--foreground);
+  --accent: 340 70% 96%;
+  --accent-foreground: var(--foreground);
+  --popover: var(--card);
+  --popover-foreground: var(--foreground);
+}
+
+/* Low-alpha type is hard to read on tinted surfaces in either theme. */
+body :is(.text-foreground\/35,.text-foreground\/40,.text-foreground\/45,.text-foreground\/50,
+         .text-foreground\/60,.text-foreground\/65,.text-muted-foreground\/50,.section-kicker),
+.comparison-table td::before {
+  color: hsl(var(--muted-foreground));
+}
+.light .intake-hero {
+  background: radial-gradient(ellipse 42% 65% at 75% 53%,#ffdfe9,transparent),linear-gradient(#fdfcfb,#fff9f9);
+}
+.light .intake-hero h1 span {
+  background: linear-gradient(105deg,#db3067,#b71552);
+  background-clip: text;
+}
+.light .film > div {filter:drop-shadow(0 18px 22px #54233925)}
+.light .film::before {opacity:.48}
+.light .film::after {opacity:.25}
+.light .film button {box-shadow:0 3px 14px #68213e10}
+.light :is(.glass-card,.trust-chip,.trust-chip-link,.proof-story-card) {
+  background: white;
+  border-color: hsl(var(--border));
+}
+.light :is(.section-gradient,.explore,[data-stories] details,[class*="border-white/"]) {
+  border-color: hsl(var(--foreground)/.13);
+}
+.light .comparison-table td {border-color:hsl(var(--border))}
+.light [data-white-wordmark] {filter:brightness(.18)}
+.light [data-carousel] button {color:hsl(var(--muted-foreground))}
+.light [data-stories] .preview {background:radial-gradient(ellipse at bottom,#fad1df,#f7edf0)}
+.light [data-stories] img {filter:drop-shadow(0 8px 18px #52223822)}
+.light .store-row img {outline-color:#19141e14}
+.light .prose {--tw-prose-links:hsl(var(--primary))}
+.light .text-primary\/60 {color:hsl(var(--primary))}
+@media(max-width:767px) {
+  .light .intake-hero {background:radial-gradient(ellipse 78% 45% at 50% 70%,#ffe1eb,transparent)}
+}
+html[data-changing-theme] * {transition: none !important}
+
+
+/* Opaque surfaces and a visible edge for actionable cards in either theme. */
+html.light :is(a.feature-card, .trust-chip-link, a[class*="hover:border-white"]):is(:hover, :focus-visible),
+html.light a:is(:hover, :focus-visible) .glass-card {
+  background-color: hsl(338 100% 98%);
+  border-color: hsl(var(--primary) / .42);
+}
+html.dark a.feature-card:is(:hover, :focus-visible),
+html.dark a:is(:hover, :focus-visible) .glass-card {
+  background-color: hsl(240 9% 11%);
+  border-color: hsl(var(--primary) / .48);
+}
+
+/* Preserve the white robot silhouette against the light background. */
+.light img[src*="androiduser-logo"] {
+  filter: drop-shadow(0 0 0.6px #206631);
 }

@@ -10,7 +10,7 @@ interface Props {
 const { lang } = Astro.props;
 const t = useT(lang);
 ---
-<div class="flex min-h-screen items-center justify-center bg-muted">
+<main class="hero-gradient flex min-h-screen items-center justify-center">
         <div class="text-center">
           <h1 class="mb-4 text-4xl">404</h1>
           <p class="mb-4 text-xl text-muted-foreground">
@@ -23,4 +23,4 @@ const t = useT(lang);
             {lang === "de" ? "Zur Startseite" : "Return to Home"}
           </a>
         </div>
-      </div>
+      </main>

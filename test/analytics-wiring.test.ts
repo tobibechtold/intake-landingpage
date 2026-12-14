@@ -60,3 +60,18 @@ describe('analytics and attribution wiring', () => {
     expect(anyHasPosthog).toBe(true);
   });
 });
+
+describe('Intake Dark store links', () => {
+  it.each(['index', 'en/index', 'presse/index', 'en/press/index'])(
+    'keeps both stores connected to attribution on %s',
+    (page) => {
+      const html = readFileSync(`dist/${page}.html`, 'utf8');
+      const links = html.match(/<a\b[^>]*href="https:\/\/(?:apps\.apple|play\.google)\.com[^>]*>/g) ?? [];
+      expect(links).toHaveLength(page.includes('press') ? 4 : 6);
+      for (const link of links) {
+        expect(link).toContain(link.includes('apps.apple') ? 'data-store-cta="ios"' : 'data-store-cta="android"');
+        expect(link).toMatch(/data-cta-location="(hero|cta|footer)"/);
+      }
+    },
+  );
+});

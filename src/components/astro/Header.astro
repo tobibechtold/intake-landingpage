@@ -1,4 +1,5 @@
 ---
+import ThemePicker from './ThemePicker.astro';
 import logo from '@/assets/logo-hero.webp';
 import { Download, Menu, X } from 'lucide-astro';
 import { buildLocalizedPath } from '@/lib/localeRouting';
@@ -26,40 +27,41 @@ const downloadFallback = `${homePath}#hero`;
 const navItems = [
   { label: t('featuresNav'), href: buildLocalizedPath('features', lang) },
   { label: t('intakeAINav'), href: buildLocalizedPath('intakeAI', lang) },
-  { label: t('comparisonsNav'), href: buildLocalizedPath('comparisons', lang) },
+  { secondary: true, label: t('comparisonsNav'), href: buildLocalizedPath('comparisons', lang) },
   { label: t('helpNav'), href: buildLocalizedPath('help', lang) },
-  { label: t('updatesNav'), href: buildLocalizedPath('whatsNewIndex', lang) },
+  { secondary: true, label: t('updatesNav'), href: buildLocalizedPath('whatsNewIndex', lang) },
 ];
 
 const desktopNavClass =
-  'px-2 text-sm font-medium text-foreground transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/55 focus-visible:ring-offset-2 focus-visible:ring-offset-background';
+  'px-2 text-sm font-medium text-foreground/75 transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/55 focus-visible:ring-offset-2 focus-visible:ring-offset-background';
 const mobileNavClass =
-  'rounded-lg border border-white/[0.08] bg-white/[0.02] px-4 py-3 text-base font-medium text-foreground transition-colors hover:border-white/[0.16]';
+  'rounded-lg border border-white/[0.08] bg-white/[0.02] px-4 py-3 text-base font-medium text-foreground/75 transition-colors hover:border-white/[0.16]';
 ---
-<header class="fixed left-0 right-0 top-0 z-50">
+<header class="fixed left-0 right-0 top-0 z-50 bg-background/90 backdrop-blur-xl">
   <div
     data-site-header-shell
-    class="container mt-4 flex h-16 items-center justify-between rounded-full border border-white/[0.08] bg-background/80 px-5 backdrop-blur-xl"
+    class="container flex h-[76px] lg:w-[90%] items-center justify-between max-sm:px-3"
   >
-    <div data-header-left-cluster class="flex min-w-0 items-center gap-6 lg:gap-8">
-      <a href={homePath} class="flex items-center gap-3">
-        <img src={logo.src} alt="Intake" class="h-8 w-8" />
-        <span class="text-lg font-semibold text-foreground">Intake</span>
+    <div data-header-left-cluster class="flex min-w-0 items-center gap-6 lg:flex-1">
+      <a href={homePath} class="flex items-center gap-2">
+        <img src={logo.src} alt="" class="h-9 w-9 md:h-10 md:w-10" />
+        <span class="max-[359px]:sr-only text-2xl font-bold tracking-tight text-foreground">Intake</span>
       </a>
-      <div data-header-desktop-nav class="hidden items-center gap-4 lg:flex">
+      <div data-header-desktop-nav class="hidden flex-1 items-center justify-center gap-5 lg:flex">
         {navItems.map((item) => (
-          <div class="flex items-center">
+          <div class={item.secondary ? "hidden" : "flex items-center"}>
             <a href={item.href} class={desktopNavClass}>{item.label}</a>
           </div>
         ))}
       </div>
     </div>
 
-    <div data-header-right-cluster class="flex items-center gap-3">
+    <div data-header-right-cluster class="flex items-center gap-1 sm:gap-3">
+      <ThemePicker lang={lang} />
       {alternateHref && (
         <a
           href={alternateHref}
-          class="inline-flex items-center gap-1.5 rounded-lg border border-white/[0.08] px-2.5 py-1.5 text-[13px] font-medium transition-colors hover:border-white/[0.18]"
+          class="inline-flex items-center gap-1.5 py-2 text-[13px] font-medium transition-colors hover:border-white/[0.18]"
           aria-label={`Switch to ${lang === 'en' ? 'German' : 'English'}`}
           data-language-switch={lang === 'en' ? 'de' : 'en'}
         >
@@ -78,7 +80,7 @@ const mobileNavClass =
         data-lang={lang}
         data-cta-location="navbar"
         aria-label={t('download')}
-        class="btn-primary h-9 w-9 px-0 lg:w-auto lg:px-4"
+        class="btn-primary h-10 w-10 rounded-full bg-primary text-primary-foreground px-0 hover:bg-primary/90 lg:w-auto lg:px-5"
       >
         <Download class="h-4 w-4 lg:hidden" aria-hidden="true" />
         <span class="hidden lg:inline">{t('download')}</span>
@@ -103,8 +105,8 @@ const mobileNavClass =
 >
   <div class="flex items-center justify-between">
     <a href={homePath} class="flex items-center gap-3">
-      <img src={logo.src} alt="Intake" class="h-8 w-8" />
-      <span class="text-lg font-semibold text-foreground">Intake</span>
+      <img src={logo.src} alt="" class="h-9 w-9 md:h-10 md:w-10" />
+      <span class="max-[359px]:sr-only text-2xl font-bold tracking-tight text-foreground">Intake</span>
     </a>
     <button
       type="button"
@@ -123,7 +125,7 @@ const mobileNavClass =
       data-download-link
       data-lang={lang}
       data-cta-location="navbar"
-      class="btn-primary mt-2 w-full"
+      class="btn-primary mt-2 w-full rounded-full bg-primary text-primary-foreground hover:bg-primary/90"
     >
       {t('download')}
     </a>
