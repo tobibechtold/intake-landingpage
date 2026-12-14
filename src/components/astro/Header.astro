@@ -1,18 +1,11 @@
 ---
 import ThemePicker from './ThemePicker.astro';
 import logo from '@/assets/logo-hero.webp';
-import { Download, Menu, X } from 'lucide-astro';
+import { ArrowDownToLine, ArrowLeftRight, ChevronRight, CircleHelp, Download, History, LayoutGrid, Sparkles, X } from 'lucide-astro';
 import { buildLocalizedPath } from '@/lib/localeRouting';
 import { useT } from '@/i18n/t';
 import type { Language } from '@/i18n/translations';
 
-/**
- * Pure-HTML header. The mobile menu was a Radix Sheet, which pulled react-dom onto every
- * page for a drawer; it is a native <dialog> now, driven by src/scripts/nav.ts.
- *
- * The download link renders its safe fallback (#hero) and is upgraded to the store URL
- * by bootstrap.ts once the user agent and campaign are known.
- */
 interface Props {
   lang: Language;
   alternateHref: string | null;
@@ -25,17 +18,15 @@ const homePath = buildLocalizedPath('home', lang);
 const downloadFallback = `${homePath}#hero`;
 
 const navItems = [
-  { label: t('featuresNav'), href: buildLocalizedPath('features', lang) },
-  { label: t('intakeAINav'), href: buildLocalizedPath('intakeAI', lang) },
-  { secondary: true, label: t('comparisonsNav'), href: buildLocalizedPath('comparisons', lang) },
-  { label: t('helpNav'), href: buildLocalizedPath('help', lang) },
-  { secondary: true, label: t('updatesNav'), href: buildLocalizedPath('whatsNewIndex', lang) },
+  { icon: LayoutGrid, label: t('featuresNav'), href: buildLocalizedPath('features', lang) },
+  { icon: Sparkles, label: t('intakeAINav'), href: buildLocalizedPath('intakeAI', lang) },
+  { secondary: true, icon: ArrowLeftRight, label: t('comparisonsNav'), href: buildLocalizedPath('comparisons', lang) },
+  { icon: CircleHelp, label: t('helpNav'), href: buildLocalizedPath('help', lang) },
+  { secondary: true, icon: History, label: t('updatesNav'), href: buildLocalizedPath('whatsNewIndex', lang) },
 ];
 
 const desktopNavClass =
   'px-2 text-sm font-medium text-foreground/75 transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/55 focus-visible:ring-offset-2 focus-visible:ring-offset-background';
-const mobileNavClass =
-  'rounded-lg border border-white/[0.08] bg-white/[0.02] px-4 py-3 text-base font-medium text-foreground/75 transition-colors hover:border-white/[0.16]';
 ---
 <header class="fixed left-0 right-0 top-0 z-50 bg-background/90 backdrop-blur-xl">
   <div
@@ -89,49 +80,91 @@ const mobileNavClass =
       <button
         type="button"
         data-nav-open
-        class="-mr-1.5 inline-flex h-10 w-10 items-center justify-center rounded-lg text-foreground/70 transition-colors hover:bg-white/[0.06] hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/55 lg:hidden"
+        aria-controls="mobile-menu"
+        aria-haspopup="dialog"
+        aria-expanded="false"
+        class="ml-1 inline-grid h-10 w-10 place-items-center rounded-full bg-foreground/5 text-foreground hover:bg-foreground/10 lg:hidden"
         aria-label={lang === 'de' ? 'Navigation öffnen' : 'Open navigation'}
       >
-        <Menu class="h-5 w-5" />
+        <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <path d="M3 8h16M3 14h16" />
+        </svg>
       </button>
     </div>
   </div>
 </header>
 
-<dialog
-  data-nav-dialog
-  class="m-0 ml-auto h-full max-h-none w-[85vw] max-w-sm border-l border-white/[0.08] bg-background/95 p-6 text-foreground backdrop:bg-black/60 backdrop:backdrop-blur-sm"
-  aria-label={lang === 'de' ? 'Navigation' : 'Navigation'}
->
-  <div class="flex items-center justify-between">
-    <a href={homePath} class="flex items-center gap-3">
-      <img src={logo.src} alt="" class="h-9 w-9 md:h-10 md:w-10" />
-      <span class="max-[359px]:sr-only text-2xl font-bold tracking-tight text-foreground">Intake</span>
-    </a>
-    <button
-      type="button"
-      data-nav-close
-      class="-mr-2 inline-flex h-10 w-10 items-center justify-center rounded-lg text-foreground/70 transition-colors hover:bg-white/[0.06] hover:text-foreground"
-      aria-label={lang === 'de' ? 'Navigation schließen' : 'Close navigation'}
-    >
-      <X class="h-5 w-5" />
-    </button>
-  </div>
-
-  <nav class="mt-8 flex flex-col gap-3">
-    {navItems.map((item) => <a href={item.href} class={mobileNavClass}>{item.label}</a>)}
-    <a
-      href={downloadFallback}
-      data-download-link
-      data-lang={lang}
-      data-cta-location="navbar"
-      class="btn-primary mt-2 w-full rounded-full bg-primary text-primary-foreground hover:bg-primary/90"
-    >
+<dialog id="mobile-menu" data-nav-dialog aria-label="Navigation">
+  <div class="menu-panel">
+    <div class="flex items-center justify-between">
+      <a href={homePath} class="flex items-center gap-2">
+        <img src={logo.src} alt="" class="h-9 w-9" />
+        <span class="text-2xl font-bold tracking-tight">Intake</span>
+      </a>
+      <button type="button" data-nav-close autofocus
+        class="grid h-11 w-11 place-items-center rounded-full bg-foreground/5 hover:bg-foreground/10"
+        aria-label={lang === 'de' ? 'Navigation schließen' : 'Close navigation'}>
+        <X size={20} aria-hidden="true" />
+      </button>
+    </div>
+    <nav>
+      {navItems.map(({ icon: Icon, href, label }) => (
+        <a href={href} class="menu-item" aria-current={Astro.url.pathname.replace(/\/$/, '') === href ? 'page' : undefined}>
+          <Icon size={20} stroke-width={1.7} aria-hidden="true" />
+          {label}
+          <ChevronRight class="ml-auto opacity-50" size={17} aria-hidden="true" />
+        </a>
+      ))}
+    </nav>
+    <a href={downloadFallback} data-download-link data-lang={lang} data-cta-location="navbar"
+      class="btn-primary min-h-12 w-full rounded-full bg-primary text-primary-foreground hover:bg-primary/90">
+      <ArrowDownToLine size={17} aria-hidden="true" />
       {t('download')}
     </a>
-  </nav>
+  </div>
 </dialog>
 
+<style>
+  :global(html:has([data-nav-dialog][open])) {overflow:hidden}
+  dialog {
+    --edge: max(12px, env(safe-area-inset-top));
+    position:fixed;
+    inset:var(--edge) 12px auto auto;
+    margin:0;
+    padding:0;
+    width:min(400px, 100vw - 24px);
+    max-width:none;
+    max-height:calc(100dvh - var(--edge) - max(12px, env(safe-area-inset-bottom)));
+    overscroll-behavior:contain;
+    border-radius:26px;
+    border:1px solid hsl(var(--foreground)/.1);
+    background:hsl(var(--popover));
+    color:hsl(var(--popover-foreground));
+    box-shadow:0 20px 60px #0003;
+  }
+  dialog::backdrop {background:rgb(10 9 16 / .42);backdrop-filter:blur(8px)}
+  .menu-panel {padding:16px 18px 20px}
+  nav {margin:16px 0 20px;border-top:1px solid hsl(var(--foreground)/.1)}
+  .menu-item {
+    display:flex;
+    align-items:center;
+    gap:16px;
+    min-height:clamp(50px,7.5dvh,62px);
+    padding:0 6px;
+    border-bottom:1px solid hsl(var(--foreground)/.1);
+    font-size:18px;
+    font-weight:500;
+    letter-spacing:-.025em;
+  }
+  .menu-item :global(svg:first-child) {color:hsl(var(--muted-foreground))}
+  .menu-item:is(:hover,:focus-visible,[aria-current]),
+  .menu-item:is(:hover,:focus-visible,[aria-current]) :global(svg) {color:hsl(var(--primary));opacity:1}
+  dialog :focus-visible {outline:2px solid hsl(var(--primary));outline-offset:2px}
+  @media (prefers-reduced-motion:no-preference) {
+    dialog[open] {animation:open-menu .2s ease-out;transform-origin:top right}
+    @keyframes open-menu {from {opacity:0;transform:translateY(-8px) scale(.97)}}
+  }
+</style>
 <script>
   import '@/scripts/nav';
 </script>
