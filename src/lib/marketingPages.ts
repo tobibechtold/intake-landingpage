@@ -122,16 +122,16 @@ const MARKETING_PAGES: Record<Language, Record<MarketingPageKey, MarketingPageCo
         },
       ],
       relatedLinks: [
-        { label: "Kalorienzähler ohne Abo", page: "noSubscription" },
+        { label: "Kalorienzähler zum Einmalpreis", page: "noSubscription" },
         { label: "Kalorien-Tracker ohne Konto", page: "noAccount" },
         { label: "Vergleiche und Alternativen", page: "comparisons" },
       ],
     },
     noSubscription: {
-      kicker: "Ohne Abo",
-      title: "Kalorienzähler ohne Abo und ohne Premium-Wall",
+      kicker: "Preis und Leistungen",
+      title: "Was im Einmalkauf enthalten ist",
       description:
-        "Viele Tracker wirken erst günstig und parken dann die guten Funktionen hinter einem Monatsabo. Intake ist anders gedacht: einmal kaufen, weiter tracken, ohne dass Nährwerte, Widgets, Fasten oder Export erst über Premium freigeschaltet werden.",
+        "Kalorien, Nährwerte, Widgets, Fasten und Export sind im Einmalkauf enthalten. Intake AI gibt es als optionales Abo. Mit eigenem API-Schlüssel kannst du Mahlzeiten auch ohne dieses Abo per Foto oder Text erfassen. Dabei können Kosten beim Anbieter anfallen.",
       sections: [
         {
           id: "value",
@@ -195,7 +195,7 @@ const MARKETING_PAGES: Record<Language, Record<MarketingPageKey, MarketingPageCo
       ],
       relatedLinks: [
         { label: "Alle Funktionen", page: "features" },
-        { label: "Kalorienzähler ohne Abo", page: "noSubscription" },
+        { label: "Kalorienzähler zum Einmalpreis", page: "noSubscription" },
         { label: "Vergleiche und Alternativen", page: "comparisons" },
       ],
     },
@@ -308,16 +308,16 @@ const MARKETING_PAGES: Record<Language, Record<MarketingPageKey, MarketingPageCo
         },
       ],
       relatedLinks: [
-        { label: "No subscription", page: "noSubscription" },
+        { label: "Pricing", page: "noSubscription" },
         { label: "No account", page: "noAccount" },
         { label: "Comparisons", page: "comparisons" },
       ],
     },
     noSubscription: {
-      kicker: "No Subscription",
-      title: "A calorie counter without a subscription and without a premium wall",
+      kicker: "Pricing",
+      title: "What your one-time purchase includes",
       description:
-        "Many trackers look affordable until the interesting features move behind a monthly plan. Intake is built differently: pay once, keep tracking, and do not unlock nutrients, widgets, fasting, or export through a recurring subscription.",
+        "Pay once for calorie tracking, nutrients, widgets, fasting and export. Intake AI is an optional subscription. You can also log meals by photo or text with your own API key. Provider charges may apply.",
       sections: [
         {
           id: "value",
@@ -381,7 +381,7 @@ const MARKETING_PAGES: Record<Language, Record<MarketingPageKey, MarketingPageCo
       ],
       relatedLinks: [
         { label: "Features", page: "features" },
-        { label: "No subscription", page: "noSubscription" },
+        { label: "Pricing", page: "noSubscription" },
         { label: "Comparisons", page: "comparisons" },
       ],
     },

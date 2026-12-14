@@ -12,17 +12,17 @@ export const translations = {
     docsNav: "Guides",
     updatesNav: "Updates",
     featureVotingNav: "Feature Voting",
-    noSubscriptionNav: "No subscription",
+    noSubscriptionNav: "Pricing",
     noAccountNav: "No account",
     yazioAlternative: "Yazio Alternative",
     fddbAlternative: "FDDB Alternative",
     switchWhy: "Why Switch",
 
     // Hero
-    heroTitle: "Switch to calorie tracking",
-    heroTitleHighlight: "without the subscription.",
+    heroTitle: "Count calories.",
+    heroTitleHighlight: "Pay {price} once.",
     heroDescription:
-      "Intake gives you serious nutrition tracking for calories, macros, 30+ nutrients, fasting, and water without monthly fees, forced accounts, or sending your data off your device.",
+      "Pay once to track calories, macros and over 30 nutrients without an account. Intake AI is an optional subscription.",
     downloadOn: "Download on the",
     appStore: "App Store",
     oneTimePurchase: "One-time purchase",
@@ -171,7 +171,7 @@ export const translations = {
     // CTA
     ctaTitle: "Switch to a calmer calorie tracker.",
     ctaDescription:
-      "No monthly fee. No login wall. No nutrition data leaving your device unless you choose it.",
+      "Track without an account. Intake AI is available as a separate, optional subscription.",
 
     // Footer
     discover: "Discover",
@@ -197,17 +197,17 @@ export const translations = {
     docsNav: "Anleitungen",
     updatesNav: "Updates",
     featureVotingNav: "Feature Voting",
-    noSubscriptionNav: "Kalorienzähler ohne Abo",
+    noSubscriptionNav: "Preis und Leistungen",
     noAccountNav: "Kalorien-Tracker ohne Konto",
     yazioAlternative: "Yazio Alternative",
     fddbAlternative: "FDDB Alternative",
     switchWhy: "Warum wechseln",
 
     // Hero
-    heroTitle: "Kalorien tracken,",
-    heroTitleHighlight: "ohne Abo.",
+    heroTitle: "Kalorien zählen.",
+    heroTitleHighlight: "Einmal {price}.",
     heroDescription:
-      "Mit Intake trackst du Kalorien, Makros und 30+ Nährwerte inklusive Fasten und Wasser ohne Monatsabo, ohne Konto und ohne dass deine Daten dein Gerät verlassen.",
+      "Mit dem Einmalkauf trackst du Kalorien, Makros und über 30 Nährwerte ohne Konto. Intake AI ist ein separates, optionales Abo.",
     downloadOn: "Laden im",
     appStore: "App Store",
     oneTimePurchase: "Einmalkauf",
@@ -264,10 +264,10 @@ export const translations = {
     whySwitchTitle: "Warum viele zu Intake wechseln",
     whySwitchSubtitle:
       "Viele Kalorientracker kosten jeden Monat Geld, wollen erst ein Konto und gehen mit deinen Daten nicht gerade sparsam um. Intake lässt genau das weg.",
-    whySwitchSubscriptionsTitle: "Kein Bock mehr auf Abos",
+    whySwitchSubscriptionsTitle: "Einmal fürs Tracking zahlen",
     whySwitchSubscriptionsBody:
       "Du brauchst kein weiteres Monatsabo, nur um Essen einzutragen und deine Makros im Blick zu behalten.",
-    whySwitchSubscriptionsBenefit: "Einmal zahlen, fertig.",
+    whySwitchSubscriptionsBenefit: "Das Tracking ist im Einmalkauf enthalten.",
     whySwitchAccountTitle: "Kein Konto nötig",
     whySwitchAccountBody:
       "Wenn du nur dein Essen tracken willst, solltest du nicht erst deine Mailadresse abgeben müssen.",
@@ -280,7 +280,7 @@ export const translations = {
     // Comparison
     comparisonTitle: "Intake vs. klassische Abo-Tracker",
     comparisonSubtitle:
-      "Intake ist ein Kalorienzähler ohne Abo, ohne Konto und ohne unnötigen Ballast.",
+      "Der Einmalkauf umfasst das Tracking ohne Konto. Intake AI ist optional.",
     comparisonIntake: "Intake",
     comparisonTypical: "Typische Abo-Tracker",
     comparisonRowSubscription: "Abo nötig",
@@ -354,9 +354,9 @@ export const translations = {
     intakeAITeaserButton: "Mehr erfahren",
 
     // CTA
-    ctaTitle: "Wechsle zu einem Kalorientracker ohne Abo.",
+    ctaTitle: "Kalorien und Makros zum Einmalpreis.",
     ctaDescription:
-      "Keine Monatsgebühren. Kein Login-Zwang. Deine Daten bleiben auf deinem Gerät.",
+      "Fürs Tracking brauchst du kein Konto. Intake AI kannst du bei Bedarf separat abonnieren.",
 
     // Footer
     discover: "Entdecken",

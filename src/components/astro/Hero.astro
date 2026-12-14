@@ -1,116 +1,105 @@
 ---
-import logo from '@/assets/logo-hero.webp';
+import { buildLocalizedPath } from '@/lib/localeRouting';
+import { Pause, Play } from 'lucide-astro';
 import appStoreBadge from '@/assets/app-store-badge.svg';
 import googlePlayBadge from '@/assets/google-play-badge.png';
 import PhoneFrame from '@/components/astro/PhoneFrame.astro';
-import Rating from '@/components/astro/Rating.astro';
+
 import { PROMO_VIDEO_SOURCES_BY_LANGUAGE } from '@/lib/videoSupport';
 import { getAppStoreUrl, getGooglePlayUrl } from '@/lib/storeLinks';
-import { formatAppPrice, ratingLabel } from '@/lib/appFacts';
+import { formatAppPrice, formatRating } from '@/lib/appFacts';
 import { useT } from '@/i18n/t';
 import type { Language } from '@/i18n/translations';
 
-/**
- * The React version existed almost entirely to run video.canPlayType() and pick between
- * webm and mp4, then force a reload when the choice changed. Two <source> elements do
- * exactly that natively, better: the browser picks the first it can play, with no JS, no
- * reload and no flash of the wrong format.
- */
-interface Props {
-  lang: Language;
-}
-
+interface Props { lang: Language }
 const { lang } = Astro.props;
 const t = useT(lang);
 const sources = PROMO_VIDEO_SOURCES_BY_LANGUAGE[lang];
-
-const trustChips = [
-  // The price is shown here so the JSON-LD `offers` node has something on the page to
-  // match — structured data must reflect visible content.
-  `${t('oneTimePurchase')} · ${formatAppPrice(lang)}`,
-  t('noAccountRequired'),
-  t('onDevicePrivacy'),
-  ratingLabel(lang),
-];
 ---
-<section id="hero" class="hero-gradient relative overflow-hidden pt-20">
-  <div class="absolute inset-0 bg-[radial-gradient(ellipse_80%_55%_at_50%_0%,hsl(338_90%_62%_/_0.14),transparent_70%)]"></div>
-  <div class="container relative py-16 md:pb-24 md:pt-8">
-    <div class="items-center md:grid md:grid-cols-[minmax(0,1.1fr)_minmax(280px,0.9fr)] md:gap-12">
-      <div class="flex flex-col items-center text-center md:items-start md:text-left">
-        <div class="mb-6 flex flex-col items-center gap-4 md:flex-row md:items-center">
-          <div class="relative h-20 w-20 shrink-0">
-            <img
-              src={logo.src}
-              alt="Intake"
-              class="relative z-10 h-full w-full"
-              loading="eager"
-              decoding="async"
-              width="80"
-              height="80"
-            />
-            <div
-              class="absolute inset-0 -z-10 scale-[1.8]"
-              style="background:radial-gradient(circle at center, hsl(338 92% 63% / 0.35) 0%, transparent 72%);filter:blur(40px)"
-            ></div>
-          </div>
+<section id="hero" class="intake-hero overflow-hidden pt-20">
+  <div class="container grid lg:w-[90%] items-center gap-y-12 pb-16 pt-10 lg:pb-20 lg:pt-14 text-center md:grid-cols-[56%_44%] md:text-left">
+    <div>
+      <h1>{t('heroTitle')} <span class="block text-primary">{t('heroTitleHighlight').replace('{price}', formatAppPrice(lang))}</span></h1>
+      <p class="mx-auto mt-6 max-w-md text-balance text-lg leading-relaxed text-foreground/70 md:mx-0 lg:text-xl">
+        {lang === 'de' ? 'Kein Konto nötig. Deine Daten bleiben standardmäßig auf deinem Gerät.' : 'No account needed. Your data stays on your device by default.'}{' '}
+        <a class="underline decoration-foreground/30 underline-offset-4 hover:text-primary" href={buildLocalizedPath('intakeAI', lang)}>Intake AI</a>{' '}
+        {lang === 'de' ? 'ist ein optionales Abo.' : 'is an optional subscription.'}
+      </p>
+      <div class="store-row mt-8 flex justify-center gap-3 md:justify-start">
+        <a
+          href={getAppStoreUrl(lang)}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-store-cta="ios"
+          data-cta-location="hero"
+          class="rounded-xl transition-transform duration-200 hover:-translate-y-0.5"
+        >
+          <img src={appStoreBadge.src} alt="Download on the App Store" class="h-12 md:h-14" />
+        </a>
 
-          <div class="hidden md:block">
-            <Rating label={t('heroRating')} lang={lang} />
-          </div>
-        </div>
-
-        <h1 class="max-w-2xl text-4xl leading-tight text-foreground md:text-6xl">
-          {t('heroTitle')} <span class="gradient-text">{t('heroTitleHighlight')}</span>
-        </h1>
-
-        <p class="mt-5 max-w-xl text-lg text-foreground/50 md:text-xl">{t('heroDescription')}</p>
-
-        <div class="mt-8 flex w-full flex-col items-center gap-5 md:items-start">
-          <div class="flex flex-col items-center gap-4 sm:flex-row">
-            <a
-              href={getAppStoreUrl(lang)}
-              target="_blank"
-              rel="noopener noreferrer"
-              data-store-cta="ios"
-              data-cta-location="hero"
-              class="rounded-xl transition-transform duration-200 hover:-translate-y-0.5"
-            >
-              <img src={appStoreBadge.src} alt="Download on the App Store" class="h-12 md:h-14" />
-            </a>
-
-            <a
-              href={getGooglePlayUrl()}
-              target="_blank"
-              rel="noopener noreferrer"
-              data-store-cta="android"
-              data-cta-location="hero"
-              class="rounded-xl transition-transform duration-200 hover:-translate-y-0.5"
-            >
-              <img src={googlePlayBadge.src} alt="Get it on Google Play" class="h-12 md:h-14" />
-            </a>
-          </div>
-
-          <div class="md:hidden">
-            <Rating label={t('heroRating')} lang={lang} />
-          </div>
-
-          <div class="flex flex-wrap items-center justify-center gap-3 md:justify-start">
-            {trustChips.map((chip) => <span class="trust-chip">{chip}</span>)}
-          </div>
-
-          <a href="#why-switch" class="btn-primary h-11 px-6">{t('heroSecondaryCta')}</a>
-        </div>
+        <a
+          href={getGooglePlayUrl()}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-store-cta="android"
+          data-cta-location="hero"
+          class="rounded-xl transition-transform duration-200 hover:-translate-y-0.5"
+        >
+          <img src={googlePlayBadge.src} alt="Get it on Google Play" class="h-12 md:h-14" />
+        </a>
       </div>
 
-      <div class="mt-12 flex justify-center md:mt-0">
-        <PhoneFrame class="max-w-[300px] md:max-w-[350px]">
-          <video autoplay muted loop playsinline class="h-full w-full object-cover">
-            <source src={sources.webm} type="video/webm" />
-            <source src={sources.mp4} type="video/mp4" />
-          </video>
-        </PhoneFrame>
-      </div>
+
+      <p class="mt-4 text-xs text-foreground/70 sm:text-sm">
+        <b class="mr-1 text-primary" aria-hidden="true">★</b>{formatRating(lang)} {lang === 'de' ? 'im App Store' : 'on the App Store'}
+      </p>
+    </div>
+    <div class="film">
+      <PhoneFrame class="w-[58%] max-w-[302px]">
+        <video muted loop playsinline controls class="h-full w-full object-cover" aria-label={lang === 'de' ? 'Intake in Aktion' : 'Intake in action'}>
+          <source src={sources.webm} type="video/webm" />
+          <source src={sources.mp4} type="video/mp4" />
+        </video>
+      </PhoneFrame>
+      <button hidden type="button" class="absolute bottom-1 right-[4%] rounded-full border border-white/20 bg-background/80 p-3"
+        data-play={lang === 'de' ? 'Video starten' : 'Play video'} data-pause={lang === 'de' ? 'Video pausieren' : 'Pause video'}>
+        <Play size={18}/><Pause size={18}/>
+      </button>
     </div>
   </div>
 </section>
+<style>
+  .intake-hero {background:radial-gradient(ellipse 52% 64% at 75% 48%,#fb427322,transparent 76%)}
+  h1 {font-size:clamp(2.4rem,5.85vw,5.25rem);line-height:1.06;font-weight:650;letter-spacing:-.055em}
+  h1 span {background:linear-gradient(105deg,#ff7999,hsl(var(--primary)) 68%);background-clip:text;color:transparent}
+  .film {position:relative;display:grid;place-items:center;isolation:isolate}
+  .film::before,.film::after {
+    content:"";position:absolute;z-index:-1;width:102%;aspect-ratio:1;border-radius:50%;
+    background:conic-gradient(from 25deg,transparent 8%,#fb4980aa 25%,transparent 46%,#fb49808a 73%,transparent 91%);
+    mask:radial-gradient(closest-side,transparent 99%,black 99.5%)
+  }
+  .film::after {width:124%;opacity:.45;transform:rotate(27deg)}
+  button[data-playing] :global(svg:first-child),button:not([data-playing]) :global(svg:last-child){display:none}
+  @media(max-width:767px){
+    h1{font-size:min(10.3vw,4rem)}
+    .film{width:min(100%,460px);margin:auto}
+    .intake-hero{background:radial-gradient(ellipse 75% 44% at 50% 70%,#fb427322,transparent)}
+  }
+</style>
+<script>
+  const video = document.querySelector<HTMLVideoElement>('.film video');
+  const toggle = document.querySelector<HTMLButtonElement>('.film button');
+  if (video && toggle) {
+    const sync = () => {
+      toggle.toggleAttribute('data-playing', !video.paused);
+      toggle.ariaLabel = (video.paused ? toggle.dataset.play : toggle.dataset.pause) ?? '';
+    };
+    const play = () => video.play().catch(sync);
+    video.controls = false;
+    toggle.hidden = false;
+    video.onplay = video.onpause = sync;
+    video.onclick = toggle.onclick = () => video.paused ? play() : video.pause();
+    sync();
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) play();
+  }
+</script>

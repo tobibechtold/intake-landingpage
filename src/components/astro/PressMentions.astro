@@ -10,7 +10,7 @@ interface Props {
 const { lang } = Astro.props;
 const t = useT(lang);
 ---
-<section class="border-y border-white/[0.06] py-6">
+<section data-press class="border-y border-white/[0.06] py-6">
   <div class="container">
     <div class="flex flex-col items-center gap-4 md:flex-row md:gap-8">
       <p class="section-kicker">{t('pressMentionsLabel')}</p>
@@ -22,16 +22,16 @@ const t = useT(lang);
             target="_blank"
             rel="noopener noreferrer"
             aria-label={getPressMentionLabel(lang, mention)}
-            class="flex items-center gap-2 opacity-55 transition-opacity duration-200 hover:opacity-100"
+            class="flex items-center gap-2 opacity-70 transition-opacity duration-200 hover:opacity-100 focus-visible:opacity-100"
           >
             <img
-              src={mention.logoSrc}
+              data-white-wordmark={mention.whiteWordmark} src={mention.logoSrc}
               alt=""
               aria-hidden="true"
               class:list={['w-auto text-foreground', mention.logoClass ?? 'h-5 md:h-6']}
             />
             {mention.visibleLabel && (
-              <span class="text-[13px] font-medium text-foreground/60">{mention.visibleLabel}</span>
+              <span class="text-[13px] font-medium text-foreground">{mention.visibleLabel}</span>
             )}
           </a>
         ))}

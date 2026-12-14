@@ -3,6 +3,7 @@ import { Download, ExternalLink, KeyRound, Mail, Newspaper, Quote } from 'lucide
 import PageBreadcrumbs from '@/components/astro/PageBreadcrumbs.astro';
 import { PRESS_MENTIONS, getPressMentionLabel } from '@/lib/pressMentions';
 import { buildLocalizedPath } from '@/lib/localeRouting';
+import { getAppStoreUrl, getGooglePlayUrl } from '@/lib/storeLinks';
 import { useT } from '@/i18n/t';
 import type { Language } from '@/i18n/translations';
 
@@ -14,8 +15,6 @@ const { lang } = Astro.props;
 const t = useT(lang);
 
 const PRESS_EMAIL = 'press@getintake.de';
-const APP_STORE_URL = 'https://apps.apple.com/de/app/id6757768955';
-const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=de.bechtoldit.intake';
 
 /**
  * Assets that are not in `public/` yet render as "in preparation" instead of a
@@ -48,9 +47,9 @@ const CONTENT = {
     factsTitle: 'Fakten',
     facts: [
       ['Name', 'Intake: Kalorienzähler & Diät'],
-      ['Kurzbeschreibung', 'Kalorienzähler ohne Abo, ohne Account und ohne Bullshit'],
-      ['Preis', '6,99 € einmalig. Kein Abo, keine Premium-Wall.'],
-      ['Intake AI', 'Optionales Abo, alternativ mit eigenem API-Key nutzbar'],
+      ['Kurzbeschreibung', 'Kalorienzähler zum Einmalpreis, ohne Konto'],
+      ['Preis', '6,99 € einmalig für die Basis-App.'],
+      ['Intake AI', 'Optionales Abo. Basisfunktionen der KI auch mit eigenem API-Schlüssel verfügbar.'],
       ['Plattformen', 'iOS, iPadOS, Apple Watch, Android'],
       ['Technik', 'Nativ: Swift/SwiftUI auf iOS, Kotlin/Jetpack Compose auf Android'],
       ['Entwickler', 'Tobias Bechtold, Indie-Entwickler aus Deutschland'],
@@ -66,9 +65,9 @@ const CONTENT = {
     descriptionsIntro: 'Zum direkten Übernehmen, in drei Längen.',
     descLabels: ['Eine Zeile', 'Ein Absatz', 'Ausführlich'],
     descriptions: [
-      'Intake ist ein Kalorienzähler ohne Abo, ohne Account und ohne Gamification, zum Einmalpreis von 6,99 Euro.',
-      'Intake ist ein Kalorienzähler für iOS und Android, der ohne Abo, ohne Account und ohne Gamification auskommt. Die App kostet einmalig 6,99 Euro, alle Daten bleiben auf dem Gerät, und die Lebensmittel-Datenbank mit rund 3 Millionen Einträgen ist in der EU gehostet. Optionale KI-Funktionen lassen sich wahlweise über ein Abo oder mit einem eigenen API-Schlüssel nutzen.',
-      'Intake ist ein Kalorienzähler für iOS und Android, entwickelt von einem einzelnen Entwickler aus Deutschland. Anders als die großen Anbieter kommt Intake ohne Abo aus: Die App kostet einmalig 6,99 Euro und hat keine Premium-Wall, keine Streaks, keine Punkte und keine ungefragten Ernährungstipps. Es gibt kein Kontosystem, alle Daten bleiben auf dem Gerät, ein optionales Backup über iCloud oder Google Drive ist Ende zu Ende verschlüsselt. Die Lebensmittel-Datenbank umfasst rund 3 Millionen Einträge aus Open Food Facts, dem Bundeslebensmittelschlüssel und der USDA-Datenbank, ist in der EU gehostet und wird täglich aktualisiert. Die optionalen KI-Funktionen erfassen Mahlzeiten per Foto oder Text und lassen sich entweder über ein Abo oder mit einem eigenen API-Schlüssel von ChatGPT, Claude oder Gemini nutzen. Beide Plattform-Apps sind nativ gebaut und auf demselben Funktionsstand.',
+      'Intake ist ein Kalorienzähler zum Einmalpreis von 6,99 Euro. Intake AI ist ein optionales Abo.',
+      'Intake ist ein Kalorienzähler für iOS und Android, der ohne Konto und Gamification auskommt. Die App kostet einmalig 6,99 Euro, alle Daten bleiben auf dem Gerät, und die Lebensmittel-Datenbank mit rund 3 Millionen Einträgen ist in der EU gehostet. Optionale KI-Funktionen lassen sich wahlweise über ein Abo oder mit einem eigenen API-Schlüssel nutzen.',
+      'Intake ist ein Kalorienzähler für iOS und Android, entwickelt von einem einzelnen Entwickler aus Deutschland. Die Basis-App kostet einmalig 6,99 Euro und hat keine Premium-Wall, keine Streaks, keine Punkte und keine ungefragten Ernährungstipps. Es gibt kein Kontosystem, alle Daten bleiben auf dem Gerät, ein optionales Backup über iCloud oder Google Drive ist Ende zu Ende verschlüsselt. Die Lebensmittel-Datenbank umfasst rund 3 Millionen Einträge aus Open Food Facts, dem Bundeslebensmittelschlüssel und der USDA-Datenbank, ist in der EU gehostet und wird täglich aktualisiert. Die optionalen KI-Funktionen erfassen Mahlzeiten per Foto oder Text und lassen sich entweder über ein Abo oder mit einem eigenen API-Schlüssel von ChatGPT, Claude oder Gemini nutzen. Beide Plattform-Apps sind nativ gebaut und auf demselben Funktionsstand.',
     ],
 
     storyTitle: 'Die Geschichte dahinter',
@@ -117,9 +116,9 @@ const CONTENT = {
     factsTitle: 'Facts',
     facts: [
       ['Name', 'Intake: Calorie Counter & Diet'],
-      ['Short description', 'A calorie counter with no subscription, no account and no nonsense'],
-      ['Price', '€6.99 once. No subscription, no premium wall.'],
-      ['Intake AI', 'Optional subscription, or bring your own API key'],
+      ['Short description', 'A one-time purchase calorie tracker with no account required'],
+      ['Price', '€6.99 once for the core app.'],
+      ['Intake AI', 'Optional subscription. Basic AI logging also works with your own API key.'],
       ['Platforms', 'iOS, iPadOS, Apple Watch, Android'],
       ['Technology', 'Native: Swift/SwiftUI on iOS, Kotlin/Jetpack Compose on Android'],
       ['Developer', 'Tobias Bechtold, indie developer based in Germany'],
@@ -135,9 +134,9 @@ const CONTENT = {
     descriptionsIntro: 'Copy and paste, in three lengths.',
     descLabels: ['One line', 'One paragraph', 'Long form'],
     descriptions: [
-      'Intake is a calorie counter with no subscription, no account and no gamification, for a one-time price of €6.99.',
-      'Intake is a calorie counter for iOS and Android that works without a subscription, without an account and without gamification. The app costs €6.99 once, all data stays on the device, and the food database of around 3 million items is hosted in the EU. Optional AI features can be used either through a subscription or with your own API key.',
-      'Intake is a calorie counter for iOS and Android, built by a single developer in Germany. Unlike the larger apps in the category, Intake has no subscription: it costs €6.99 once and has no premium wall, no streaks, no points and no unsolicited nutrition advice. There is no account system, all data stays on the device, and an optional backup via iCloud or Google Drive is end-to-end encrypted. The food database holds around 3 million items from Open Food Facts, the German Bundeslebensmittelschlüssel and the USDA database, is hosted in the EU and updated daily. Optional AI features log meals from a photo or a text description, and can be used either through a subscription or with your own API key from ChatGPT, Claude or Gemini. Both platform apps are built natively and are at the same feature level.',
+      'Intake is a calorie counter for a one-time price of €6.99. Intake AI is an optional subscription.',
+      'Intake is a calorie counter for iOS and Android that works without an account or gamification. The app costs €6.99 once, all data stays on the device, and the food database of around 3 million items is hosted in the EU. Optional AI features can be used either through a subscription or with your own API key.',
+      'Intake is a calorie counter for iOS and Android, built by a single developer in Germany. The core app costs €6.99 once and has no premium wall, no streaks, no points and no unsolicited nutrition advice. There is no account system, all data stays on the device, and an optional backup via iCloud or Google Drive is end-to-end encrypted. The food database holds around 3 million items from Open Food Facts, the German Bundeslebensmittelschlüssel and the USDA database, is hosted in the EU and updated daily. Optional AI features log meals from a photo or a text description, and can be used either through a subscription or with your own API key from ChatGPT, Claude or Gemini. Both platform apps are built natively and are at the same feature level.',
     ],
 
     storyTitle: 'The story behind it',
@@ -289,7 +288,7 @@ const breadcrumbs = [
                     </span>
                   </a>
                 ) : (
-                  <div class="feature-card flex items-center gap-4 opacity-50">
+                  <div class="feature-card flex items-center gap-4">
                     <Download class="h-5 w-5 shrink-0 text-foreground/40" aria-hidden="true" />
                     <span class="flex flex-col">
                       <span class="text-[15px] font-semibold text-foreground/70">{meta.label}</span>
@@ -330,10 +329,10 @@ const breadcrumbs = [
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={getPressMentionLabel(lang, mention)}
-                class="feature-card flex items-center gap-4 no-underline"
+                class="feature-card grid grid-cols-[1fr_auto] items-center gap-4 no-underline sm:flex"
               >
-                <img src={mention.logoSrc} alt="" aria-hidden="true" class="h-5 w-auto shrink-0 opacity-70" />
-                <span class="flex flex-col">
+                <img data-white-wordmark={mention.whiteWordmark} src={mention.logoSrc} alt="" aria-hidden="true" class="h-5 w-auto shrink-0 opacity-80" />
+                <span class="col-span-2 row-start-2 flex min-w-0 flex-col gap-1 [overflow-wrap:anywhere]">
                   <span class="text-[15px] text-foreground">{mention.articleTitle}</span>
                   <span class="text-sm text-muted-foreground">{mention.name}</span>
                 </span>
@@ -354,10 +353,10 @@ const breadcrumbs = [
             <Mail class="h-4 w-4" aria-hidden="true" />
             {content.contactCta}
           </a>
-          <a href={APP_STORE_URL} target="_blank" rel="noopener noreferrer" class="btn-secondary">
+          <a href={getAppStoreUrl(lang)} data-store-cta="ios" data-cta-location="cta" target="_blank" rel="noopener noreferrer" class="btn-secondary">
             {content.storeCtaIos}
           </a>
-          <a href={PLAY_STORE_URL} target="_blank" rel="noopener noreferrer" class="btn-secondary">
+          <a href={getGooglePlayUrl()} data-store-cta="android" data-cta-location="cta" target="_blank" rel="noopener noreferrer" class="btn-secondary">
             {content.storeCtaAndroid}
           </a>
         </div>

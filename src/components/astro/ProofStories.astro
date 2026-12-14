@@ -18,76 +18,65 @@ const stories = [
   {
     title: t('proofStoryTrackFastTitle'),
     body: t('proofStoryTrackFastBody'),
-    points: [
-      t('proofStoryTrackFastPointOne'),
-      t('proofStoryTrackFastPointTwo'),
-      t('proofStoryTrackFastPointThree'),
-    ],
-    image: addFood.src,
+    image: `/demo/${lang}-add-food.webp`,
     alt: addFood.alt,
   },
   {
     title: t('proofStorySeeMattersTitle'),
     body: t('proofStorySeeMattersBody'),
-    points: [
-      t('proofStorySeeMattersPointOne'),
-      t('proofStorySeeMattersPointTwo'),
-      t('proofStorySeeMattersPointThree'),
-    ],
-    image: statistics.src,
+    image: `/demo/${lang}-stats.webp`,
     alt: statistics.alt,
   },
   {
     title: t('proofStoryStayControlTitle'),
     body: t('proofStoryStayControlBody'),
-    points: [
-      t('proofStoryStayControlPointOne'),
-      t('proofStoryStayControlPointTwo'),
-      t('proofStoryStayControlPointThree'),
-    ],
-    image: dashboard.src,
+    image: `/demo/${lang}-today.webp`,
     alt: dashboard.alt,
   },
 ];
 ---
-<section class="section-gradient py-20 md:py-24">
-  <div class="container">
-    <div class="mx-auto max-w-3xl text-center">
-      <p class="section-kicker justify-center">{t('comparisonIntake')}</p>
-      <h2 class="mt-4 text-3xl text-foreground md:text-5xl">{t('proofStoriesTitle')}</h2>
-      <p class="mt-4 text-base text-foreground/50 md:text-lg">{t('proofStoriesSubtitle')}</p>
-    </div>
+<section class="container grid items-center gap-10 py-10 md:grid-cols-2 md:gap-16 md:pb-16 lg:w-[90%]" data-stories>
+  <div class="preview order-last grid place-items-center overflow-hidden rounded-3xl pt-10 md:order-first">
+    <picture>
+      <source media="(prefers-color-scheme: light)" srcset={stories[0].image.replace(lang+'-', lang+'-light-')} />
+      <img src={stories[0].image} alt={stories[0].alt} width="720" height="1472" loading="lazy" />
+    </picture>
+  </div>
+  <div>
+    <h2 class="mb-8 text-4xl md:text-5xl">{lang === 'de' ? 'Dein Tag mit Intake.' : 'Your day with Intake.'}</h2>
+    {stories.map((story,i) => (
+      <details name="stories" open={i === 0} data-image={story.image} data-light={story.image.replace(lang+'-', lang+'-light-')} data-alt={story.alt}>
+        <summary>{story.title}</summary>
+        <p class="pb-6 leading-relaxed text-foreground/70">{story.body}</p>
+      </details>
+    ))}
 
-    <div class="mt-12 space-y-8">
-      {stories.map((story, index) => (
-        <article
-          class:list={[
-            'proof-story-card reveal',
-            index % 2 === 1 && 'md:[&>.proof-story-media]:order-2',
-          ]}
-        >
-          <div class="proof-story-media">
-            <img
-              src={story.image}
-              alt={story.alt}
-              loading="lazy"
-              decoding="async"
-              class="w-full rounded-xl border border-white/[0.08] bg-black/20 object-cover"
-            />
-          </div>
-          <div class="proof-story-copy">
-            <h3 class="text-2xl font-semibold text-foreground md:text-3xl">{story.title}</h3>
-            <p class="mt-4 text-base leading-7 text-foreground/50">{story.body}</p>
-            <ul class="mt-6 grid gap-3">
-              {story.points.map((point) => (
-                <li class="rounded-lg border border-white/[0.08] bg-white/[0.02] px-4 py-3 text-sm font-medium text-foreground/85">
-                  {point}
-                </li>
-              ))}
-            </ul>
-          </div>
-        </article>
-      ))}
-    </div>
   </div>
 </section>
+<style>
+  .preview {height:clamp(340px,45vw,540px);background:radial-gradient(ellipse at bottom,#532237,#17141b)}
+  picture {width:min(68%,325px)}
+  details {border-top:1px solid #ffffff20}
+  summary {list-style:none;cursor:pointer;font-size:1.25rem;font-weight:600;padding:1.25rem 0}
+  summary::-webkit-details-marker {display:none}
+  summary::after {content:'+';float:right}
+  details[open] summary {color:hsl(var(--primary))}
+  details[open] summary::after {content:'−'}
+</style>
+<script>
+  const image = document.querySelector<HTMLImageElement>('[data-stories] img');
+  const source = document.querySelector<HTMLSourceElement>('[data-stories] source');
+  if (source) {
+    const sync = () => { source.media = document.documentElement.classList.contains('light') ? 'all' : 'not all'; };
+    sync();
+    new MutationObserver(sync).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+  }
+  document.querySelectorAll<HTMLDetailsElement>('[data-stories] details').forEach(item => {
+    item.addEventListener('toggle', () => {
+      if (!item.open || !image || !item.dataset.image) return;
+      if (source && item.dataset.light) source.srcset = item.dataset.light;
+      image.src = item.dataset.image;
+      image.alt = item.dataset.alt ?? '';
+    });
+  });
+</script>

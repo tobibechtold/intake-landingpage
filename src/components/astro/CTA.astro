@@ -1,4 +1,5 @@
 ---
+import { formatAppPrice } from '@/lib/appFacts';
 import appStoreBadge from '@/assets/app-store-badge.svg';
 import googlePlayBadge from '@/assets/google-play-badge.png';
 import { getAppStoreUrl, getGooglePlayUrl } from '@/lib/storeLinks';
@@ -7,20 +8,35 @@ import type { Language } from '@/i18n/translations';
 
 interface Props {
   lang: Language;
+  compact?: boolean;
 }
 
-const { lang } = Astro.props;
+const { lang, compact } = Astro.props;
 const t = useT(lang);
 ---
 <section id="cta" class="py-24">
   <div class="container">
-    <div class="glass-card reveal mx-auto max-w-3xl p-12 text-center md:p-16">
+    <div class="mx-auto max-w-3xl text-center">
+      {compact ? (
+        <h2 class="mb-8 text-3xl text-foreground md:text-5xl">
+          {lang === 'de' ? 'Einmal kaufen.' : 'Buy once.'}
+          <span class="text-primary"> {formatAppPrice(lang)}</span>
+        </h2>
+      ) : (<>
       <h2 class="mb-4 text-3xl text-foreground md:text-4xl">{t('ctaTitle')}</h2>
       <p class="mx-auto mb-8 max-w-lg text-lg text-foreground/50">{t('ctaDescription')}</p>
+      </>)}
 
+      {compact && (
+        <p class="mx-auto mb-8 max-w-lg text-balance leading-relaxed text-foreground/75">
+          {lang === 'de'
+            ? 'Das Intake-AI-Abo ist optional. Mit eigenem API-Schlüssel kannst du Mahlzeiten auch ohne Abo per Foto oder Text erfassen. Dabei können Anbietergebühren anfallen.'
+            : 'Intake AI is an optional subscription. With your own API key, you can log meals by photo or text without that subscription. Your AI provider may charge for usage.'}
+        </p>
+      )}
       {/* data-store-cta is read by the delegated listener in src/scripts/bootstrap.ts —
           static markup has no onClick, so tracking is attribute-driven. */}
-      <div class="flex flex-col items-center justify-center gap-4 sm:flex-row">
+      <div class="store-row flex items-center justify-center gap-3">
         <a
           href={getAppStoreUrl(lang)}
           target="_blank"
