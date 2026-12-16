@@ -26,4 +26,4 @@ steps:
       image: ./assets/en/ios/3.webp
 ---
 
-Tap the ring and it shows the calories you’ve eaten instead of the ones left. Its color tells you how the day is going: green is on track, orange is getting tight, red is over target.
+Tap the ring and it shows the calories you’ve eaten instead of the ones left. Its color tells you how the day is going: green is on track, orange is getting tight, red is over target. With the goal Gain, it turns green just before you reach your target and stays green above it. Well below the target, it is orange.

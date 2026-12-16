@@ -25,6 +25,6 @@ steps:
       image: ./assets/de/ios/3.webp
 ---
 
-Mit den Pfeilen blätterst du zu anderen Monaten. Tage ohne Einträge bleiben ohne Farbe.
+Mit den Pfeilen blätterst du zu anderen Monaten. Tage ohne Einträge bleiben ohne Farbe. Mit dem Ziel „Zunehmen“ ist ein Tag grün, sobald du dein Kalorienziel fast oder ganz erreichst, auch wenn du darüber liegst, und orange, wenn du deutlich darunter bleibst.
 
 Dieselben Farben zeigt die Wochenleiste oben auf Heute. Auf dem iPhone blendest du sie dort unter Einstellungen > „Darstellung“ > „Kalorienstatus in der Tagesleiste anzeigen“ aus, auf Android mit „Tagesstreifen-Indikatoren“.
