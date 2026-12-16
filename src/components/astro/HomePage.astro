@@ -1,0 +1,69 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import StructuredData from '@/components/astro/StructuredData.astro';
+import { softwareApplication, organization } from '@/lib/structuredData';
+import { pageProps } from '@/lib/pageSeo';
+import { loadReleases } from '@/lib/loadReleases';
+
+
+import MobileIntakeAIBanner from '@/components/astro/MobileIntakeAIBanner.astro';
+import PressMentions from '@/components/astro/PressMentions.astro';
+import WhySwitch from '@/components/astro/WhySwitch.astro';
+import TopicPages from '@/components/astro/TopicPages.astro';
+import ProofStories from '@/components/astro/ProofStories.astro';
+import IntakeAITeaser from '@/components/astro/IntakeAITeaser.astro';
+import Features from '@/components/astro/Features.astro';
+import ProductUpdatesPreview from '@/components/astro/ProductUpdatesPreview.astro';
+import FeatureVoting from '@/components/astro/FeatureVoting.astro';
+import CTA from '@/components/astro/CTA.astro';
+import Footer from '@/components/astro/Footer.astro';
+
+import Header from '@/components/astro/Header.astro';
+import Hero from '@/components/astro/Hero.astro';
+import Reviews from '@/components/astro/Reviews.astro';
+import ScreenshotGallery from '@/components/astro/ScreenshotGallery.astro';
+
+interface Props { route: '/' | '/en' }
+const { route } = Astro.props;
+const { lang, alternateHref } = pageProps(route);
+const releases = await loadReleases(lang);
+---
+<BaseLayout route={route}>
+  <StructuredData schema={[softwareApplication(lang, route), organization(lang)]} />
+  <div class="min-h-screen">
+    <Header lang={lang} alternateHref={alternateHref} />
+    <main>
+      <Hero lang={lang} />
+      <PressMentions lang={lang} />
+      <Reviews lang={lang} />
+      <ProofStories lang={lang} />
+      <details class="container max-w-5xl more-content">
+        <summary class="mx-auto w-fit cursor-pointer py-3 text-sm text-foreground/65 hover:text-foreground">
+          {lang === 'de' ? 'Mehr über Intake' : 'More about Intake'}
+        </summary>
+        <details class="explore">
+          <summary>{lang === 'de' ? 'Warum zu Intake wechseln?' : 'Why switch to Intake?'}</summary>
+          <WhySwitch lang={lang} />
+          <TopicPages lang={lang} />
+        </details>
+        <details class="explore">
+          <summary>{lang === 'de' ? 'Alle Funktionen und Screenshots' : 'All features and screenshots'}</summary>
+          <ScreenshotGallery lang={lang} />
+          <Features lang={lang} />
+        </details>
+        <details class="explore">
+          <summary>Intake AI</summary>
+          <MobileIntakeAIBanner lang={lang} />
+          <IntakeAITeaser lang={lang} />
+        </details>
+        <details class="explore">
+          <summary>{lang === 'de' ? 'Updates und Roadmap' : 'Updates and roadmap'}</summary>
+          <ProductUpdatesPreview lang={lang} releases={releases} />
+          <FeatureVoting lang={lang} />
+        </details>
+      </details>
+      <CTA lang={lang} compact />
+    </main>
+    <Footer lang={lang} />
+  </div>
+</BaseLayout>

@@ -10,6 +10,7 @@ export interface PressMention {
   articleTitle: string;
   articleUrl: string;
   logoSrc: string;
+  whiteWordmark?: boolean;
   visibleLabel?: string;
   /** Tailwind height classes for the homepage strip. Stacked marks need more than the wordmark default. */
   logoClass?: string;
@@ -22,6 +23,7 @@ export const PRESS_MENTIONS: PressMention[] = [
     articleUrl:
       "https://www.macwelt.de/article/3108243/iphone-kalorienzahler-intake-mein-personliches-experiment.html",
     logoSrc: macweltLogo.src,
+    whiteWordmark: true,
   },
   {
     name: "iPhone-Ticker",
@@ -46,6 +48,7 @@ export const PRESS_MENTIONS: PressMention[] = [
     articleUrl:
       "https://stadt-bremerhaven.de/intake-schlanke-alternative-zum-foodtracking-ohne-gamification-und-abonnements/",
     logoSrc: stadtBremerhavenLogo.src,
+    whiteWordmark: true,
   },
   {
     name: "Android User",

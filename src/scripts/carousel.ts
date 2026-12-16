@@ -1,5 +1,5 @@
 /**
- * Prev/next controls for the screenshot row.
+ * Prev/next controls for screenshots and reviews.
  *
  * The row itself is CSS scroll-snap and works without this — touch, trackpad and
  * shift+wheel all scroll it natively. This only adds the desktop affordance that
@@ -24,8 +24,15 @@ const init = () => {
       next.disabled = track.scrollLeft >= max - 1;
     };
 
-    prev.addEventListener('click', () => track.scrollBy({ left: -step(), behavior: 'smooth' }));
-    next.addEventListener('click', () => track.scrollBy({ left: step(), behavior: 'smooth' }));
+    const behavior = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth';
+    track.addEventListener('keydown', (event) => {
+      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+      event.preventDefault();
+      track.scrollBy({ left: event.key === 'ArrowLeft' ? -step() : step(), behavior });
+    });
+    new ResizeObserver(sync).observe(track);
+    prev.addEventListener('click', () => track.scrollBy({ left: -step(), behavior }));
+    next.addEventListener('click', () => track.scrollBy({ left: step(), behavior }));
     track.addEventListener('scroll', sync, { passive: true });
     window.addEventListener('resize', sync);
 

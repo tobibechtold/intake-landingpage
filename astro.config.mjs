@@ -23,7 +23,8 @@ import { whatsNewAssets } from './src/lib/whatsNewAssets.mjs';
 export default defineConfig({
   site: 'https://www.getintake.de',
   output: 'static',
-  trailingSlash: 'never',
+  // Accept cached directory URLs in local preview. Vercel canonicalizes production URLs.
+  trailingSlash: process.env.npm_lifecycle_event === 'preview' ? 'ignore' : 'never',
   build: { format: 'directory' },
   // NOTE: sitemap() is deliberately configured without its `i18n` option.
   // That option assumes the same path under each locale prefix, but this site

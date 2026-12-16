@@ -5,7 +5,14 @@ const initMenu = () => {
   const openBtn = document.querySelector<HTMLButtonElement>('[data-nav-open]');
   if (!dialog || !openBtn) return;
 
-  openBtn.addEventListener('click', () => dialog.showModal());
+  openBtn.addEventListener('click', () => {
+    dialog.showModal();
+    openBtn.setAttribute('aria-expanded', 'true');
+  });
+  dialog.addEventListener('close', () => openBtn.setAttribute('aria-expanded', 'false'));
+  matchMedia('(min-width: 1024px)').addEventListener('change', ({ matches }) => {
+    if (matches && dialog.open) dialog.close();
+  });
 
   for (const el of dialog.querySelectorAll('[data-nav-close]')) {
     el.addEventListener('click', () => dialog.close());

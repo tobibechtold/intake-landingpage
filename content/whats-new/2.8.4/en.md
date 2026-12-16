@@ -1,6 +1,6 @@
 ---
 version: "2.8.4"
-publishedAt: "2026-12-20"
+publishedAt: "2026-12-13"
 title: "What's new in Intake 2.8.4"
 summary: "With the goal Gain, the ring and the calendar now show green when you reach your calorie target."
 coverImage: "./assets/cover.svg"

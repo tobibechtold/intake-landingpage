@@ -20,7 +20,7 @@ const pageDescription = description ?? seo.description;
 const ogImage = new URL('/og-image.png', SITE_ORIGIN).href;
 ---
 <!doctype html>
-<html lang={seo.lang}>
+<html lang={seo.lang} class="dark">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -45,7 +45,53 @@ const ogImage = new URL('/og-image.png', SITE_ORIGIN).href;
     <!-- Carried over verbatim from the deleted index.html. Every tag below was live
          in production; dropping any of them is a silent regression. -->
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
-    <meta name="theme-color" content="#000000" />
+    <meta name="theme-color" content="#0b0b0f" />
+    <!-- Resolve before first paint, independently of analytics and hydration. -->
+    <script is:inline>
+      (() => {
+        const key = 'intake-theme';
+        const root = document.documentElement;
+        const system = matchMedia('(prefers-color-scheme: dark)');
+        const picker = () => document.querySelector('[data-theme-picker]');
+        function apply(value) {
+          const mode = value === 'dark' || value === 'light' ? value : 'system';
+          const dark = mode === 'system' ? system.matches : mode === 'dark';
+          root.dataset.mode = mode;
+          if (!root.classList.contains(dark ? 'dark' : 'light')) {
+            root.toggleAttribute("data-changing-theme", true);
+            requestAnimationFrame(() => requestAnimationFrame(() => root.removeAttribute("data-changing-theme")));
+            root.classList.replace(dark ? 'light' : 'dark', dark ? 'dark' : 'light');
+          }
+          document.querySelector('meta[name="theme-color"]').content = dark ? '#0b0b0f' : '#fdfcfb';
+          const input = picker();
+          if (input) input.value = mode;
+        }
+        function restore() {
+          try { apply(localStorage.getItem(key)); }
+          catch { apply(root.dataset.mode); }
+        }
+        restore();
+        system.addEventListener('change', () => apply(root.dataset.mode));
+        window.addEventListener('storage', event => {
+          if (event.key === key || event.key === null) restore();
+        });
+        window.addEventListener('pageshow', event => {
+          if (event.persisted) restore();
+        });
+        document.addEventListener('DOMContentLoaded', () => {
+          const input = picker();
+          if (!input) return;
+          input.value = root.dataset.mode;
+          input.addEventListener('change', () => {
+            apply(input.value);
+            try {
+              if (input.value === 'system') localStorage.removeItem(key);
+              else localStorage.setItem(key, input.value);
+            } catch { /* The current page still works with blocked storage. */ }
+          });
+        });
+      })();
+    </script>
     <meta name="color-scheme" content="dark light" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />

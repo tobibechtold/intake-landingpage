@@ -1,406 +1,406 @@
 {
   "/": {
-    "words": 1146,
-    "sha": "de5935f8f8808feb"
+    "words": 1103,
+    "sha": "a069753969991459"
   },
   "/404": {
     "words": 70,
-    "sha": "08209caecd581a09"
+    "sha": "69fd7d53bbe37121"
   },
   "/en": {
-    "words": 1227,
-    "sha": "e62169df32978137"
+    "words": 1171,
+    "sha": "84a699c3e67c01d1"
   },
   "/en/calorie-counter-no-subscription": {
-    "words": 300,
-    "sha": "a2c11e164ed668f0"
+    "words": 289,
+    "sha": "94f47f0a3748a45e"
   },
   "/en/calorie-tracker-no-account": {
-    "words": 303,
-    "sha": "279adddd8e382197"
+    "words": 298,
+    "sha": "0ae74fd7570d88af"
   },
   "/en/comparisons": {
-    "words": 257,
-    "sha": "a8deeae474f08610"
+    "words": 253,
+    "sha": "96bca70dcc0d4f29"
   },
   "/en/comparisons/fddb-alternative": {
-    "words": 463,
-    "sha": "12aa415a534277cb"
+    "words": 459,
+    "sha": "22d307dbd8064000"
   },
   "/en/comparisons/yazio-alternative": {
-    "words": 479,
-    "sha": "efec4b6e99e05b99"
+    "words": 475,
+    "sha": "02732f93c83bf7db"
   },
   "/en/features": {
-    "words": 573,
-    "sha": "7f74802b9c109940"
+    "words": 568,
+    "sha": "bfa5bb5f7f32b820"
   },
   "/en/help": {
-    "words": 1300,
-    "sha": "b88ce3dfb5273e95"
+    "words": 1299,
+    "sha": "5e6394013ada3327"
   },
   "/en/intake-ai": {
-    "words": 680,
-    "sha": "cc9d03a7d2a9aa6f"
+    "words": 681,
+    "sha": "8f0ee219889d866d"
   },
   "/en/press": {
-    "words": 777,
-    "sha": "f0e48e0c57c60c98"
+    "words": 762,
+    "sha": "ecb0ba03a0c7884a"
   },
   "/en/privacy": {
-    "words": 538,
-    "sha": "87ca06c005a7231f"
+    "words": 537,
+    "sha": "11a945358cd59df2"
   },
   "/en/terms": {
-    "words": 427,
-    "sha": "82533fd814b6cd01"
+    "words": 426,
+    "sha": "d3d552a5714439b0"
   },
   "/en/whats-new": {
-    "words": 3239,
-    "sha": "d700ac4458d4156b"
+    "words": 3238,
+    "sha": "432c609b3f0367cd"
   },
   "/en/whats-new/2.1.1": {
-    "words": 438,
-    "sha": "a590f2b3459b754b"
+    "words": 437,
+    "sha": "885206f6c978e651"
   },
   "/en/whats-new/2.1.2": {
-    "words": 114,
-    "sha": "0c9bdeaed43dc508"
+    "words": 113,
+    "sha": "1438fc9c33d03077"
   },
   "/en/whats-new/2.1.3": {
-    "words": 321,
-    "sha": "5d7881020a7b2b5c"
+    "words": 320,
+    "sha": "39479eb4e21a4d1c"
   },
   "/en/whats-new/2.1.4": {
-    "words": 484,
-    "sha": "fb75a33301be5677"
+    "words": 483,
+    "sha": "9a54399f2024f9f7"
   },
   "/en/whats-new/2.2.0": {
-    "words": 567,
-    "sha": "ed49dd72d6322954"
+    "words": 566,
+    "sha": "160bf03795f94c7b"
   },
   "/en/whats-new/2.2.1": {
-    "words": 215,
-    "sha": "145164504c1cc851"
+    "words": 214,
+    "sha": "4f2ca752669664b1"
   },
   "/en/whats-new/2.2.2": {
-    "words": 372,
-    "sha": "1c966dda4993df27"
+    "words": 371,
+    "sha": "b5d5759130f0bf8d"
   },
   "/en/whats-new/2.3.0": {
-    "words": 435,
-    "sha": "d52918d923f64a0e"
+    "words": 434,
+    "sha": "12868c2e5cda2c53"
   },
   "/en/whats-new/2.3.1": {
-    "words": 373,
-    "sha": "b538dddfc844c5aa"
+    "words": 372,
+    "sha": "2a04917687fea0c0"
   },
   "/en/whats-new/2.3.2": {
-    "words": 376,
-    "sha": "fa37253ae3fb38ae"
+    "words": 375,
+    "sha": "de681ef721f3bac8"
   },
   "/en/whats-new/2.4.0": {
-    "words": 582,
-    "sha": "d2de719d11d72729"
+    "words": 581,
+    "sha": "eae0b44dddfb7ea2"
   },
   "/en/whats-new/2.4.1": {
-    "words": 338,
-    "sha": "6aaaed25ad6a46c9"
+    "words": 337,
+    "sha": "60ba1e3df30410de"
   },
   "/en/whats-new/2.4.2": {
-    "words": 238,
-    "sha": "2cc3d25a54e05042"
+    "words": 237,
+    "sha": "403b89dac0e2ff4c"
   },
   "/en/whats-new/2.4.3": {
-    "words": 329,
-    "sha": "2d5ec5507fb3f62c"
+    "words": 328,
+    "sha": "8835bfd4a293fc5e"
   },
   "/en/whats-new/2.4.4": {
-    "words": 361,
-    "sha": "78e86e829c5b0393"
+    "words": 360,
+    "sha": "551a168f229f0b9f"
   },
   "/en/whats-new/2.4.5": {
-    "words": 361,
-    "sha": "2a2cc06ec85d827a"
+    "words": 360,
+    "sha": "d0506285a0c94a69"
   },
   "/en/whats-new/2.4.6": {
-    "words": 336,
-    "sha": "c78c406bd60a308c"
+    "words": 335,
+    "sha": "67bd8f5ae8784e7e"
   },
   "/en/whats-new/2.4.7": {
-    "words": 251,
-    "sha": "706ad6903744fb82"
+    "words": 250,
+    "sha": "07b749fadabd7896"
   },
   "/en/whats-new/2.5.0": {
-    "words": 390,
-    "sha": "515dc27ed10d9b98"
+    "words": 389,
+    "sha": "d98c6b8b8db8dfce"
   },
   "/en/whats-new/2.5.1": {
-    "words": 1225,
-    "sha": "9a3b21b65164f200"
+    "words": 1224,
+    "sha": "8d4e53b9fae72aa6"
   },
   "/en/whats-new/2.5.2": {
-    "words": 241,
-    "sha": "92f69ad5bf04fd08"
+    "words": 240,
+    "sha": "8af185249d947b9f"
   },
   "/en/whats-new/2.6.0": {
-    "words": 659,
-    "sha": "e2f4507891e5c813"
+    "words": 658,
+    "sha": "5af3ec58efd7bf45"
   },
   "/en/whats-new/2.6.1": {
-    "words": 583,
-    "sha": "8e52107e5a0e0deb"
+    "words": 582,
+    "sha": "827d14c60756a0cb"
   },
   "/en/whats-new/2.6.2": {
-    "words": 615,
-    "sha": "8be1bb159c7beee3"
+    "words": 614,
+    "sha": "661e18b873d0764f"
   },
   "/en/whats-new/2.6.3": {
-    "words": 823,
-    "sha": "4d6852dbf323be09"
+    "words": 822,
+    "sha": "05d8a18a6b4f56af"
   },
   "/en/whats-new/2.7.0": {
-    "words": 618,
-    "sha": "dc942a25dc782833"
+    "words": 617,
+    "sha": "d21aa3063305c8cb"
   },
   "/en/whats-new/2.7.1": {
-    "words": 1673,
-    "sha": "3a714f5b0f3232be"
+    "words": 1672,
+    "sha": "e25061b618b1c11a"
   },
   "/en/whats-new/2.7.2": {
-    "words": 1228,
-    "sha": "f637fa92aa2cbd56"
+    "words": 1227,
+    "sha": "5d5b5386f2952c9b"
   },
   "/en/whats-new/2.7.3": {
-    "words": 1095,
-    "sha": "b2e8cdeadb11d917"
+    "words": 1094,
+    "sha": "7e343e30cc05094d"
   },
   "/en/whats-new/2.7.4": {
-    "words": 759,
-    "sha": "1889db5da0df7c41"
+    "words": 758,
+    "sha": "108a5c68309e321b"
   },
   "/en/whats-new/2.7.5": {
-    "words": 248,
-    "sha": "9671b9b2a8b1d17c"
+    "words": 247,
+    "sha": "1afc2bde3fe5a0b1"
   },
   "/en/whats-new/2.7.6": {
-    "words": 148,
-    "sha": "24a09473997b1c5d"
+    "words": 147,
+    "sha": "7db4a2aaf91fa3e9"
   },
   "/en/whats-new/2.8.0": {
-    "words": 1262,
-    "sha": "95bde44c3ac23bb1"
+    "words": 1261,
+    "sha": "344ad751dfde384a"
   },
   "/en/whats-new/2.8.1": {
-    "words": 191,
-    "sha": "2aa7bfcc3de1e02a"
+    "words": 190,
+    "sha": "12a5057ff7ee7077"
   },
   "/en/whats-new/2.8.2": {
-    "words": 417,
-    "sha": "13f0bb7804854234"
+    "words": 416,
+    "sha": "4f345ce0699833ea"
   },
   "/en/whats-new/2.8.3": {
-    "words": 336,
-    "sha": "9c0baa070f4c3768"
+    "words": 335,
+    "sha": "83b58ba4233bdb20"
   },
   "/en/whats-new/2.8.4": {
-    "words": 211,
-    "sha": "aa547101003dc05e"
+    "words": 210,
+    "sha": "6d0e552ac83e816b"
   },
   "/funktionen": {
-    "words": 512,
-    "sha": "9165a478c240396e"
+    "words": 515,
+    "sha": "98e5246d77cb0525"
   },
   "/hilfe": {
     "words": 1148,
-    "sha": "0de09b56311c066f"
+    "sha": "788c44d7f0f71e4d"
   },
   "/intake-ai": {
-    "words": 632,
-    "sha": "f656628b786f0503"
+    "words": 643,
+    "sha": "0f53cf07ff11d346"
   },
   "/kalorien-tracker-ohne-konto": {
-    "words": 292,
-    "sha": "c10a5df8103c2660"
+    "words": 295,
+    "sha": "10f4628ee3e3d9ea"
   },
   "/kalorienzaehler-ohne-abo": {
-    "words": 277,
-    "sha": "6cda021dc2b5c09e"
+    "words": 286,
+    "sha": "aaf6e846cfc9df6b"
   },
   "/presse": {
-    "words": 704,
-    "sha": "98cfc1e3b2d2acd5"
+    "words": 689,
+    "sha": "a262981b54fe232c"
   },
   "/privacy": {
     "words": 587,
-    "sha": "3023e1a92be42c86"
+    "sha": "ca2693b583c65a62"
   },
   "/terms": {
     "words": 510,
-    "sha": "5479835d96345435"
+    "sha": "3bf75216a61cc0c0"
   },
   "/vergleiche": {
-    "words": 252,
-    "sha": "45688d22cbf39f72"
+    "words": 255,
+    "sha": "f70510e633097b34"
   },
   "/vergleiche/fddb-alternative": {
-    "words": 429,
-    "sha": "0f01cc825bc339d8"
+    "words": 432,
+    "sha": "c83c526d614b7a21"
   },
   "/vergleiche/yazio-alternative": {
-    "words": 414,
-    "sha": "d82185c37709793d"
+    "words": 417,
+    "sha": "5a77b7bf8c7f45d5"
   },
   "/whats-new": {
     "words": 2991,
-    "sha": "0602dbc53ae34390"
+    "sha": "26f3fc4861a5c4e7"
   },
   "/whats-new/2.1.1": {
     "words": 457,
-    "sha": "b6479af22ddf0c41"
+    "sha": "35b6904795ca326d"
   },
   "/whats-new/2.1.2": {
     "words": 127,
-    "sha": "59f1b5d44dba3d03"
+    "sha": "69e11712247c2645"
   },
   "/whats-new/2.1.3": {
     "words": 326,
-    "sha": "37953affaa26cea3"
+    "sha": "6d8352346e102acf"
   },
   "/whats-new/2.1.4": {
     "words": 471,
-    "sha": "029c6129cb97a4a9"
+    "sha": "69f0813b9cf4f219"
   },
   "/whats-new/2.2.0": {
     "words": 617,
-    "sha": "4b917a77b7809566"
+    "sha": "6e79b5b4e7396eb8"
   },
   "/whats-new/2.2.1": {
     "words": 200,
-    "sha": "0bacd023b7eda7dd"
+    "sha": "c842f073cf6bc98f"
   },
   "/whats-new/2.2.2": {
     "words": 425,
-    "sha": "ecc7111fc5681ba7"
+    "sha": "00452aa156b7b205"
   },
   "/whats-new/2.3.0": {
     "words": 447,
-    "sha": "dc00c2a049ccb89b"
+    "sha": "8d1ac516d1ed8fca"
   },
   "/whats-new/2.3.1": {
     "words": 369,
-    "sha": "7aba0aa357a8e136"
+    "sha": "6e216f9b7a4c0d9b"
   },
   "/whats-new/2.3.2": {
     "words": 373,
-    "sha": "9157cb9a41adc9f2"
+    "sha": "c523d3fbceceffb7"
   },
   "/whats-new/2.4.0": {
     "words": 554,
-    "sha": "cab2c41dbf75b78a"
+    "sha": "223290facfabf6ec"
   },
   "/whats-new/2.4.1": {
     "words": 323,
-    "sha": "4640c7fb6df9a1dd"
+    "sha": "8ca469092fde54c3"
   },
   "/whats-new/2.4.2": {
     "words": 217,
-    "sha": "11e90b678e554051"
+    "sha": "8e5ebea3e143c653"
   },
   "/whats-new/2.4.3": {
     "words": 321,
-    "sha": "d39a96718eb93421"
+    "sha": "79429cadf5b25397"
   },
   "/whats-new/2.4.4": {
     "words": 351,
-    "sha": "0ac63a7572b72598"
+    "sha": "061721582d00b311"
   },
   "/whats-new/2.4.5": {
     "words": 351,
-    "sha": "c38aad3d463441bd"
+    "sha": "90881337fab579aa"
   },
   "/whats-new/2.4.6": {
     "words": 340,
-    "sha": "88cd9195dfd19486"
+    "sha": "3bf37179bc41ca49"
   },
   "/whats-new/2.4.7": {
     "words": 244,
-    "sha": "707df137dc3a4d18"
+    "sha": "33e027df170def57"
   },
   "/whats-new/2.5.0": {
     "words": 385,
-    "sha": "bcb2f5019e71db46"
+    "sha": "0762259a849b6e88"
   },
   "/whats-new/2.5.1": {
     "words": 1149,
-    "sha": "c808e36edc70d96f"
+    "sha": "07a6cb6bddd0dd99"
   },
   "/whats-new/2.5.2": {
     "words": 243,
-    "sha": "d4abd0afc326470c"
+    "sha": "1f309968cac43582"
   },
   "/whats-new/2.6.0": {
     "words": 616,
-    "sha": "1a9a30d58d71ce09"
+    "sha": "89b42b16767673d5"
   },
   "/whats-new/2.6.1": {
     "words": 544,
-    "sha": "98bada1ed602e0ea"
+    "sha": "0691c1c1a86f3afe"
   },
   "/whats-new/2.6.2": {
     "words": 595,
-    "sha": "0c612043e3ebdae7"
+    "sha": "4df26989fa192884"
   },
   "/whats-new/2.6.3": {
     "words": 794,
-    "sha": "dc9f372e9fbd830e"
+    "sha": "3501bb58d8b2e399"
   },
   "/whats-new/2.7.0": {
     "words": 622,
-    "sha": "de8603b12517ad0b"
+    "sha": "0ec65868d3825d44"
   },
   "/whats-new/2.7.1": {
     "words": 1615,
-    "sha": "ad6415143cc7b412"
+    "sha": "d81f6c649b2e1d85"
   },
   "/whats-new/2.7.2": {
     "words": 1170,
-    "sha": "712f8d97b48002c3"
+    "sha": "ff2658d30395e4da"
   },
   "/whats-new/2.7.3": {
     "words": 1039,
-    "sha": "2d369fc60bd4a551"
+    "sha": "6ffc7209b94b1e87"
   },
   "/whats-new/2.7.4": {
     "words": 774,
-    "sha": "9e0bafd499dd9e14"
+    "sha": "d171f3b4b7d0ea00"
   },
   "/whats-new/2.7.5": {
     "words": 244,
-    "sha": "9616f11349c5b19d"
+    "sha": "22822480e1551229"
   },
   "/whats-new/2.7.6": {
     "words": 144,
-    "sha": "a2fb6dc7daa191cd"
+    "sha": "ce3e44271a1ca1fd"
   },
   "/whats-new/2.8.0": {
     "words": 1262,
-    "sha": "45f84536e71fa8c6"
+    "sha": "bd197d53c05cb754"
   },
   "/whats-new/2.8.1": {
     "words": 192,
-    "sha": "ca0aff0b09bcf6f3"
+    "sha": "b9f168e3e1a84ea9"
   },
   "/whats-new/2.8.2": {
     "words": 407,
-    "sha": "ae1374b7d2ef6383"
+    "sha": "2001300fbd046c07"
   },
   "/whats-new/2.8.3": {
     "words": 335,
-    "sha": "920d3b757bc5f91f"
+    "sha": "9c55ef805be47ee6"
   },
   "/whats-new/2.8.4": {
     "words": 198,
-    "sha": "aba16d37e8bd0d31"
+    "sha": "7fa35e0adea3a380"
   }
 }

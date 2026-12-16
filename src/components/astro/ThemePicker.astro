@@ -1,0 +1,103 @@
+---
+import { Check, Monitor, Moon, Sun } from 'lucide-astro';
+import type { Language } from '@/i18n/translations';
+
+interface Props { lang: Language }
+const { lang } = Astro.props;
+const de = lang === 'de';
+const label = de ? 'Darstellung' : 'Appearance';
+const choices = [
+  { value: 'system', name: de ? 'Systemeinstellung' : 'System', Icon: Monitor },
+  { value: 'light', name: de ? 'Hell' : 'Light', Icon: Sun },
+  { value: 'dark', name: de ? 'Dunkel' : 'Dark', Icon: Moon },
+];
+---
+<div data-appearance class="relative shrink-0">
+  <button type="button" class="trigger" aria-label={label} title={label} aria-expanded="false" aria-controls="theme-options">
+    {choices.map(({ Icon, value }) => <Icon size={18} data-icon={value} aria-hidden="true" />)}
+  </button>
+  <div id="theme-options" hidden role="group" aria-label={label}>
+    {choices.map(({ Icon, value, name }) => (
+      <button type="button" data-choice={value} aria-label={name}>
+        <Icon size={17} aria-hidden="true" />
+        <span></span>
+        <Check size={16} aria-hidden="true" />
+      </button>
+    ))}
+  </div>
+  <select hidden data-theme-picker aria-label={label}>
+    {choices.map(({ value, name }) => <option value={value} label={name}></option>)}
+  </select>
+</div>
+<style>
+  :global(html:not([data-mode])) [data-appearance], .trigger :global(svg) {display:none}
+  :global(html[data-mode="system"]) .trigger :global([data-icon="system"]),
+  :global(html[data-mode="light"]) .trigger :global([data-icon="light"]),
+  :global(html[data-mode="dark"]) .trigger :global([data-icon="dark"]) {display:block}
+  .trigger {display:grid;place-items:center;width:40px;height:40px;border-radius:50%;color:hsl(var(--foreground)/.8)}
+  .trigger:hover,.trigger[aria-expanded=true] {background:hsl(var(--foreground)/.07)}
+  #theme-options {
+    position:absolute;top:calc(100% + 10px);right:0;width:222px;padding:6px;
+    background:hsl(var(--popover));color:hsl(var(--popover-foreground));
+    border:1px solid hsl(var(--border));border-radius:17px;
+    box-shadow:0 12px 36px #10081921,0 2px 6px #1008190a;
+  }
+  @media(max-width:640px){#theme-options{position:fixed;top:66px;right:12px}}
+  #theme-options button {
+    display:grid;grid-template-columns:18px 1fr 16px;align-items:center;gap:10px;
+    text-align:left;width:100%;padding:12px;border-radius:11px;font-size:14px;font-weight:500;
+  }
+  button:focus-visible {outline:2px solid hsl(var(--primary));outline-offset:1px}
+  button[aria-pressed=false] :global(svg:last-child) {visibility:hidden}
+  #theme-options button:hover {background:hsl(var(--foreground)/.06)}
+  #theme-options button[aria-pressed=true] {background:hsl(var(--primary)/.09);color:hsl(var(--primary))}
+</style>
+<script>
+  const panel = document.querySelector<HTMLElement>('[data-appearance]');
+  if (panel) {
+    const trigger = panel.querySelector('button')!;
+    const options = panel.querySelector<HTMLElement>('#theme-options')!;
+    const input = panel.querySelector('select')!;
+    const buttons = Array.from(options.querySelectorAll('button'));
+    const sync = () => {
+      for (const button of buttons) {
+        button.setAttribute('aria-pressed', String(button.dataset.choice === document.documentElement.dataset.mode));
+      }
+    };
+    const close = (restoreFocus = false) => {
+      options.hidden = true;
+      trigger.setAttribute('aria-expanded', 'false');
+      if (restoreFocus) trigger.focus({ preventScroll: true });
+    };
+    for (const button of buttons) {
+      button.querySelector('span')!.textContent = button.ariaLabel;
+      button.onclick = () => {
+        input.value = button.dataset.choice!;
+        input.dispatchEvent(new Event('change'));
+        close(true);
+      };
+    }
+    sync();
+    new MutationObserver(sync).observe(document.documentElement, { attributes: true, attributeFilter: ['data-mode'] });
+    trigger.onclick = () => {
+      if (!options.hidden) return close();
+      options.hidden = false;
+      trigger.setAttribute('aria-expanded', 'true');
+      options.querySelector<HTMLButtonElement>('[aria-pressed=true]')?.focus({ preventScroll: true });
+    };
+    panel.addEventListener('keydown', event => {
+      if (options.hidden) return;
+      if (event.key === 'Escape') close(true);
+      if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+        event.preventDefault();
+        const index = buttons.indexOf(document.activeElement as HTMLButtonElement);
+        buttons[(index + (event.key === 'ArrowDown' ? 1 : -1) + buttons.length) % buttons.length].focus();
+      }
+    });
+    const outside = (event: Event) => {
+      if (!options.hidden && !panel.contains(event.target as Node)) close();
+    };
+    document.addEventListener('pointerdown', outside);
+    document.addEventListener('focusin', outside);
+  }
+</script>

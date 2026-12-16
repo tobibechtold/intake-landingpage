@@ -1,6 +1,6 @@
 ---
 version: "2.8.4"
-publishedAt: "2026-12-20"
+publishedAt: "2026-12-13"
 title: "Was ist neu in Intake 2.8.4"
 summary: "Mit dem Ziel „Zunehmen“ zeigen Ring und Kalender jetzt Grün, wenn du dein Kalorienziel erreichst."
 coverImage: "./assets/cover.svg"

@@ -40,6 +40,7 @@ const relatedHref = (link: RelatedLink) =>
 <BaseLayout route={route}>
   <StructuredData schema={breadcrumbList(breadcrumbs)} />
   <SiteShell route={route}>
+  <main class="pt-24">
   <section class="hero-gradient overflow-hidden pb-14 pt-8 md:pb-20">
     <div class="container">
       <PageBreadcrumbs items={breadcrumbs} />
@@ -117,5 +118,6 @@ const relatedHref = (link: RelatedLink) =>
   </section>
 
   <CTA lang={lang as Language} />
+  </main>
   </SiteShell>
 </BaseLayout>
