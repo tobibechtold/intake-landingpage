@@ -1,0 +1,8 @@
+# Paradev workspace setup. No .env is copied: the site builds without one.
+
+[install]
+run = ["npm ci"]
+
+[terminals.dev]
+run = "npm run dev"
+default = true
