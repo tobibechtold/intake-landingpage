@@ -21,6 +21,7 @@ highlights:
 
 - **Activity refresh.** While Intake refreshes your activity from Apple Health, the icon now spins in place instead of falling down.
 - **Photos in suggestions.** If you open a meal suggestion or log from it, you now see the photo you added to that product.
+- **Data export.** Fixed a crash when exporting your data.
 
 As always, the full changelog is [here](https://featurevoting.tobibechtold.dev/app/intake/changelog).
 

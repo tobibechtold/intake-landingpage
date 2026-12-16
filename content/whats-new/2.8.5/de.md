@@ -21,6 +21,7 @@ highlights:
 
 - **Aktivität aktualisieren.** Während Intake deine Aktivität aus Apple Health aktualisiert, dreht sich das Symbol jetzt an seinem Platz und fällt nicht mehr nach unten.
 - **Fotos in Vorschlägen.** Wenn du einen Mahlzeit-Vorschlag öffnest oder daraus einträgst, siehst du jetzt das Foto, das du beim Produkt hinzugefügt hast.
+- **Daten exportieren.** Absturz beim Exportieren deiner Daten behoben.
 
 Das komplette Changelog findest du wie immer [hier](https://featurevoting.tobibechtold.dev/app/intake/changelog).
 
