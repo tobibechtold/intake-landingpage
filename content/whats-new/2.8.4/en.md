@@ -18,6 +18,8 @@ highlights:
 ### iOS
 
 - **Switches with Black.** With the black accent in dark mode, switches that are on are easy to see.
+- **Activity refresh.** While Intake refreshes your activity from Apple Health, the icon now spins in place instead of falling down.
+- **Photos in suggestions.** If you open a meal suggestion or log from it, you now see the photo you added to that product.
 
 ### Android
 
