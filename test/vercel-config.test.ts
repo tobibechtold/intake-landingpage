@@ -87,6 +87,26 @@ describe('/de locale alias', () => {
   });
 });
 
+describe('HeyCatch short links', () => {
+  // The query is the attribution, and the first match wins, so the platform letters
+  // must come before the catch-all. Unknown paths are real 404s here: no rule, no link.
+  const links = config.redirects.filter((r: { destination: string }) =>
+    r.destination.includes('utm_campaign=heycatch'),
+  );
+
+  it('sends platform letters first, then every other single character', () => {
+    expect(links.map((r: { source: string }) => r.source)).toEqual([
+      '/x', '/f', '/i', '/r', '/l', '/t', '/y', '/h', '/p', '/:l([a-z0-9])',
+    ]);
+    expect(links[2].destination).toBe('/?utm_source=instagram&utm_campaign=heycatch&utm_content=i');
+    expect(links[9].destination).toBe('/?utm_campaign=heycatch&utm_content=:l');
+  });
+
+  it('stays temporary', () => {
+    expect(links.every((r: { permanent: boolean }) => r.permanent === false)).toBe(true);
+  });
+});
+
 describe('help topic redirects', () => {
   /**
    * The help topics moved to docs.getintake.de. Both apps hard-code /hilfe/<de slug> and
