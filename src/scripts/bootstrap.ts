@@ -1,21 +1,6 @@
-import { analytics } from '@heycatch/sdk';
 import { captureUtmParams } from '@/lib/attribution';
 import { initAnalytics, trackStoreCtaClick, type CtaLocation } from '@/lib/analytics';
 import { detectClientPlatform, getAppStoreUrl, getGooglePlayUrl } from '@/lib/storeLinks';
-
-// HeyCatch has to stay a static import with init at module scope: it forwards
-// short-link paths and queues nothing before init. The key is publishable.
-analytics.init({
-  projectKey: 'hck_pk_8gGt7pa3qrDbA0XyuQ0dPhogdPTcZ3uq',
-  site: 'landing',
-  install: { framework: 'astro', frameworkVersion: '7', agent: 'claude-code' },
-  // Every navigation is a full page load, which can drop a pending batch.
-  requestBatching: false,
-  // No persistent identifiers, like PostHog in lib/analytics.ts: the site has no consent banner.
-  persistence: 'memory',
-  // Do not store IP addresses or a location derived from them.
-  collectIp: false,
-});
 
 // Every page shares this bootstrap through BaseLayout. Resolve attribution
 // before upgrading any link, including the user-agent-dependent navbar CTA.

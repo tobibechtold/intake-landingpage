@@ -3,8 +3,6 @@ import { captureUtmParams } from '@/lib/attribution';
 
 const { trackStoreCtaClick } = vi.hoisted(() => ({ trackStoreCtaClick: vi.fn() }));
 
-vi.mock('@heycatch/sdk', () => ({ analytics: { init: vi.fn() } }));
-
 vi.mock('@/lib/analytics', () => ({
   initAnalytics: vi.fn(),
   trackStoreCtaClick,

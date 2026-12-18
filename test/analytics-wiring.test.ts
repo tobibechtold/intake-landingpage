@@ -29,13 +29,6 @@ describe('analytics and attribution wiring', () => {
     expect(bundle).toContain('window.location.search');
   });
 
-  it('initialises HeyCatch in the statically loaded bundle', () => {
-    const src = /src="(\/_astro\/BaseLayout[^"]*\.js)"/.exec(read('/'))?.[1];
-    const bundle = readFileSync(join('dist', src!.replace(/^\//, '')), 'utf8');
-    expect(bundle).toContain('hck_pk_');
-    expect(bundle).toContain('https://in.heycatch.ai');
-  });
-
   it('ships Vercel Analytics and Speed Insights', () => {
     const html = read('/');
     expect(html).toContain('_vercel/insights');
