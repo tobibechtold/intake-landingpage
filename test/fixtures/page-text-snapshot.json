@@ -1,15 +1,15 @@
 {
   "/": {
-    "words": 1103,
-    "sha": "a069753969991459"
+    "words": 1082,
+    "sha": "b609276cc1f66ead"
   },
   "/404": {
     "words": 70,
     "sha": "69fd7d53bbe37121"
   },
   "/en": {
-    "words": 1171,
-    "sha": "84a699c3e67c01d1"
+    "words": 1151,
+    "sha": "34b55db916aff3f2"
   },
   "/en/calorie-counter-no-subscription": {
     "words": 289,
@@ -56,8 +56,8 @@
     "sha": "d3d552a5714439b0"
   },
   "/en/whats-new": {
-    "words": 3238,
-    "sha": "432c609b3f0367cd"
+    "words": 3271,
+    "sha": "fd1af1668439e984"
   },
   "/en/whats-new/2.1.1": {
     "words": 437,
@@ -207,6 +207,10 @@
     "words": 210,
     "sha": "6d0e552ac83e816b"
   },
+  "/en/whats-new/2.8.5": {
+    "words": 187,
+    "sha": "1cdf0da17309f78c"
+  },
   "/funktionen": {
     "words": 515,
     "sha": "98e5246d77cb0525"
@@ -252,8 +256,8 @@
     "sha": "5a77b7bf8c7f45d5"
   },
   "/whats-new": {
-    "words": 2991,
-    "sha": "26f3fc4861a5c4e7"
+    "words": 3022,
+    "sha": "0609920f394fc235"
   },
   "/whats-new/2.1.1": {
     "words": 457,
@@ -402,5 +406,9 @@
   "/whats-new/2.8.4": {
     "words": 198,
     "sha": "7fa35e0adea3a380"
+  },
+  "/whats-new/2.8.5": {
+    "words": 187,
+    "sha": "50459515326ce8a2"
   }
 }
