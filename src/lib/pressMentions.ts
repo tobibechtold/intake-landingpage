@@ -3,6 +3,7 @@ import iTopnewsLogo from "@/assets/press/cropped-cropped-201504_10_iTN-Logo801.p
 import macweltLogo from "@/assets/press/macwelt-logo.svg";
 import androidUserLogo from "@/assets/press/androiduser-logo.svg";
 import stadtBremerhavenLogo from "@/assets/press/caschy-logo.svg";
+import fragFittyLogo from "@/assets/press/frag-fitty-logo.svg";
 import { type Language } from "@/i18n/translations";
 
 export interface PressMention {
@@ -55,6 +56,14 @@ export const PRESS_MENTIONS: PressMention[] = [
     articleTitle: "Intake: Kalorienzähler, ohne Abo mit optionaler KI",
     articleUrl: "https://www.android-user.de/intake-kalorienzaehler-ohne-abo/",
     logoSrc: androidUserLogo.src,
+    logoClass: "h-7 md:h-8",
+  },
+  {
+    name: "Frag Fitty",
+    articleTitle: "Kalorien-Tracker ohne Konto: 8 Apps kleiner Entwickler",
+    articleUrl: "https://fragfitty.de/artikel/kalorien-tracker-ohne-konto-ohne-abo",
+    logoSrc: fragFittyLogo.src,
+    whiteWordmark: true,
     logoClass: "h-7 md:h-8",
   },
 ];
