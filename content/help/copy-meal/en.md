@@ -1,7 +1,7 @@
 ---
 id: copy-meal
 title: "Copy a meal"
-short: "Tap the meal’s name and choose “Copy Meal” from the menu. You decide which entries come along and which day and meal they are copied to."
+short: "Tap the meal’s name and choose “Copy Meal” from the menu. You decide which entries come along and which days and meal they are copied to."
 related:
   - move-entry
   - routines
@@ -23,7 +23,7 @@ steps:
     android:
       text: "Under “Products to add”, untick anything that should stay behind."
       image: ./assets/en/android/3.webp
-  - text: "Pick the destination date in the calendar and the destination meal below it."
+  - text: "Tap one or more days in the calendar. Today is already selected, and tapping a day again deselects it. Pick the destination meal below."
     ios:
       image: ./assets/en/ios/4.webp
     android:
@@ -35,5 +35,9 @@ steps:
       text: "Tap “Add to diary” at the bottom."
       image: ./assets/en/android/5.webp
 ---
+
+Copies are added to what is already logged on those days, and they keep the time of the original.
+
+**After copying:** If you picked one day, Intake opens that day. With several days, you stay on the day you are viewing, and a short message shows how many days the meal was copied to.
 
 To copy a single entry, do the same and leave only that one ticked.
