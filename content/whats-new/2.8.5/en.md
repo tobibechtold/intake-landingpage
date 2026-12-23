@@ -1,6 +1,6 @@
 ---
 version: "2.8.5"
-publishedAt: "2026-12-20"
+publishedAt: "2026-12-23"
 title: "What's new in Intake 2.8.5"
 summary: "You can now copy a meal to several days at once."
 coverImage: "./assets/cover.svg"

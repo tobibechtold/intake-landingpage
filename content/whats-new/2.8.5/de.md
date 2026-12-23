@@ -1,6 +1,6 @@
 ---
 version: "2.8.5"
-publishedAt: "2026-12-20"
+publishedAt: "2026-12-23"
 title: "Was ist neu in Intake 2.8.5"
 summary: "Eine Mahlzeit kopierst du jetzt auf mehrere Tage auf einmal."
 coverImage: "./assets/cover.svg"
