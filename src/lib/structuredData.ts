@@ -1,5 +1,6 @@
 import { FAQ_SECTIONS_BY_LANGUAGE } from './faqData';
 import { SITE_ORIGIN, getPageSeo } from './pageSeo';
+import { recipeAmounts, type Recipe } from './recipes';
 import { translations, type Language } from '@/i18n/translations';
 import { APP_PRICE, APP_RATING } from './appFacts';
 
@@ -132,4 +133,24 @@ export const releaseArticle = (lang: Language, entry: ReleaseArticle) => ({
   mainEntityOfPage: { '@type': 'WebPage', '@id': new URL(entry.url, SITE_ORIGIN).href },
   publisher: organization(lang),
   about: { '@type': 'MobileApplication', name: appName },
+});
+
+const isoMinutes = (minutes: number) => `PT${minutes}M`;
+
+/** Built from the same Recipe the page renders. */
+export const recipeSchema = (lang: Language, recipe: Recipe) => ({
+  '@context': 'https://schema.org',
+  '@type': 'Recipe',
+  name: recipe.name,
+  description: recipe.description,
+  inLanguage: lang,
+  image: new URL(recipe.photo.src, SITE_ORIGIN).href,
+  author: { '@type': 'Organization', name: appName },
+  recipeYield: recipe.servings,
+  prepTime: isoMinutes(recipe.prepMinutes),
+  cookTime: isoMinutes(recipe.cookMinutes),
+  totalTime: isoMinutes(recipe.prepMinutes + recipe.cookMinutes),
+  recipeIngredient: recipe.ingredients.map(({ amount, name }) => `${amount} ${name}`),
+  recipeInstructions: recipe.steps.map((text) => ({ '@type': 'HowToStep', text })),
+  nutrition: { '@type': 'NutritionInformation', servingSize: recipe.servingSize, ...recipeAmounts(recipe) },
 });

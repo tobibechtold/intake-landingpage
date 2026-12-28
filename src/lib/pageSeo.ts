@@ -225,6 +225,7 @@ const ROUTE_PAIRS: ReadonlyArray<readonly [string, string]> = [
 ];
 
 const WHATS_NEW_ENTRY = /^\/(en\/)?whats-new\/([^/]+)$/;
+const RECIPE_PAGE = /^\/(en\/recipes|rezepte)\/[^/]+$/;
 const COMPARISON_DETAIL = /^\/(?:vergleiche|en\/comparisons)\/([^/]+)$/;
 export const getPageSeo = (route: string): PageSeo => {
   const staticSeo = STATIC_PAGE_SEO[route];
@@ -245,6 +246,20 @@ export const getPageSeo = (route: string): PageSeo => {
       description: index.description,
       canonical: `${SITE_ORIGIN}${route}`,
       ogLocale: locale === 'de' ? 'de_DE' : 'en_US',
+    };
+  }
+
+  const recipeMatch = RECIPE_PAGE.exec(route);
+  if (recipeMatch) {
+    const isEnglish = recipeMatch[1] !== 'rezepte';
+
+    // As above: the page brings its own title and description from src/lib/recipes.ts.
+    return {
+      lang: isEnglish ? 'en' : 'de',
+      title: isEnglish ? 'Recipe | Intake' : 'Rezept | Intake',
+      description: isEnglish ? 'A recipe from Intake.' : 'Ein Rezept von Intake.',
+      canonical: `${SITE_ORIGIN}${route}`,
+      ogLocale: isEnglish ? 'en_US' : 'de_DE',
     };
   }
 

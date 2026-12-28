@@ -9,14 +9,21 @@ interface Props {
   /** Overrides for routes whose metadata is per-entry, e.g. /whats-new/2.5.1. */
   title?: string;
   description?: string;
+  /** Keeps the page out of search engines. Such a page doesn't belong in the sitemap either. */
+  noindex?: boolean;
+  /** The Smart App Banner of iOS Safari, on every page unless it would be in the way. */
+  appBanner?: boolean;
 }
 
-const { route, title, description } = Astro.props;
+const { route, title, description, noindex = false, appBanner = true } = Astro.props;
 const seo = getPageSeo(route);
 const pair = getHreflangPair(route);
 
 const pageTitle = title ?? seo.title;
 const pageDescription = description ?? seo.description;
+const robots = noindex
+  ? 'noindex, nofollow'
+  : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
 const ogImage = new URL('/og-image.png', SITE_ORIGIN).href;
 ---
 <!doctype html>
@@ -44,7 +51,7 @@ const ogImage = new URL('/og-image.png', SITE_ORIGIN).href;
 
     <!-- Carried over verbatim from the deleted index.html. Every tag below was live
          in production; dropping any of them is a silent regression. -->
-    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="robots" content={robots} />
     <meta name="theme-color" content="#0b0b0f" />
     <!-- Resolve before first paint, independently of analytics and hydration. -->
     <script is:inline>
@@ -97,7 +104,7 @@ const ogImage = new URL('/og-image.png', SITE_ORIGIN).href;
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <!-- iOS Safari Smart App Banner: a direct install path on an app landing page. -->
-    <meta name="apple-itunes-app" content="app-id=6757768955" />
+    {appBanner && <meta name="apple-itunes-app" content="app-id=6757768955" />}
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="Intake" />

@@ -1,0 +1,43 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import ThemePicker from '@/components/astro/ThemePicker.astro';
+import logo from '@/assets/logo-hero.webp';
+import { buildLocalizedPath } from '@/lib/localeRouting';
+import { getPageSeo } from '@/lib/pageSeo';
+import { useT } from '@/i18n/t';
+
+/**
+ * A slimmer frame than SiteShell: the recipe comes first on a phone, without navigation,
+ * download button and app banner, and the page has hardly any text besides the recipe.
+ */
+interface Props {
+  route: string;
+  title: string;
+  description: string;
+}
+
+const { route, title, description } = Astro.props;
+const { lang } = getPageSeo(route);
+const t = useT(lang);
+const LINK = 'transition-colors hover:text-foreground';
+---
+<BaseLayout route={route} title={`${title} | Intake`} description={description} noindex appBanner={false}>
+  <slot name="head" slot="head" />
+  <div class="mx-auto flex min-h-screen max-w-2xl flex-col">
+    <header class="flex h-14 items-center justify-between px-5">
+      <a href={buildLocalizedPath('home', lang)} class="flex items-center gap-2 text-lg font-bold tracking-tight">
+        <img src={logo.src} alt="" class="h-7 w-7" />
+        Intake
+      </a>
+      <div class="-mr-2.5"><ThemePicker lang={lang} /></div>
+    </header>
+    <main class="flex-1 pb-14">
+      <slot />
+    </main>
+    <footer class="flex flex-wrap gap-x-5 gap-y-2 border-t border-border px-5 py-6 text-sm text-muted-foreground">
+      <span>© Intake</span>
+      <a href="https://tobibechtold.dev/impressum" class={LINK}>{t('imprint')}</a>
+      <a href={buildLocalizedPath('privacy', lang)} class={LINK}>{t('privacyPolicy')}</a>
+    </footer>
+  </div>
+</BaseLayout>
