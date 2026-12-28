@@ -1,4 +1,4 @@
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import urls from './fixtures/production-urls.json';
@@ -151,3 +151,118 @@ describe('build output', () => {
   });
 });
 
+describe('recipe pages', () => {
+  const RECIPES = [
+    {
+      route: '/rezepte/gnocchi-tomate-basilikum',
+      lang: 'de',
+      name: 'Gnocchi mit Tomaten und Basilikum',
+      recipeYield: '2 Portionen',
+      times: ['5 Min.', '15 Min.', '20 Min.'],
+      ingredients: ['500 g Gnocchi', '400 g Kirschtomaten', '2 Knoblauchzehen', '1 EL Olivenöl', '20 g Basilikum', '40 g Parmesan'],
+      nutrition: ['585 kcal', '19 g', '94 g', '13 g'],
+      credit: 'Foto: Celia Ferreira, Pexels',
+    },
+    {
+      route: '/en/recipes/gnocchi-tomato-basil',
+      lang: 'en',
+      name: 'Gnocchi with tomatoes and basil',
+      recipeYield: '2 servings',
+      times: ['5 min', '15 min', '20 min'],
+      ingredients: ['500 g gnocchi', '400 g cherry tomatoes', '2 garlic cloves', '1 tbsp olive oil', '20 g basil', '40 g Parmesan'],
+      nutrition: ['585 kcal', '19 g', '94 g', '13 g'],
+      credit: 'Photo: Celia Ferreira, Pexels',
+    },
+  ];
+  const UNLISTED = RECIPES.map(({ route }) => route);
+
+  const textOf = (html: string) =>
+    html
+      .replace(/<(script|style|title)\b[\s\S]*?<\/\1>/g, ' ')
+      .replace(/<[^>]+>/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+  const jsonLd = (html: string) =>
+    [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
+  const robots = (html: string) => [...html.matchAll(/<meta name="robots" content="([^"]*)"/g)].map((m) => m[1]);
+
+  it.each(RECIPES)('describes in its data what $route shows', ({ route, lang, name, recipeYield, times, ingredients, nutrition }) => {
+    const html = read(route);
+    const text = textOf(html);
+    const recipes = jsonLd(html).filter((node) => node['@type'] === 'Recipe');
+    expect(recipes).toHaveLength(1);
+    const [recipe] = recipes;
+
+    expect(recipe).toMatchObject({
+      name,
+      inLanguage: lang,
+      recipeYield,
+      prepTime: 'PT5M',
+      cookTime: 'PT15M',
+      totalTime: 'PT20M',
+      recipeIngredient: ingredients,
+      author: { '@type': 'Organization', name: 'Intake' },
+      nutrition: {
+        '@type': 'NutritionInformation',
+        calories: nutrition[0],
+        proteinContent: nutrition[1],
+        carbohydrateContent: nutrition[2],
+        fatContent: nutrition[3],
+      },
+    });
+    expect(recipe.image).toMatch(/^https:\/\/www\.getintake\.de\/.+\.(png|jpe?g|webp)$/);
+    expect(existsSync(join('dist', new URL(recipe.image).pathname))).toBe(true);
+
+    expect(html).toMatch(new RegExp(`<h1[^>]*>\\s*${name}\\s*</h1>`));
+    const { calories, proteinContent, carbohydrateContent, fatContent, servingSize } = recipe.nutrition;
+    const steps = recipe.recipeInstructions.map((step: { text: string }) => step.text);
+    expect(steps.length).toBeGreaterThanOrEqual(4);
+    for (const shown of [
+      recipe.description, recipeYield, ...times, ...recipe.recipeIngredient, ...steps,
+      calories, proteinContent, carbohydrateContent, fatContent, servingSize,
+    ]) {
+      expect(text).toContain(shown);
+    }
+  });
+
+  it.each(RECIPES)('$route shows its photo, names who took it and gives it to programs', ({ route, credit }) => {
+    const html = read(route);
+    const [recipe] = jsonLd(html).filter((node) => node['@type'] === 'Recipe');
+    const { pathname } = new URL(recipe.image);
+    expect(html).toContain(`<img src="${pathname}"`);
+    expect(textOf(html)).toContain(credit);
+    const photo = readFileSync(join('dist', pathname), 'latin1');
+    expect(photo).not.toMatch(/Exif|ns\.adobe\.com|Photoshop|ICC_PROFILE|xpacket/);
+  });
+
+  it.each(UNLISTED)('%s is for nobody to find, and has no app banner', (route) => {
+    const html = read(route);
+    expect(robots(html)).toEqual(['noindex, nofollow']);
+    expect(html).not.toContain('apple-itunes-app');
+    expect(html).not.toContain('hreflang=');
+  });
+
+  it('is named on no other page, in no sitemap and in no text file', () => {
+    const files = readdirSync('dist', { recursive: true, encoding: 'utf8' }).filter((file) => /\.(html|xml|txt)$/.test(file));
+    expect(files.some((file) => file.startsWith('sitemap'))).toBe(true);
+    const named = files.flatMap((file) =>
+      UNLISTED.filter((route) => join('dist', file) !== distFileFor(route) && readFileSync(join('dist', file), 'utf8').includes(route))
+        .map((route) => `${file} names ${route}`),
+    );
+    expect(named).toEqual([]);
+  });
+
+  it('leaves every other page open for search engines, with the app banner', () => {
+    const own = UNLISTED.map(distFileFor);
+    const pages = readdirSync('dist', { recursive: true, encoding: 'utf8' })
+      .filter((file) => file.endsWith('.html'))
+      .map((file) => join('dist', file))
+      .filter((file) => !own.includes(file));
+    expect(pages.length).toBeGreaterThan(90);
+    for (const page of pages) {
+      const html = readFileSync(page, 'utf8');
+      expect(robots(html), page).toEqual(['index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1']);
+      expect(html, page).toContain('<meta name="apple-itunes-app" content="app-id=6757768955"');
+    }
+  });
+});

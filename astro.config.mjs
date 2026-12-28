@@ -20,6 +20,10 @@ import { whatsNewAssets } from './src/lib/whatsNewAssets.mjs';
 // If you ever need on-demand rendering here, port api/go.ts to
 // src/pages/go/[slug].ts first and verify a real /go click end to end.
 // ---------------------------------------------------------------------------
+
+/** The recipe pages are noindex and linked from nowhere, so the sitemap leaves them out. */
+const isUnlisted = (page) => /^\/(rezepte|en\/recipes)\//.test(new URL(page).pathname);
+
 export default defineConfig({
   site: 'https://www.getintake.de',
   output: 'static',
@@ -31,7 +35,7 @@ export default defineConfig({
   // uses translated slugs (/funktionen <-> /en/features), which it would pair
   // wrongly. hreflang is emitted from BaseLayout instead, which Google treats
   // as equivalent to sitemap-level hreflang.
-  integrations: [sitemap(), whatsNewAssets()],
+  integrations: [sitemap({ filter: (page) => !isUnlisted(page) }), whatsNewAssets()],
   vite: {
     // Astro's default envPrefix is PUBLIC_, but this project predates Astro and its
     // PostHog key is named VITE_POSTHOG_KEY (see .env.example, and the Vercel project

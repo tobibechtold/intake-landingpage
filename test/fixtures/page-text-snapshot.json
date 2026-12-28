@@ -51,6 +51,10 @@
     "words": 537,
     "sha": "11a945358cd59df2"
   },
+  "/en/recipes/gnocchi-tomato-basil": {
+    "words": 184,
+    "sha": "1ead8c8413f6e91f"
+  },
   "/en/terms": {
     "words": 426,
     "sha": "d3d552a5714439b0"
@@ -238,6 +242,10 @@
   "/privacy": {
     "words": 587,
     "sha": "ca2693b583c65a62"
+  },
+  "/rezepte/gnocchi-tomate-basilikum": {
+    "words": 173,
+    "sha": "da468c32c106ae93"
   },
   "/terms": {
     "words": 510,
