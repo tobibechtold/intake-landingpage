@@ -96,6 +96,13 @@ describe('data page', () => {
     expect(en).toMatch(/\*\*Weight, activities and calories burned,/);
   });
 
+  it('says that estimates need a yes of their own, which turns on nothing else', () => {
+    expect(de).toMatch(/^- \*\*Nur Schätzungen:\*\*.*Dein Tag“ und Gesundheitsdaten aus\. Ohne deine Zustimmung wird über das Abo nichts geschätzt\.$/m);
+    expect(en).toMatch(/^- \*\*Estimates only:\*\*.*health data stay off\. Without your consent, nothing is estimated through the subscription\.$/m);
+    expect(de).toMatch(/Widerrufst du dort deine Zustimmung, gilt das für Fragen und Schätzungen/);
+    expect(en).toMatch(/withdraw your consent there, that covers questions and estimates/);
+  });
+
   it('names the abilities Intake AI may suggest: at most three, only names, only after consent', () => {
     expect(de).toMatch(/^- welche Funktionen Intake AI dir gerade vorschlagen darf.*höchstens drei, nur ihre Namen und erst, wenn du zugestimmt hast$/m);
     expect(en).toMatch(/^- which abilities Intake AI may suggest to you right now.*three at most, only their names and only once you have agreed$/m);

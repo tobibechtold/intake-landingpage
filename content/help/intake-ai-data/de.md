@@ -81,7 +81,7 @@ Suchwörter für unsere Lebensmittel-Datenbank zählen wir pro Tag, mit Sprache 
 
 Notizen und Unterhaltungen speichern wir nur auf deinem Gerät. Sie sind nicht in Sync, Backup oder Export und ziehen nicht auf ein neues Handy um. Löschst du dort eine Mahlzeit mit Foto, bleibt das Foto für „Rückgängig“ noch 24 Stunden auf dem Handy. Was du einträgst, gehört zu deinem Tagebuch, und das kann in deinem eigenen iCloud- oder Google-Konto liegen.
 
-Schätzt du Mahlzeiten ohne die neuen Unterhaltungen, etwa nach „Nicht jetzt“, oder scannst du außerhalb davon eine Nährwerttabelle, etwa in der Lebensmittelsuche, speichert unser Server auch das Ergebnis: Lebensmittel, Mengen und Nährwerte, manchmal auch deine Worte, aber nicht das Foto. Innerhalb von 24 Stunden löschen wir es wieder.
+Schätzt du Mahlzeiten ohne die neuen Unterhaltungen, etwa wenn du nur Schätzungen zugestimmt hast, oder scannst du außerhalb davon eine Nährwerttabelle, etwa in der Lebensmittelsuche, speichert unser Server auch das Ergebnis: Lebensmittel, Mengen und Nährwerte, manchmal auch deine Worte, aber nicht das Foto. Innerhalb von 24 Stunden löschen wir es wieder.
 
 Liest Intake AI in einer Unterhaltung eine Nährwerttabelle, speichert und protokolliert unser Server weder die Werte noch die Antwort. Scannst du die Tabelle in einem Formular, das du dort aus einem Vorschlag öffnest, speichert er das Ergebnis auch nicht. Nur die Suchwörter werden gezählt, wie oben beschrieben.
 
@@ -93,10 +93,11 @@ Nein, nie. OpenAI darf das nur, wenn wir es freigeben, und das haben wir nicht.
 
 ## Was entscheidest du selbst?
 
-- **Ob du es nutzt:** Fragen stellen kannst du erst nach einem Tipp auf „Ausprobieren“. Nach „Nicht jetzt“ kannst du weiter Mahlzeiten per Foto und Text schätzen und in der Lebensmittelsuche Nährwerttabellen scannen. Auch dafür geht dein Foto oder Text über unseren Server an OpenAI.
+- **Ob du es nutzt:** Fragen stellen kannst du erst nach einem Tipp auf „Ausprobieren“. Das gilt dann auch für Schätzungen.
+- **Nur Schätzungen:** Hast du nicht auf „Ausprobieren“ getippt, fragt Intake vor der ersten Schätzung mit dem Abo, ob dein Foto oder Text über unseren Server an OpenAI gehen darf, auch bei Nährwerttabellen. Tippst du auf „Zustimmen“, bleiben Fragen, Tipps, „Dein Tag“ und Gesundheitsdaten aus. Ohne deine Zustimmung wird über das Abo nichts geschätzt.
 - **Gewicht, Aktivitäten und Kalorienverbrauch, Tipps, „Dein Tag“:** Am Anfang aus. Ohne deine Freigabe senden wir deine Aktivitäten und deinen Kalorienverbrauch nicht. Aus den Zahlen der Woche lassen sich Aktivitätskalorien aber manchmal ausrechnen. Was du selbst über dein Gewicht schreibst, geht trotzdem mit.
 - **Notizen und Unterhaltungen:** Notizen kannst du ansehen, ändern und löschen. Löschen kannst du auch einzelne Fragen mit ihrer Antwort, ganze Unterhaltungen oder alle. Gelöscht wird auf deinem Handy, bei OpenAI gelten die 30 Tage von oben.
-- **Ausschalten:** Jederzeit in den Intake-AI-Einstellungen.
+- **Ausschalten:** Jederzeit in den Intake-AI-Einstellungen. Widerrufst du dort deine Zustimmung, gilt das für Fragen und Schätzungen.
 
 ## Warum kannst du das beruhigt nutzen, und was lässt du besser weg?
 

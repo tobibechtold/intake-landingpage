@@ -81,7 +81,7 @@ We count search words for our food database per day, with language and number of
 
 Notes and conversations are stored only on your device. They aren’t part of sync, backup or export and don’t move to a new phone. If you delete a meal with a photo there, the photo stays on your phone for another 24 hours for “Undo”. What you log belongs to your diary, which can be stored in your own iCloud or Google account.
 
-If you estimate meals without the new conversations, for example after “Not now”, or scan a nutrition label outside them, for example in the food search, our server also stores the result: foods, amounts and nutrition, sometimes your words too, but not the photo. We delete it within 24 hours.
+If you estimate meals without the new conversations, for example if you agreed to estimates only, or scan a nutrition label outside them, for example in the food search, our server also stores the result: foods, amounts and nutrition, sometimes your words too, but not the photo. We delete it within 24 hours.
 
 When Intake AI reads a nutrition label in a conversation, our server neither stores nor logs the values or the answer. If you scan the label in a form you open there from a suggestion, it doesn’t store the result either. Only the search words are counted, as described above.
 
@@ -93,10 +93,11 @@ No, never. OpenAI may only do that if we allow it, and we haven’t.
 
 ## What do you decide?
 
-- **Whether you use it:** You can only ask questions after “Try it out”. After “Not now”, you can still estimate meals from photos and text and scan nutrition labels in the food search. Your photo or text goes through our server to OpenAI for that too.
+- **Whether you use it:** You can only ask questions after “Try it out”. That then covers estimates too.
+- **Estimates only:** If you haven’t tapped “Try it out”, Intake asks before the first estimate with the subscription whether your photo or text may go through our server to OpenAI, for nutrition labels too. If you tap “Agree”, questions, tips, “Your day” and health data stay off. Without your consent, nothing is estimated through the subscription.
 - **Weight, activities and calories burned, tips, “Your day”:** Off at first. Without your permission, we don’t send your activities or calories burned. But activity calories can sometimes be worked out from the week’s figures. What you write about your weight yourself is still sent.
 - **Notes and conversations:** View, change and delete notes; delete conversations one by one or all at once, and also a single question with its answer. That deletes them on your phone; at OpenAI, the 30 days above apply.
-- **Turning it off:** At any time in the Intake AI settings.
+- **Turning it off:** At any time in the Intake AI settings. If you withdraw your consent there, that covers questions and estimates.
 
 ## Why can you feel comfortable using it, and what is better left out?
 
