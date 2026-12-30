@@ -43,6 +43,8 @@ steps:
 
 Bring your own key (BYOK) lets Intake use an AI provider account that belongs to you. Only the correction view and nutrition-label scanning need Intake AI. Provider, optional model name, API key: that is all Intake needs.
 
+From version 2.9: In the Intake AI settings, you can turn on a field at the bottom of the app (on iPhone “Field in the tab bar”). It says “What did you eat?”, and a tap opens the chat for estimates, see [The “Ask Intake AI” field](/en/help/intake-ai-field).
+
 ## What is an API key?
 
 An API key is like a private password between an app and an online service. It tells the provider which account is making a request, so the provider can process it and assign any usage to that account.

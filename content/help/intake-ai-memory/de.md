@@ -42,6 +42,6 @@ Tippst du auf einen Mahlzeitenvorschlag von einem früheren Tag, den du noch nic
 
 ## Wo das alles liegt
 
-Notizen und Unterhaltungen speichern wir nur auf deinem Gerät. Was für eine Antwort gesendet wird, kann OpenAI bis zu 30 Tage aufbewahren, in Ausnahmen länger.
+Notizen und Unterhaltungen speichern wir nur auf deinem Gerät. Sie bleiben dort auch, wenn du „Intake-AI-Assistent“ ausschaltest, bis du sie löschst. Was für eine Antwort gesendet wird, kann OpenAI bis zu 30 Tage aufbewahren, in Ausnahmen länger.
 
 Notizen und Unterhaltungen sind nicht in Sync, Backup oder Export und ziehen nicht auf ein neues Handy um. Was bei einer Frage davon gesendet wird, steht unter [So schützt Intake AI deine Daten](/hilfe/intake-ai-daten).

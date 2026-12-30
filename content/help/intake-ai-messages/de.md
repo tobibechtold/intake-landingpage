@@ -10,7 +10,7 @@ related:
 
 ## Tipps einschalten
 
-Fällt Intake zum ersten Mal etwas auf, zeigt es dir das und fragt: „Soll ich dir in Zukunft Tipps geben, wenn mir etwas auffällt?“ Du antwortest mit „Ja, gerne“ oder „Nein, danke“. Die Frage kommt nur einmal. In den Intake-AI-Einstellungen kannst du die Tipps jederzeit ein- und ausschalten.
+Fällt Intake zum ersten Mal etwas auf, zeigt es dir das und fragt: „Soll ich dir in Zukunft Tipps geben, wenn mir etwas auffällt?“ Du antwortest mit „Ja, gerne“ oder „Nein, danke“. Die Frage kommt nur einmal. In den Intake-AI-Einstellungen kannst du die Tipps jederzeit ein- und ausschalten. Schaltest du dort „Intake-AI-Assistent“ aus, sind auch Tipps und „Dein Tag“ aus.
 
 ## Worum es in den Tipps geht
 

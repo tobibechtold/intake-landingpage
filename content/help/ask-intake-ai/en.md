@@ -32,9 +32,9 @@ steps:
       alt: "Text field with the question “What can I still eat today?” and the arrow for sending on the right."
 ---
 
-After that there’s a quicker way: tap the “Ask Intake AI” field above the tabs, see [The “Ask Intake AI” field](/en/help/intake-ai-field).
+After that there’s a quicker way: tap the “Ask Intake AI” field at the bottom of the app, see [The “Ask Intake AI” field](/en/help/intake-ai-field).
 
-After “Not now”, you can still estimate meals from photos and text and scan nutrition labels in the food search. Your photo or text goes through our server to OpenAI for that too. So with the subscription, Intake asks again before the first estimate, and without your consent nothing is estimated through it. You can change your choice at any time in the Intake AI settings.
+After “Not now”, you can still estimate meals from photos and text and scan nutrition labels in the food search. Your photo or text goes through our server to OpenAI for that too. So with the subscription, Intake asks again before the first estimate, and without your consent nothing is estimated through it. You can turn the assistant on or off at any time with “Intake AI assistant” in the Intake AI settings.
 
 ## What you can ask
 

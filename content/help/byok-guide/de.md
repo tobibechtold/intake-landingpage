@@ -43,6 +43,8 @@ steps:
 
 Mit Bring Your Own Key (BYOK) nutzt Intake ein KI-Anbieterkonto, das dir gehört. Nur die Korrekturansicht und das Scannen von Nährwertlabels brauchen Intake AI. Anbieter, optionaler Modellname, API-Schlüssel: Mehr braucht Intake nicht.
 
+Ab Version 2.9: In den Intake-AI-Einstellungen kannst du „Feld in der Leiste“ einschalten. Dann steht unten in der App „Was hast du gegessen?“, und ein Tipp öffnet den Chat zum Schätzen, siehe [Das Feld „Frag Intake AI“](/hilfe/intake-ai-feld).
+
 ## Was ist ein API-Schlüssel?
 
 Ein API-Schlüssel ist wie ein privates Passwort zwischen einer App und einem Onlinedienst. Er zeigt dem Anbieter, über welches Konto eine Anfrage gestellt wird, damit sie verarbeitet und die Nutzung diesem Konto zugeordnet werden kann.
