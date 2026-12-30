@@ -135,3 +135,14 @@ describe('data page', () => {
     expect(tableRows(en)).toHaveLength(tableRows(de).length);
   });
 });
+
+describe('the day card in “Tips and Your day”', () => {
+  const page = (lang: 'de' | 'en') => readFileSync(join(process.cwd(), 'content/help/intake-ai-messages', `${lang}.md`), 'utf8');
+
+  it('shows one thing that fits the moment, and not what is left of the calories', () => {
+    expect(page('de')).toMatch(/eine Sache, die gerade passt[\s\S]*höchstens dreimal am Tag[\s\S]*Am Anfang ist „Dein Tag“ aus\.[\s\S]*„Heute-Seite bearbeiten“/);
+    expect(page('en')).toMatch(/one thing on Today that fits the moment[\s\S]*three times a day at most[\s\S]*“Your day” is off at first\.[\s\S]*“Edit Today Page”/);
+    expect(page('de')).not.toMatch(/noch übrig|keine Kalorien/);
+    expect(page('en')).not.toMatch(/what is left|no calories/);
+  });
+});

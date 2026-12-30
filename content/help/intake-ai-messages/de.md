@@ -1,7 +1,7 @@
 ---
 id: intake-ai-messages
 title: "Tipps und „Dein Tag“"
-short: "Ab Version 2.9: Auf Wunsch gibt dir Intake AI Tipps und zeigt auf Heute, was noch passt. Beides ist am Anfang aus und gehört zum Intake-AI-Abo, ein eigener API-Schlüssel reicht nicht."
+short: "Ab Version 2.9: Auf Wunsch gibt dir Intake AI Tipps und zeigt auf Heute, was gerade passt. Beides ist am Anfang aus und gehört zum Intake-AI-Abo, ein eigener API-Schlüssel reicht nicht."
 related:
   - intake-ai-field
   - edit-today-page
@@ -35,9 +35,17 @@ Deine Erinnerungen an Mahlzeiten, Wasser und Fasten laufen unabhängig davon wei
 
 ## „Dein Tag“ auf Heute
 
-„Dein Tag“ zeigt auf Heute, was noch übrig ist, und eine Idee, die dazu passt. Du blendest den Abschnitt wie jeden anderen unter [Heute-Seite anpassen](/hilfe/heute-seite-bearbeiten) ein oder aus und verschiebst ihn dort. Die Einstellung gilt nur für dieses Gerät.
+„Dein Tag“ zeigt dir auf Heute eine Sache, die gerade passt:
 
-Die Idee wird nach einer eingetragenen Mahlzeit erneuert, höchstens dreimal am Tag. Liegst du über deinem Ziel, zeigt „Dein Tag“ keine Kalorien.
+- **Vor einer üblichen Mahlzeit:** was du sonst isst, solange die Mahlzeit noch nicht eingetragen ist.
+- **Nach dem Eintragen:** eine Idee für die nächste Mahlzeit. Intake fragt höchstens dreimal am Tag nach einer neuen.
+- **Am Abend:** etwas, das heute gut lief.
+
+Gibt es gerade nichts zu zeigen, steht dort ein kleiner Hinweis, dass du einfach weiter eintragen sollst.
+
+Am Anfang ist „Dein Tag“ aus. Du schaltest den Abschnitt ganz unten auf Heute unter „Heute-Seite bearbeiten“ ein und verschiebst ihn dort auch, siehe [Heute-Seite anpassen](/hilfe/heute-seite-bearbeiten). Die Einstellung gilt nur für dieses Gerät.
+
+Schaltest du den Assistenten aus, geht auch „Dein Tag“ aus. Nutzt du den Assistenten später wieder, schaltest du „Dein Tag“ unter „Heute-Seite bearbeiten“ neu ein.
 
 ## Was dafür gesendet wird
 
