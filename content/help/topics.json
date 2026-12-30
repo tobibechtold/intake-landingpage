@@ -1088,6 +1088,66 @@
       ]
     },
     {
+      "id": "ask-intake-ai",
+      "area": "intake-ai",
+      "slugs": {
+        "de": "intake-ai-fragen",
+        "en": "ask-intake-ai"
+      },
+      "platforms": [
+        "ios",
+        "android"
+      ]
+    },
+    {
+      "id": "import-recipe-link",
+      "area": "intake-ai",
+      "slugs": {
+        "de": "rezept-aus-link",
+        "en": "import-recipe-link"
+      },
+      "platforms": [
+        "ios",
+        "android"
+      ]
+    },
+    {
+      "id": "intake-ai-memory",
+      "area": "intake-ai",
+      "slugs": {
+        "de": "intake-ai-merken",
+        "en": "intake-ai-memory"
+      },
+      "platforms": [
+        "ios",
+        "android"
+      ]
+    },
+    {
+      "id": "intake-ai-messages",
+      "area": "intake-ai",
+      "slugs": {
+        "de": "intake-ai-tipps",
+        "en": "intake-ai-messages"
+      },
+      "platforms": [
+        "ios",
+        "android"
+      ]
+    },
+    {
+      "id": "intake-ai-field",
+      "area": "intake-ai",
+      "slugs": {
+        "de": "intake-ai-feld",
+        "en": "intake-ai-field"
+      },
+      "platforms": [
+        "ios",
+        "android"
+      ]
+    },
+    {
       "id": "byok-guide",
       "area": "intake-ai",
       "slugs": {
@@ -1153,6 +1213,18 @@
       "slugs": {
         "de": "intake-ai-abo",
         "en": "intake-ai-subscription"
+      },
+      "platforms": [
+        "ios",
+        "android"
+      ]
+    },
+    {
+      "id": "intake-ai-data",
+      "area": "intake-ai",
+      "slugs": {
+        "de": "intake-ai-daten",
+        "en": "intake-ai-data"
       },
       "platforms": [
         "ios",

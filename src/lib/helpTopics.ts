@@ -48,6 +48,8 @@ export interface HelpStepPlatform {
   text?: string;
   /** Resolved image metadata from Astro's image(); only its presence matters here. */
   image?: unknown;
+  /** What the screenshot shows, for screen readers. Without it the image counts as decorative. */
+  alt?: string;
 }
 
 export interface HelpStep {
@@ -200,6 +202,8 @@ export const validateTopicEntry = (entry: HelpTopicEntryData, source: HelpManife
       if (!block) continue;
       // A platform whose steps differ needs its own screenshot, or the page renders an empty frame.
       if (block.text && !block.image) errors.push(`${stepLabel}: ${platform}.text has no ${platform}.image`);
+      if (block.alt !== undefined && !block.image) errors.push(`${stepLabel}: ${platform}.alt has no ${platform}.image`);
+      if (block.alt?.includes(EM_DASH)) errors.push(`${stepLabel}: ${platform}.alt contains an em dash`);
       if (topic && !topic.platforms.includes(platform)) {
         errors.push(`${stepLabel}: has a ${platform} block but the topic is not on ${platform}`);
       }

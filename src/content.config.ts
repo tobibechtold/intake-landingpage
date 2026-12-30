@@ -60,6 +60,7 @@ const helpTopics = defineCollection({
       .object({
         text: z.string().optional(),
         image: image().optional(),
+        alt: z.string().optional(),
       })
       .optional();
     return z

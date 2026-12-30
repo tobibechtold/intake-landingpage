@@ -111,7 +111,7 @@ function stepList(topic, id, lang, platform) {
         const rel = `${id}/${lang}/${platform}/${i + 1}${path.extname(src)}`;
         fs.mkdirSync(path.dirname(path.join(IMG, rel)), { recursive: true });
         fs.copyFileSync(src, path.join(IMG, rel));
-        img = `\n\n   <img class="step-shot" src="/img/${rel}" alt="" loading="lazy" decoding="async" />`;
+        img = `\n\n   <img class="step-shot" src="/img/${rel}" alt={${JSON.stringify(p.alt ?? '')}} loading="lazy" decoding="async" />`;
       }
     }
     return `${i + 1}. ${esc(rewriteHelpLinks(p.text ?? step.text))}${img}`;

@@ -134,6 +134,15 @@ describe('validateTopicEntry', () => {
     expect(errors.some((error) => error.includes('ios'))).toBe(true);
   });
 
+  it('flags an alt text without a screenshot and an em dash in it', () => {
+    const step = (ios: object) => entry({ steps: [{ text: 'Tippe.', ios, android: { image: shot } }] });
+    expect(validateTopicEntry(step({ image: shot, alt: 'Der Stift ist markiert.' }), manifest)).toEqual([]);
+    expect(validateTopicEntry(step({ image: shot, alt: 'Der Stift — markiert.' }), manifest)).toHaveLength(1);
+    expect(validateTopicEntry(step({ alt: 'Der Stift.' }), manifest)).toContainEqual(
+      expect.stringContaining('ios.alt has no ios.image'),
+    );
+  });
+
   it('flags short longer than 220 characters and a step text longer than 160', () => {
     const longShort = validateTopicEntry(entry({ short: 'a'.repeat(221) }), manifest);
     const longStep = validateTopicEntry(entry({ steps: [{ text: 'a'.repeat(161) }] }), manifest);

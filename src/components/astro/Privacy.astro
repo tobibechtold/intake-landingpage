@@ -13,7 +13,7 @@ const title = lang === 'de' ? "Datenschutzerklärung" : "Privacy Policy";
   {lang === 'de' ? (
     <div>
           <div class="space-y-6 text-muted-foreground">
-          <p class="text-foreground font-medium">Stand: Juni 2026</p>
+          <p class="text-foreground font-medium">Stand: Dezember 2026</p>
 
           <section class="space-y-3">
             <h2 class="text-xl font-semibold text-foreground">1. Verantwortlicher</h2>
@@ -45,16 +45,52 @@ const title = lang === 'de' ? "Datenschutzerklärung" : "Privacy Policy";
             </ul>
             <p>Die App greift nur auf Daten zu, die du explizit im jeweiligen Betriebssystem freigegeben hast.</p>
 
-            <h3 class="text-lg font-medium text-foreground">c) Cloud-Sync (optional)</h3>
-            <p>Wenn du Sync aktivierst, können bestimmte App-Daten je nach Plattform in iCloud (iOS) oder Google Drive (Android) gespeichert und zwischen Geräten synchronisiert werden.</p>
+            <h3 class="text-lg font-medium text-foreground">c) Cloud-Sync und Backup</h3>
+            <p>Auf dem iPhone ist der Sync über iCloud am Anfang eingeschaltet, wenn iCloud auf dem Gerät verfügbar ist. Die App speichert deine Daten dann in deiner privaten iCloud und gleicht sie zwischen deinen Geräten ab. Du kannst den Sync schon beim Einrichten oder später in den Einstellungen ausschalten.</p>
+            <p>Auf Android kannst du ein Backup in deinem Google Drive einschalten, verschlüsselt mit deiner Passphrase. Davon unabhängig kann das System-Backup von Android Daten der App in deinem Google-Konto sichern, wenn es auf deinem Gerät eingeschaltet ist.</p>
 
             <h3 class="text-lg font-medium text-foreground">d) Intake AI (optional)</h3>
-            <p>
-              Wenn du Intake AI nutzt, verarbeitet Intake AI Essensbeschreibungen, Fotos, Bildunterschriften und den letzten Chat-Kontext, damit daraus Nährwertschätzungen und bearbeitbare Mahlzeitenvorschläge erstellt werden können.
-            </p>
-            <p>
-              Für die Intake-AI-Abo-Funktion verarbeitet Intake außerdem technische Metadaten wie App-Version, Sprache, Land, Zeitzone, Installations-ID, Anfrage-ID und deine Abo-Berechtigung, um die Funktion bereitzustellen, Missbrauch zu verhindern und Nutzungslimits abzurechnen.
-            </p>
+            <p>Dieser Abschnitt beschreibt das Intake-AI-Abo, außer wo der eigene API-Schlüssel genannt ist. Mit dem Abo kannst du Mahlzeiten per Foto und Text schätzen und Nährwerttabellen scannen. Ab Version 2.9 der App kommen Fragen, Ideen, Tipps und Rezepte per Link dazu.</p>
+            <p>Was erst ab Version 2.9 gilt, ist in dieser Erklärung so gekennzeichnet. Alles andere gilt auch für frühere Versionen.</p>
+            <p><strong class="text-foreground">Bevor deine Daten mit dem Abo an OpenAI gehen, anonymisieren wir sie:</strong> Name, E-Mail-Adresse und Nutzer-ID schicken wir nicht mit, ab Version 2.9 auch nicht Ort und Uhrzeit deiner Fotos. OpenAI erfährt von uns also nicht, wer du bist, und <strong class="text-foreground">nutzt deine Daten nie zum Training seiner KI</strong>. Was du selbst schreibst oder auf Fotos zeigst, kann OpenAI aber sehen.</p>
+            <h4 class="text-base font-medium leading-7 text-foreground">Eigener API-Schlüssel</h4>
+            <p>Mit einem eigenen API-Schlüssel gehen deine Schätzungen per Foto und Text direkt vom Handy an den Anbieter, den du gewählt hast. Es gelten dessen Datenschutzregeln. Trägst du ab Version 2.9 eine eigene Adresse ein, gehen Texte und Fotos direkt an diese Adresse. Unser Server ist an diesen KI-Anfragen nicht beteiligt, wir sehen sie nicht.</p>
+            <h4 class="text-base font-medium leading-7 text-foreground">Fragen an Intake AI (ab Version 2.9)</h4>
+            <p>Wenn du Intake AI etwas fragst, verarbeiten wir:</p>
+            <ul class="list-disc list-inside space-y-1 ml-2">
+              <li>deine Frage und, wenn du eins mitschickst, das Foto zu dieser Frage</li>
+              <li>die Teile deines Tagebuchs, die für die Antwort gebraucht werden, zum Beispiel Durchschnitte, eigene Lebensmittel, Tagebucheinträge, Rezepte und übliche Mahlzeiten mit den Namen ihrer Zutaten</li>
+              <li>deine Ziele, auch für Ballaststoffe und Wasser, und deine übrigen Kalorien für heute, dazu Protein, Kohlenhydrate und Fett, die für heute übrig sind</li>
+              <li>bis zu zehn deiner gespeicherten Notizen und weitere, wenn die Antwort sie braucht</li>
+              <li>Datum und Uhrzeit auf deinem Handy, Sprache, Land und Einheiten und die Mahlzeit, von der aus du fragst</li>
+              <li>bis zu sechs vorherige Fragen und Antworten aus derselben Unterhaltung, auch von früheren Tagen, mit ihrem Zeitpunkt, den Zahlen dazu, den Vorschlägen, die du ausgewählt oder eingetragen hast, und dem, was Intake AI dabei von einer Nährwerttabelle abgelesen hat, also Werte und, wenn sie auf dem Foto stehen, Name und Marke; frühere Fotos werden nicht noch einmal gesendet</li>
+              <li>wenn die Antwort es braucht: Wasser, Fasten und Stellen aus älteren Unterhaltungen</li>
+            </ul>
+            <p>Ist auf dem Foto zu einer Frage ein Barcode, liest dein Handy ihn selbst und sucht das Produkt in deinen eigenen Lebensmitteln. Erst wenn du die Frage abschickst, sucht die App die Nummer auch in der Datenbank von Intake auf unserem Server, nicht bei Open Food Facts. An OpenAI gehen das Foto, auf dem der Barcode zu sehen ist, und Name, Marke und Nährwerte der Produkte, die Intake findet, auch ohne Barcode.</p>
+            <p>Deine übrigen Kalorien für heute, dein Kalorienziel, auch die Ziele dieser Woche, und wie oft du das Ziel erreichst, können Aktivitätskalorien enthalten, auch ohne deine Freigabe für Aktivitäten. Deine Ziele und die übrigen Kalorien und Nährwerte für heute gehen bei jeder Frage mit und auch bei „Dein Tag“. Deine Aktivitäten selbst senden wir ohne deine Freigabe nicht, aus den Zahlen der Woche lassen sich Aktivitätskalorien aber manchmal ausrechnen.</p>
+            <p>Für einen Rückblick auf einen Tag, eine Woche oder einen Monat senden wir Durchschnitte, Tage mit Einträgen, Mahlzeiten oder häufige Lebensmittel und was gut lief. Änderst oder löschst du Einträge über Intake AI, senden wir diese Einträge mit Menge und Kalorien und später, ob du die Änderung angetippt hast. Deine Gewohnheiten ermittelt die App auf deinem Handy. Gesendet werden die Mahlzeiten, die sie dir vorschlägt.</p>
+            <h4 class="text-base font-medium leading-7 text-foreground">Gewicht, Körpermaße, Aktivitäten und Kalorienverbrauch (ab Version 2.9)</h4>
+            <p>Gewicht, Körpermaße, Aktivitäten und Kalorienverbrauch (durch Bewegung und in Ruhe), auch Werte aus Apple Health oder Health Connect, bezieht Intake AI nur ein, wenn du das eigens einschaltest. Der Schalter ist am Anfang aus. Was du selbst über deine Gesundheit schreibst, in einer Frage oder einer Notiz, wird unabhängig davon mitgeschickt.</p>
+            <h4 class="text-base font-medium leading-7 text-foreground">Tipps und „Dein Tag“ (ab Version 2.9)</h4>
+            <p>Beides ist am Anfang aus. Schaltest du es ein, sendet die App auch Daten, ohne dass du eine Frage stellst: für Tipps die Zahlen und die Namen der Lebensmittel oder Mahlzeiten, um die es geht; für „Dein Tag“ alle deine Notizen und einige deiner Lebensmittel, Rezepte und üblichen Mahlzeiten mit den Namen ihrer Zutaten. Bei beidem gehen auch Datum und Uhrzeit, Sprache, Einheiten, deine Ziele und die für heute übrigen Kalorien, Protein, Kohlenhydrate und Fett mit.</p>
+            <h4 class="text-base font-medium leading-7 text-foreground">Schätzungen per Foto und Text</h4>
+            <p>Für Nährwertschätzungen, bearbeitbare Mahlzeitenvorschläge und fotografierte Nährwerttabellen verarbeiten wir deine Beschreibung, das Foto, die Bildunterschrift, die letzten Chat-Nachrichten, Sprache und Mahlzeit.</p>
+            <p>Ab Version 2.9 entfernt Intake Aufnahmeort, Aufnahmezeit und Gerätedaten aus einem Foto, bevor die App es speichert oder verschickt. Dein Original auf dem Handy bleibt unverändert.</p>
+            <h4 class="text-base font-medium leading-7 text-foreground">Diktieren</h4>
+            <p>Diktierst du, wandelt die Spracherkennung deines Handys deine Worte in Text um. Je nach Gerät und Einstellung kann ihr Anbieter, etwa Apple oder Google, die Aufnahme auf seinen Servern verarbeiten. Wir und OpenAI bekommen nur den Text.</p>
+            <h4 class="text-base font-medium leading-7 text-foreground">Was unser Server außerdem bekommt</h4>
+            <p>Mit einer Anfrage bekommt unser Server technische Angaben: Plattform (iOS oder Android), App-Version, Sprache, Land, Zeitzone, Einheiten, bei Schätzungen auch die Uhrzeit der Mahlzeit, die ID für ein Konto ohne Name und E-Mail-Adresse, eine Installations-ID (wir speichern davon nur einen Prüfwert, einen sogenannten Hash), eine Anfrage-ID und den Kaufnachweis deines Abos, den wir bei Apple oder Google prüfen. Wir brauchen sie, um die Funktion bereitzustellen, Missbrauch zu verhindern und Nutzungslimits und Kosten zu berechnen. Ab Version 2.9 kann die App schon vor deiner Zustimmung abfragen, ob die neuen Funktionen verfügbar sind, ohne Inhalte aus deinem Tagebuch.</p>
+            <h4 class="text-base font-medium leading-7 text-foreground">Zustimmung und Widerruf (ab Version 2.9)</h4>
+            <p>Fragen an Intake AI, Tipps und „Dein Tag“ funktionieren erst, wenn du mit einem Tipp auf „Ausprobieren“ zugestimmt hast.</p>
+            <p>Auch vor der ersten Schätzung mit dem Abo, per Foto, per Text oder von einer Nährwerttabelle, fragt dich die App, ob sie die Daten dafür über unseren Server an OpenAI schicken darf. Hast du schon auf „Ausprobieren“ getippt, gilt diese Zustimmung auch für Schätzungen. Stimmst du nur Schätzungen zu, schaltet das Fragen, Tipps, „Dein Tag“ und Gesundheitsdaten nicht ein. Ohne eine dieser Zustimmungen wird über das Abo nichts geschätzt.</p>
+            <p>Du kannst deine Zustimmung jederzeit in den Intake-AI-Einstellungen für die Zukunft widerrufen. Der Widerruf gilt für Fragen und für Schätzungen. Die Verarbeitung bis dahin bleibt davon unberührt. Notizen und Unterhaltungen werden dadurch nicht gelöscht, siehe Abschnitt 7.</p>
+            <h4 class="text-base font-medium leading-7 text-foreground">Rechtsgrundlagen</h4>
+            <p>Fragen, Tipps, „Dein Tag“ und Gesundheitsdaten (ab Version 2.9) verarbeiten wir mit deiner Einwilligung (Art. 6 Abs. 1 a und Art. 9 Abs. 2 a DSGVO). Daten für das Abo und seine Schätzungen verarbeiten wir, um den Vertrag mit dir zu erfüllen (Art. 6 Abs. 1 b DSGVO). Das bleibt auch ab Version 2.9 die Grundlage für Schätzungen, wir fragen dich vor der ersten zusätzlich. Zum Schutz vor Missbrauch stützen wir uns auf unser berechtigtes Interesse (Art. 6 Abs. 1 f DSGVO).</p>
+
+            <h3 class="text-lg font-medium text-foreground">e) Produkte einreichen und Barcodes</h3>
+            <p>Reichst du ein Produkt oder eine Korrektur ein oder meldest ein Problem, speichert unser Server deine Angaben dazu, zum Beispiel Name, Marke, Barcode, Nährwerte, Portionen und deine Notiz, dazu Sprache, Zeitpunkt und die ID deines Kontos ohne Namen.</p>
+            <p>Findet die App einen gescannten Barcode nicht in unserer Datenbank, kann sie ihn direkt bei Open Food Facts suchen. Open Food Facts sieht dabei den Barcode und die IP-Adresse deines Handys. Unser Server speichert den fehlenden Barcode mit Sprache, Land und der ID deines Kontos ohne Namen, damit wir das Produkt ergänzen können.</p>
+            <p>Rechtsgrundlage ist unser berechtigtes Interesse, die Lebensmittel-Datenbank richtig und vollständig zu halten (Art. 6 Abs. 1 f DSGVO).</p>
           </section>
 
           <section class="space-y-3">
@@ -72,10 +108,28 @@ const title = lang === 'de' ? "Datenschutzerklärung" : "Privacy Policy";
             <h2 class="text-xl font-semibold text-foreground">4. Wo werden Daten gespeichert?</h2>
             <ul class="list-disc list-inside space-y-1 ml-2">
               <li>Standardmäßig lokal auf deinem Gerät</li>
-              <li>Optional in iCloud (iOS) oder Google Drive (Android), wenn du Sync aktivierst</li>
+              <li>In deiner iCloud (iOS), solange der Sync eingeschaltet ist, und in deinem Google-Konto (Android), wenn ein Backup eingeschaltet ist, siehe Abschnitt 2c</li>
+              <li>Eingereichte Produkte und gemeldete Barcodes auf unserem Server, siehe Abschnitt 2e</li>
               <li>Falls du Health-Integrationen nutzt: Daten in Apple Health (iOS) oder Health Connect (Android) werden nur nach Berechtigung verarbeitet</li>
-              <li>Bei Nutzung der Intake-AI-Abo-Funktion über unser Backend und die jeweils eingesetzten KI-Anbieter</li>
+              <li>Bei Nutzung des Intake-AI-Abos auf unserem Server und bei OpenAI, wie unten beschrieben</li>
             </ul>
+            <h3 class="text-base font-medium leading-7 tracking-normal text-foreground">Auf deinem Handy (ab Version 2.9)</h3>
+            <p>Notizen und Unterhaltungen mit Intake AI, samt den Fotos und Zahlen darin, speichert die App nur auf deinem Gerät, bis du sie löschst. Sie sind nicht in Sync, Backup oder Export und ziehen nicht auf ein neues Handy um. Löschst du eine Mahlzeit über Intake AI, bleibt ihr Foto noch 24 Stunden auf dem Gerät, damit du das Löschen rückgängig machen kannst.</p>
+            <h3 class="text-base font-medium leading-7 tracking-normal text-foreground">Auf unserem Server</h3>
+            <p>Den Inhalt von Fragen an Intake AI, Antworten, Notizen und Rezeptseiten (alles ab Version 2.9) speichern und protokollieren wir nicht. Ausnahmen stehen weiter unten: Suchwörter und das Ergebnis mancher Schätzungen und Scans. Zu Anfragen speichern wir einen Nutzungseintrag:</p>
+            <ul class="list-disc list-inside space-y-1 ml-2">
+              <li>Zeitpunkt, Art der Anfrage, Status und Dauer</li>
+              <li>Modell, Textmenge (Tokens), Kosten und bei Fotos die Dateigröße</li>
+              <li>Konto-ID, Prüfwert der Installations-ID, Anfrage-ID und ein Prüfwert der Anfrage</li>
+              <li>Store, Produkt und Abo-Nummer, ersatzweise eine andere Kennung deines Kaufs</li>
+            </ul>
+            <p>Der Eintrag enthält weder Name noch E-Mail-Adresse, lässt sich über die Abo-Nummer aber deinem Abo zuordnen.</p>
+            <p>Nach 13 Monaten löschen wir den Nutzungseintrag automatisch.</p>
+            <p>Das Konto ohne Namen, zu dem auch die IP-Adresse der Anmeldung gehören kann, und die Angaben zur Installationsquelle (Abschnitt 6) löschen wir bisher nicht automatisch.</p>
+            <p>Bei Schätzungen und gescannten Nährwerttabellen außerhalb der Unterhaltungen mit Intake AI, etwa in der Lebensmittelsuche, speichert unser Server mit dem Nutzungseintrag auch das Ergebnis: Lebensmittel, Zutaten, Mengen und Nährwerte, manchmal auch deine Worte, aber nicht das Foto. Vor Version 2.9 betrifft das alle Schätzungen und Scans. Dieses Ergebnis löschen wir innerhalb von 24 Stunden. Ab Version 2.9 gilt außerdem: Liest Intake AI in einer Unterhaltung eine Nährwerttabelle, speichert und protokolliert unser Server weder die Werte noch die Antwort. Scannst du die Tabelle in einem Formular, das du dort aus einem Vorschlag öffnest, speichert er das Ergebnis auch nicht. Nur die Suchwörter werden gezählt, wie unten beschrieben. Die übrigen Angaben im Nutzungseintrag, etwa Tokens und Kosten, bleiben bis zum Ende der 13 Monate. In Sicherungskopien unserer Datenbank kann Gelöschtes noch etwa eine Woche länger liegen.</p>
+            <p>Suchen in unserer Lebensmittel-Datenbank zählen wir pro Tag: Suchwörter, Sprache und Zahl der Treffer, ohne Konto-ID und Installations-ID. Auch Intake AI sucht dort, zum Beispiel nach einem erkannten Lebensmittel oder bei sehr kurzen Beschreibungen mit deinen Worten. Sucht es ein Produkt, etwa nach dem Lesen einer Nährwerttabelle, zählen Name und Marke genauso als Suchwörter. Einmal im Monat löschen wir, was älter als 180 Tage ist. Ein Suchwort bleibt also bis zu etwa sieben Monate gespeichert.</p>
+            <h3 class="text-base font-medium leading-7 tracking-normal text-foreground">Bei OpenAI</h3>
+            <p>OpenAI kann Anfragen und Antworten bis zu 30 Tage aufbewahren, um Missbrauch zu erkennen. Länger nur, wenn ein Gesetz es verlangt oder es nötig ist, um OpenAI oder andere vor Schaden zu schützen. Bilder prüft OpenAI automatisch auf Darstellungen sexuellen Missbrauchs von Kindern und kann ein auffälliges Bild für eine Prüfung durch Menschen aufbewahren.</p>
           </section>
 
           <section class="space-y-3">
@@ -83,12 +137,16 @@ const title = lang === 'de' ? "Datenschutzerklärung" : "Privacy Policy";
             <p>
               Intake gibt keine personenbezogenen Daten an Dritte weiter, außer wenn dies für die Funktion erforderlich ist (z.B. Apple iCloud, Google Drive oder Health-Plattformen) oder gesetzlich vorgeschrieben ist.
             </p>
-            <p>
-              Für die Intake-AI-Abo-Funktion werden Anfragen über unser Supabase-Backend verarbeitet und können an OpenAI und/oder Google Gemini weitergegeben werden, damit die Analyse erstellt werden kann.
-            </p>
-            <p>
-              Unser Backend speichert technische Nutzungsdaten für Betrieb, Sicherheit und Abrechnung, aber keine Roh-Prompts oder Fotos im Nutzungsprotokoll.
-            </p>
+            <p>Für das Intake-AI-Abo laufen Anfragen über unseren Server. Er gibt sie nur an OpenAI weiter, die Firma hinter ChatGPT. Das gilt für Schätzungen und ab Version 2.9 auch für Fragen, Tipps und „Dein Tag“.</p>
+            <p>Bei Anfragen an Intake AI geben wir Name, E-Mail-Adresse, Konto-ID, Installations-ID, Abo-Nummer und die IP-Adresse deines Handys nicht an OpenAI weiter. Was du schreibst oder auf einem Foto zeigst, kann aber verraten, wer du bist.</p>
+            <p>OpenAI nutzt diese Daten nie zum Training seiner KI. Das wäre nur mit unserer Freigabe möglich, und die haben wir nicht erteilt.</p>
+            <p>Mit OpenAI haben wir einen Vertrag zur Auftragsverarbeitung, OpenAI verarbeitet die Daten also in unserem Auftrag. Unser Vertragspartner ist OpenAI Ireland Ltd. OpenAI kann die Daten auch außerhalb der EU verarbeiten, zum Beispiel in den USA. An andere OpenAI-Unternehmen oder Dritte außerhalb des Europäischen Wirtschaftsraums gibt OpenAI Ireland Ltd. sie nur auf Grundlage der Standardvertragsklauseln der EU oder eines Angemessenheitsbeschlusses der EU-Kommission weiter. Welche Unternehmen OpenAI dafür einsetzt, steht in der <a href="https://platform.openai.com/subprocessors" class="text-primary hover:underline">Liste von OpenAI</a>.</p>
+            <p>Ab Version 2.9 kannst du Rezepte per Link übernehmen und im Internet suchen lassen. Schickst du den Link zu einem Rezept oder findet die Rezeptsuche eins, kann unser Server die Seite abrufen. Die Website bekommt die Adresse der Seite und die Verbindung unseres Servers, aber keine weiteren Angaben über dich. An OpenAI gehen Name und Adresse der Seite und das Rezept mit Zutaten und Zubereitung oder, wenn keins erkannt wird, Text der Seite. Daraus schreibt Intake AI die Schritte in eigenen Worten, und unser Server vergleicht sie mit der Seite. Dabei speichert er weder die Seite noch die Schritte. Was Intake AI auf der Seite gelesen hat, und das fertige Rezept gehen mit späteren Fragen in derselben Unterhaltung wieder mit, solange sie zu den bis zu sechs vorherigen Fragen und Antworten gehören.</p>
+            <p>Bilder von Rezepten lädt dein Handy direkt von der Website oder dem Dienst, bei dem sie ihre Bilder ablegt, auch schon für die Liste mit den Funden und die Vorschau eines Links. Sie sehen dabei die IP-Adresse deines Handys, wie beim Öffnen im Browser. Cookies oder andere Kennungen schickt die App nicht mit. An OpenAI gehen diese Bilder nicht.</p>
+            <p>Die Rezeptsuche im Internet läuft über die Websuche von OpenAI, mit Suchwörtern zu deiner Frage und deinem Land. Wir können nicht ausschließen, dass OpenAI dabei Suchwörter an andere Dienste weitergibt. Bei Schätzungen verpackter Produkte kann dieselbe Websuche Name, Marke und Barcode des Produkts und dein Land bekommen.</p>
+            <p>Eingereichte Produkte, Korrekturen und fehlende Barcodes prüfen wir auch mit KI, unabhängig vom Abo. Dafür können die Angaben zum Produkt und die ID deines Kontos ohne Namen an OpenAI gehen. Dein Tagebuch geht dabei nicht mit.</p>
+            <p>Um dein Abo zu prüfen, fragen wir mit dem Kaufnachweis bei Apple oder Google nach. Deine Fragen, Tagebuchdaten und Fotos bekommen sie dabei nicht.</p>
+            <p>Unser Server läuft bei Supabase, auch mit Supabase haben wir einen Vertrag zur Auftragsverarbeitung. Unsere Datenbank und ihre Sicherungskopien liegen in Irland, also in der EU. Anfragen verarbeitet Supabase in der Regel in einem Rechenzentrum in deiner Nähe, das auch außerhalb der EU liegen kann. Dabei protokolliert Supabase technische Verbindungsdaten, auch die IP-Adresse deines Handys. Diese Protokolle können wir sieben Tage lang abrufen. Auch Protokolle kann Supabase außerhalb der EU verarbeiten. Grundlage dafür sind die Standardvertragsklauseln der EU.</p>
           </section>
 
           <section class="space-y-3">
@@ -108,8 +166,10 @@ const title = lang === 'de' ? "Datenschutzerklärung" : "Privacy Policy";
             <ul class="list-disc list-inside space-y-1 ml-2">
               <li>Löschen von App-Einträgen in der App (falls angeboten)</li>
               <li>Deinstallation der App (lokale Daten)</li>
-              <li>Deaktivieren von iCloud Sync oder Google-Drive-Sync (Cloud-Datenverwaltung über die jeweilige Plattform)</li>
+              <li>Deaktivieren von iCloud Sync oder des Google-Drive-Backups (Cloud-Datenverwaltung über die jeweilige Plattform)</li>
             </ul>
+            <p>Notizen und Unterhaltungen mit Intake AI (ab Version 2.9): Notizen kannst du in der App ansehen, ändern und löschen, Unterhaltungen einzeln oder alle auf einmal löschen.</p>
+            <p>Nutzungseinträge kannst du in der App nicht selbst löschen. Möchtest du, dass wir sie löschen, schreib uns an <a href="mailto:support@getintake.de" class="text-primary hover:underline">support@getintake.de</a>. Damit wir sie finden, brauchen wir deine Abo-Nummer. Schick uns dafür die Bestellnummer aus der Kaufbestätigung, die du von Apple oder Google per E-Mail bekommen hast, dann suchen wir die Abo-Nummer heraus.</p>
           </section>
 
           <section class="space-y-3">
@@ -131,7 +191,7 @@ const title = lang === 'de' ? "Datenschutzerklärung" : "Privacy Policy";
   ) : (
     <div>
         <div class="space-y-6 text-muted-foreground">
-        <p class="text-foreground font-medium">Last updated: June 2026</p>
+        <p class="text-foreground font-medium">Last updated: December 2026</p>
 
         <section class="space-y-3">
           <h2 class="text-xl font-semibold text-foreground">1. Data Controller</h2>
@@ -159,16 +219,52 @@ const title = lang === 'de' ? "Datenschutzerklärung" : "Privacy Policy";
             <li>Android: Health Connect data (based on granted categories)</li>
           </ul>
 
-          <h3 class="text-lg font-medium text-foreground">c) Cloud sync (optional)</h3>
-          <p>If enabled, your app data may be stored in iCloud (iOS) or Google Drive (Android) to sync across devices.</p>
+          <h3 class="text-lg font-medium text-foreground">c) Cloud sync and backup</h3>
+          <p>On iPhone, sync through iCloud is on at first if iCloud is available on the device. The app then stores your data in your private iCloud and keeps it in sync between your devices. You can turn sync off during setup or later in the settings.</p>
+          <p>On Android, you can turn on a backup in your Google Drive, encrypted with your passphrase. Independently of that, Android’s system backup can save data of the app in your Google account if it is turned on on your device.</p>
 
           <h3 class="text-lg font-medium text-foreground">d) Intake AI (optional)</h3>
-          <p>
-            If you use Intake AI, Intake AI processes food descriptions, photos, captions, and recent chat context to generate nutrition estimates and editable meal suggestions.
-          </p>
-          <p>
-            For the Intake AI subscription feature, we also process technical metadata such as app version, language, country, timezone, installation ID, request ID, and your subscription entitlement to provide the feature, prevent abuse, and account for usage.
-          </p>
+          <p>This section describes the Intake AI subscription, except where your own API key is mentioned. With the subscription, you can estimate meals from photos and text and scan nutrition labels. From version 2.9 of the app, it also includes questions, ideas, tips and recipes from links.</p>
+          <p>What applies only from version 2.9 is marked that way in this policy. Everything else also applies to earlier versions.</p>
+          <p><strong class="text-foreground">With the subscription, we anonymize your data before it goes to OpenAI:</strong> we don’t send your name, email address or user ID, and from version 2.9 we don’t send the place and time of your photos either. So OpenAI doesn’t learn from us who you are, and it <strong class="text-foreground">never uses your data to train its AI</strong>. OpenAI can still see what you write or show in photos yourself.</p>
+          <h4 class="text-base font-medium leading-7 text-foreground">Your own API key</h4>
+          <p>With your own API key, your photo and text estimates go straight from your phone to the provider you chose. That provider’s privacy rules apply. If you enter an address of your own (from version 2.9), text and photos go straight to that address. Our server is not involved in these AI requests, and we do not see them.</p>
+          <h4 class="text-base font-medium leading-7 text-foreground">Questions to Intake AI (from version 2.9)</h4>
+          <p>When you ask Intake AI something, we process:</p>
+          <ul class="list-disc list-inside space-y-1 ml-2">
+            <li>your question and, if you send one, the photo for this question</li>
+            <li>the parts of your diary needed for the answer, for example averages, your own foods, diary entries, recipes and usual meals with the names of their ingredients</li>
+            <li>your goals, also for fiber and water, and your calories left for today, plus the protein, carbs and fat left for today</li>
+            <li>up to ten of your saved notes, and more if the answer needs them</li>
+            <li>the date and time on your phone, language, country and units, and the meal you asked from</li>
+            <li>up to six earlier questions and answers from the same conversation, also from earlier days, with their time, figures, the suggestions you chose or logged, and what Intake AI read from a nutrition label, meaning the values and, if the photo shows them, name and brand; earlier photos are not sent again</li>
+            <li>if the answer needs it: water, fasting and parts of older conversations</li>
+          </ul>
+          <p>If there is a barcode in the photo for a question, your phone reads it itself and looks for the product in your own foods. Only once you send the question does the app look up the number in Intake’s database on our server too, not at Open Food Facts. OpenAI gets the photo, which shows the barcode, and the name, brand and nutrition of the products Intake finds, also without a barcode.</p>
+          <p>Your calories left for today, your calorie goal, including the goals for this week, and how often you reach the goal can include activity calories, even without your permission for activities. Your goals and the calories and nutrients left for today go along with every question and also with “Your day”. We do not send your activities themselves without your permission, but activity calories can sometimes be worked out from the week’s figures.</p>
+          <p>For a look back on a day, a week or a month, we send averages, days with entries, meals or frequent foods and what went well. If you change or delete entries through Intake AI, we send these entries with amount and calories, and later whether you tapped the change. The app works out your habits on your phone. The meals it suggests to you are sent.</p>
+          <h4 class="text-base font-medium leading-7 text-foreground">Weight, body measurements, activities and calories burned (from version 2.9)</h4>
+          <p>Weight, body measurements, activities and calories burned (from activity and at rest), including values from Apple Health or Health Connect, are only included by Intake AI if you turn this on separately. The switch is off at first. What you write yourself about your health, in a question or a note, is sent either way.</p>
+          <h4 class="text-base font-medium leading-7 text-foreground">Tips and “Your day” (from version 2.9)</h4>
+          <p>Both are off at first. If you turn them on, the app also sends data without you asking a question: for tips, the figures and the names of the foods or meals they are about; for “Your day”, all your notes and some of your foods, recipes and usual meals with the names of their ingredients. With both, the date and time, language, units, your goals and the calories, protein, carbs and fat left for today are sent too.</p>
+          <h4 class="text-base font-medium leading-7 text-foreground">Photo and text estimates</h4>
+          <p>For nutrition estimates, editable meal suggestions and photographed nutrition labels, we process your description, the photo, the caption, the latest chat messages, the language and the meal.</p>
+          <p>From version 2.9, Intake removes the place, time and device data from a photo before the app stores or sends it. The original on your phone stays unchanged.</p>
+          <h4 class="text-base font-medium leading-7 text-foreground">Dictation</h4>
+          <p>If you dictate, your phone’s speech recognition turns your words into text. Depending on your device and settings, its provider, for example Apple or Google, may process the recording on its servers. We and OpenAI only get the text.</p>
+          <h4 class="text-base font-medium leading-7 text-foreground">What our server also receives</h4>
+          <p>With a request, our server receives technical details: platform (iOS or Android), app version, language, country, time zone, units, for estimates also the time of the meal, the ID of an account without a name or email address, an installation ID (we store only a check value of it, called a hash), a request ID and the proof of purchase for your subscription, which we check with Apple or Google. We need them to provide the feature, prevent abuse, and work out usage limits and costs. From version 2.9, the app can check whether the new features are available even before you agree, without any content from your diary.</p>
+          <h4 class="text-base font-medium leading-7 text-foreground">Consent and withdrawing it (from version 2.9)</h4>
+          <p>Questions to Intake AI, tips and “Your day” only work once you have agreed by tapping “Try it out”.</p>
+          <p>Before the first estimate with the subscription, from a photo, from text or from a nutrition label, the app also asks whether it may send the data for it through our server to OpenAI. If you have already tapped “Try it out”, that consent covers estimates too. If you agree to estimates only, that does not turn on questions, tips, “Your day” or health data. Without either consent, nothing is estimated through the subscription.</p>
+          <p>You can withdraw your consent at any time in the Intake AI settings, with effect for the future. This covers both questions and estimates. It does not affect processing up to that point, and it does not delete notes and conversations, see section 7.</p>
+          <h4 class="text-base font-medium leading-7 text-foreground">Legal bases</h4>
+          <p>We process questions, tips, “Your day” and health data (from version 2.9) with your consent (Art. 6(1)(a) and Art. 9(2)(a) GDPR). We process data for the subscription and its estimates to fulfill the contract with you (Art. 6(1)(b) GDPR). This remains the basis for estimates from version 2.9 too; we ask you before the first one in addition. For protection against abuse, we rely on our legitimate interest (Art. 6(1)(f) GDPR).</p>
+
+          <h3 class="text-lg font-medium text-foreground">e) Submitting products and barcodes</h3>
+          <p>If you submit a product or a correction or report a problem, our server stores what you enter for it, for example name, brand, barcode, nutrition, portions and your note, along with language, time and the ID of your account without a name.</p>
+          <p>If the app does not find a scanned barcode in our database, it can look it up directly at Open Food Facts. Open Food Facts sees the barcode and your phone’s IP address then. Our server stores the missing barcode with language, country and the ID of your account without a name so that we can add the product.</p>
+          <p>The legal basis is our legitimate interest in keeping the food database correct and complete (Art. 6(1)(f) GDPR).</p>
         </section>
 
         <section class="space-y-3">
@@ -182,10 +278,28 @@ const title = lang === 'de' ? "Datenschutzerklärung" : "Privacy Policy";
           <h2 class="text-xl font-semibold text-foreground">4. Storage</h2>
           <ul class="list-disc list-inside space-y-1 ml-2">
             <li>Locally on your device by default</li>
-            <li>Optionally in iCloud (iOS) or Google Drive (Android) if enabled</li>
+            <li>In your iCloud (iOS) while sync is on, and in your Google account (Android) if a backup is on, see section 2c</li>
+            <li>Submitted products and reported barcodes on our server, see section 2e</li>
             <li>Health integration data is managed by Apple Health (iOS) or Health Connect (Android) and accessed only as permitted</li>
-            <li>For Intake AI subscription feature usage, through our backend and the AI providers used for analysis</li>
+            <li>When you use the Intake AI subscription, on our server and at OpenAI, as described below</li>
           </ul>
+          <h3 class="text-base font-medium leading-7 tracking-normal text-foreground">On your phone (from version 2.9)</h3>
+          <p>The app stores notes and conversations with Intake AI, including the photos and figures in them, only on your device, until you delete them. They are not part of sync, backup or export and do not move to a new phone. If you delete a meal through Intake AI, its photo stays on the device for another 24 hours so that you can undo it.</p>
+          <h3 class="text-base font-medium leading-7 tracking-normal text-foreground">On our server</h3>
+          <p>We do not store or log the content of questions to Intake AI, answers, notes and recipe pages (all from version 2.9). Exceptions are described below: search words and the results of some estimates and scans. For requests we store a usage record:</p>
+          <ul class="list-disc list-inside space-y-1 ml-2">
+            <li>time, kind of request, status and duration</li>
+            <li>model, amount of text (tokens), cost and, for photos, the file size</li>
+            <li>account ID, check value of the installation ID, request ID and a check value of the request</li>
+            <li>store, product and subscription number, or another identifier of your purchase in its place</li>
+          </ul>
+          <p>The record contains neither your name nor your email address, but it can be linked to your subscription through the subscription number.</p>
+          <p>We delete the usage record automatically after 13 months.</p>
+          <p>The account without a name, which can include the IP address of its sign-in, and the install source details (section 6) are currently not deleted automatically.</p>
+          <p>For estimates and scanned nutrition labels outside the conversations with Intake AI, for example in the food search, our server also stores the result with the usage record: foods, ingredients, amounts and nutrition, sometimes your words too, but not the photo. Before version 2.9, this applies to all estimates and scans. We delete this result within 24 hours. From version 2.9, this also applies: When Intake AI reads a nutrition label in a conversation, our server neither stores nor logs the values or the answer. If you scan the label in a form you open there from a suggestion, it does not store the result either. Only the search words are counted, as described below. The other details in the usage record, such as tokens and cost, stay until the 13 months are over. Backup copies of our database can still hold deleted data for about another week.</p>
+          <p>We count searches in our food database per day: search words, language and number of results, without account ID or installation ID. Intake AI searches there too, for example for a food it has recognized or, with very short descriptions, using your words. When it looks for a product, for example after reading a nutrition label, its name and brand count as search words in the same way. Once a month we delete what is older than 180 days. So a search word is stored for up to about seven months.</p>
+          <h3 class="text-base font-medium leading-7 tracking-normal text-foreground">At OpenAI</h3>
+          <p>OpenAI may keep requests and answers for up to 30 days to detect abuse. Longer only if the law requires it or it is needed to protect OpenAI or others from harm. OpenAI automatically checks images for depictions of child sexual abuse and can keep a flagged image for manual review.</p>
         </section>
 
         <section class="space-y-3">
@@ -193,12 +307,16 @@ const title = lang === 'de' ? "Datenschutzerklärung" : "Privacy Policy";
           <p>
             We do not share personal data with third parties except where required to provide the service (e.g. Apple iCloud, Google Drive, or health platform providers) or required by law.
           </p>
-          <p>
-            For the Intake AI subscription feature, requests are processed through our Supabase backend and may be sent to OpenAI and/or Google Gemini so the analysis can be generated.
-          </p>
-          <p>
-            Our backend stores technical usage data for operations, security, and billing, but does not store raw prompts or photos in the usage ledger.
-          </p>
+          <p>For the Intake AI subscription, requests go through our server. It passes them on only to OpenAI, the company behind ChatGPT. This applies to estimates and, from version 2.9, also to questions, tips and “Your day”.</p>
+          <p>For requests to Intake AI, we do not pass your name, email address, account ID, installation ID, subscription number or your phone’s IP address on to OpenAI. But what you write or show in a photo can reveal who you are.</p>
+          <p>OpenAI never uses this data to train its AI. That would only be possible with our permission, and we have not given it.</p>
+          <p>We have a data processing agreement with OpenAI, so OpenAI processes the data on our behalf. Our contracting party is OpenAI Ireland Ltd. OpenAI can also process the data outside the EU, for example in the United States. OpenAI Ireland Ltd. passes it on to other OpenAI companies or third parties outside the European Economic Area only on the basis of the EU’s standard contractual clauses or an adequacy decision by the European Commission. <a href="https://platform.openai.com/subprocessors" class="text-primary hover:underline">OpenAI’s list</a> shows which companies it uses for this.</p>
+          <p>From version 2.9, you can save recipes from links and have the internet searched for recipes. If you send the link to a recipe or the recipe search finds one, our server can fetch the page. The website gets the address of the page and our server’s connection, but no further details about you. OpenAI gets the name and address of the page and the recipe with its ingredients and preparation or, if none is recognized, text from the page. Intake AI writes the steps from that in its own words, and our server compares them with the page. It stores neither the page nor the steps in the process. What Intake AI read on the page and the finished recipe go along again with later questions in the same conversation, as long as they belong to the up to six earlier questions and answers.</p>
+          <p>Pictures of recipes are loaded by your phone straight from the website or the service where it keeps its pictures, even for the list of recipes found and the preview of a link. They see your phone’s IP address then, as when you open a page in the browser. The app sends no cookies or other identifiers. These pictures do not go to OpenAI.</p>
+          <p>Searching the internet for recipes runs through OpenAI’s web search, with search words for your question and your country. We cannot rule out that OpenAI passes search words on to other services in the process. For estimates of packaged products, the same web search can get the product’s name, brand and barcode and your country.</p>
+          <p>We also check submitted products, corrections and missing barcodes with AI, regardless of the subscription. For this, the product details and the ID of your account without a name can go to OpenAI. Your diary is not sent for this.</p>
+          <p>To check your subscription, we ask Apple or Google using the proof of purchase. They do not get your questions, diary data or photos in this process.</p>
+          <p>Our server runs at Supabase, with which we also have a data processing agreement. Our database and its backups are located in Ireland, which is in the EU. Supabase usually processes requests in a data center near you, which can also be outside the EU. Supabase logs technical connection data in the process, including your phone’s IP address. We can access these logs for seven days. Supabase can process logs outside the EU too. The basis for this is the EU’s standard contractual clauses.</p>
         </section>
 
         <section class="space-y-3">
@@ -214,7 +332,14 @@ const title = lang === 'de' ? "Datenschutzerklärung" : "Privacy Policy";
 
         <section class="space-y-3">
           <h2 class="text-xl font-semibold text-foreground">7. Deleting Data</h2>
-          <p>You can delete data by removing entries (if available), disabling iCloud/Google Drive sync, or uninstalling the app.</p>
+          <p>You can delete data by:</p>
+          <ul class="list-disc list-inside space-y-1 ml-2">
+            <li>removing entries in the app (if available)</li>
+            <li>uninstalling the app (local data)</li>
+            <li>turning off iCloud sync or the Google Drive backup (cloud data is managed through the respective platform)</li>
+          </ul>
+          <p>Notes and conversations with Intake AI (from version 2.9): you can view, change and delete notes in the app, and delete conversations one by one or all at once.</p>
+          <p>You cannot delete usage records in the app yourself. If you want us to delete them, write to us at <a href="mailto:support@getintake.de" class="text-primary hover:underline">support@getintake.de</a>. To find them, we need your subscription number. Send us the order number from the receipt that Apple or Google emailed you, and we will look up the subscription number with it.</p>
         </section>
 
         <section class="space-y-3">
