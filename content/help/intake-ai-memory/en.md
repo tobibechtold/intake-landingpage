@@ -42,6 +42,6 @@ If you tap a suggested meal from an earlier day that you haven’t logged yet, I
 
 ## Where all this is kept
 
-Notes and conversations are stored only on your device. OpenAI can keep what is sent for an answer for up to 30 days, longer in exceptional cases.
+Notes and conversations are stored only on your device. They stay there even if you turn off “Intake AI assistant”, until you delete them. OpenAI can keep what is sent for an answer for up to 30 days, longer in exceptional cases.
 
 Notes and conversations aren’t part of sync, backup or export and don’t move to a new phone. What is sent along with a question is explained in [How Intake AI protects your data](/en/help/intake-ai-data).

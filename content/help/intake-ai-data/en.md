@@ -97,7 +97,7 @@ No, never. OpenAI may only do that if we allow it, and we haven’t.
 - **Estimates only:** If you haven’t tapped “Try it out”, Intake asks before the first estimate with the subscription whether your photo or text may go through our server to OpenAI, for nutrition labels too. If you tap “Agree”, questions, tips, “Your day” and health data stay off. Without your consent, nothing is estimated through the subscription.
 - **Weight, activities and calories burned, tips, “Your day”:** Off at first. Without your permission, we don’t send your activities or calories burned. But activity calories can sometimes be worked out from the week’s figures. What you write about your weight yourself is still sent.
 - **Notes and conversations:** View, change and delete notes; delete conversations one by one or all at once, and also a single question with its answer. That deletes them on your phone; at OpenAI, the 30 days above apply.
-- **Turning it off:** At any time in the Intake AI settings. If you withdraw your consent there, that covers questions and estimates.
+- **Turning it off:** At any time in the Intake AI settings. “Intake AI assistant” turns off questions, tips and “Your day”. If you agreed to estimates separately, that still applies. Otherwise Intake asks before the next estimate with the subscription. “Withdraw consent” takes back both, for questions and for estimates with the subscription. The switch for the field only shows or hides the field and changes nothing about your consent.
 
 ## Why can you feel comfortable using it, and what is better left out?
 

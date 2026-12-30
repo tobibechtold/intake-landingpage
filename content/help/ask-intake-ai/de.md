@@ -32,9 +32,9 @@ steps:
       alt: "Textfeld mit der Frage „Was kann ich heute noch essen?“, rechts darin der Pfeil zum Abschicken."
 ---
 
-Danach geht es schneller: Tipp auf das Feld „Frag Intake AI“ über den Tabs, siehe [Das Feld „Frag Intake AI“](/hilfe/intake-ai-feld).
+Danach geht es schneller: Tipp auf das Feld „Frag Intake AI“ unten in der App, siehe [Das Feld „Frag Intake AI“](/hilfe/intake-ai-feld).
 
-Nach „Nicht jetzt“ kannst du weiter Mahlzeiten per Foto und Text schätzen und in der Lebensmittelsuche Nährwerttabellen scannen. Auch dafür geht dein Foto oder Text über unseren Server an OpenAI. Deshalb fragt Intake mit dem Abo vor der ersten Schätzung noch einmal, und ohne deine Zustimmung wird darüber nichts geschätzt. Ändern kannst du das jederzeit in den Intake-AI-Einstellungen.
+Nach „Nicht jetzt“ kannst du weiter Mahlzeiten per Foto und Text schätzen und in der Lebensmittelsuche Nährwerttabellen scannen. Auch dafür geht dein Foto oder Text über unseren Server an OpenAI. Deshalb fragt Intake mit dem Abo vor der ersten Schätzung noch einmal, und ohne deine Zustimmung wird darüber nichts geschätzt. Den Assistenten schaltest du jederzeit in den Intake-AI-Einstellungen mit „Intake-AI-Assistent“ ein oder aus.
 
 ## Was du fragen kannst
 

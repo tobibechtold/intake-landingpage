@@ -10,7 +10,7 @@ related:
 
 ## Turn on tips
 
-When Intake notices something for the first time, it shows you and asks: “Should I give you tips in the future when I notice something?” You answer “Yes, please” or “No, thanks”. It only asks once. You can turn tips on and off in the Intake AI settings at any time.
+When Intake notices something for the first time, it shows you and asks: “Should I give you tips in the future when I notice something?” You answer “Yes, please” or “No, thanks”. It only asks once. You can turn tips on and off in the Intake AI settings at any time. If you turn off “Intake AI assistant” there, tips and “Your day” are off too.
 
 ## What tips are about
 

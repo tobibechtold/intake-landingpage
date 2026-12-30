@@ -99,8 +99,11 @@ describe('data page', () => {
   it('says that estimates need a yes of their own, which turns on nothing else', () => {
     expect(de).toMatch(/^- \*\*Nur Schätzungen:\*\*.*Dein Tag“ und Gesundheitsdaten aus\. Ohne deine Zustimmung wird über das Abo nichts geschätzt\.$/m);
     expect(en).toMatch(/^- \*\*Estimates only:\*\*.*health data stay off\. Without your consent, nothing is estimated through the subscription\.$/m);
-    expect(de).toMatch(/Widerrufst du dort deine Zustimmung, gilt das für Fragen und Schätzungen/);
-    expect(en).toMatch(/withdraw your consent there, that covers questions and estimates/);
+  });
+
+  it('says what each switch does: the assistant, the consent for both, and the field that changes no consent', () => {
+    expect(de).toMatch(/^- \*\*Ausschalten:\*\*.*„Intake-AI-Assistent“ schaltest du Fragen, Tipps und „Dein Tag“ aus\. Hast du Schätzungen einzeln zugestimmt, gilt das weiter\. .*„Zustimmung widerrufen“ nimmst du beides zurück.*„Feld in der Leiste“.*ändert nichts an deiner Zustimmung\.$/m);
+    expect(en).toMatch(/^- \*\*Turning it off:\*\*.*“Intake AI assistant” turns off questions, tips and “Your day”\. If you agreed to estimates separately, that still applies\. .*“Withdraw consent” takes back both.*changes nothing about your consent\.$/m);
   });
 
   it('names the abilities Intake AI may suggest: at most three, only names, only after consent', () => {

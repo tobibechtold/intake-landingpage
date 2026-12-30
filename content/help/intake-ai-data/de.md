@@ -97,7 +97,7 @@ Nein, nie. OpenAI darf das nur, wenn wir es freigeben, und das haben wir nicht.
 - **Nur Schätzungen:** Hast du nicht auf „Ausprobieren“ getippt, fragt Intake vor der ersten Schätzung mit dem Abo, ob dein Foto oder Text über unseren Server an OpenAI gehen darf, auch bei Nährwerttabellen. Tippst du auf „Zustimmen“, bleiben Fragen, Tipps, „Dein Tag“ und Gesundheitsdaten aus. Ohne deine Zustimmung wird über das Abo nichts geschätzt.
 - **Gewicht, Aktivitäten und Kalorienverbrauch, Tipps, „Dein Tag“:** Am Anfang aus. Ohne deine Freigabe senden wir deine Aktivitäten und deinen Kalorienverbrauch nicht. Aus den Zahlen der Woche lassen sich Aktivitätskalorien aber manchmal ausrechnen. Was du selbst über dein Gewicht schreibst, geht trotzdem mit.
 - **Notizen und Unterhaltungen:** Notizen kannst du ansehen, ändern und löschen. Löschen kannst du auch einzelne Fragen mit ihrer Antwort, ganze Unterhaltungen oder alle. Gelöscht wird auf deinem Handy, bei OpenAI gelten die 30 Tage von oben.
-- **Ausschalten:** Jederzeit in den Intake-AI-Einstellungen. Widerrufst du dort deine Zustimmung, gilt das für Fragen und Schätzungen.
+- **Ausschalten:** Jederzeit in den Intake-AI-Einstellungen. Mit „Intake-AI-Assistent“ schaltest du Fragen, Tipps und „Dein Tag“ aus. Hast du Schätzungen einzeln zugestimmt, gilt das weiter. Sonst fragt Intake vor der nächsten Schätzung mit dem Abo. Mit „Zustimmung widerrufen“ nimmst du beides zurück, für Fragen und für Schätzungen mit dem Abo. „Feld in der Leiste“ blendet nur das Feld ein oder aus und ändert nichts an deiner Zustimmung.
 
 ## Warum kannst du das beruhigt nutzen, und was lässt du besser weg?
 
