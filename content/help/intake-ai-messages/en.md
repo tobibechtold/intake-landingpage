@@ -1,7 +1,7 @@
 ---
 id: intake-ai-messages
 title: "Tips and “Your day”"
-short: "From version 2.9: If you like, Intake AI gives you tips and shows on Today what still fits. Both are off at first and part of the Intake AI subscription, your own API key isn’t enough."
+short: "From version 2.9: If you like, Intake AI gives you tips and shows on Today what fits the moment. Both are off at first and part of the Intake AI subscription, your own API key isn’t enough."
 related:
   - intake-ai-field
   - edit-today-page
@@ -35,9 +35,17 @@ Your reminders for meals, water and fasting carry on as before.
 
 ## “Your day” on Today
 
-“Your day” shows on Today what is left, and one idea that fits. You show, hide and move the section like any other under [Customize Today](/en/help/edit-today-page). The setting only applies to this device.
+“Your day” shows you one thing on Today that fits the moment:
 
-The idea is refreshed after you log a meal, three times a day at most. If you’re over your goal, “Your day” shows no calories.
+- **Before a usual meal:** what you normally eat, as long as the meal isn’t logged yet.
+- **After you log something:** an idea for the next meal. Intake asks for a new one three times a day at most.
+- **In the evening:** something that went well today.
+
+If there’s nothing to show right now, a small note there tells you to just keep logging.
+
+“Your day” is off at first. You turn the section on at the very bottom of Today under “Edit Today Page” and move it there too, see [Customize Today](/en/help/edit-today-page). The setting only applies to this device.
+
+If you turn off the assistant, “Your day” goes off too. When you use the assistant again later, turn “Your day” on again under “Edit Today Page”.
 
 ## What is sent for this
 
