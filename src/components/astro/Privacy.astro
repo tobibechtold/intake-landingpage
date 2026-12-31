@@ -96,6 +96,8 @@ const title = lang === 'de' ? "Datenschutzerklärung" : "Privacy Policy";
             <p>Reichst du ein Produkt oder eine Korrektur ein oder meldest ein Problem, speichert unser Server deine Angaben dazu, zum Beispiel Name, Marke, Barcode, Nährwerte, Portionen und deine Notiz, dazu Sprache, Zeitpunkt und die ID deines Kontos ohne Namen.</p>
             <p>Findet die App einen gescannten Barcode nicht in unserer Datenbank, kann sie ihn direkt bei Open Food Facts suchen. Open Food Facts sieht dabei den Barcode und die IP-Adresse deines Handys. Unser Server speichert den fehlenden Barcode mit Sprache, Land und der ID deines Kontos ohne Namen, damit wir das Produkt ergänzen können.</p>
             <p>Rechtsgrundlage ist unser berechtigtes Interesse, die Lebensmittel-Datenbank richtig und vollständig zu halten (Art. 6 Abs. 1 f DSGVO).</p>
+            <p>Auf Android liest die App Barcodes mit ML Kit, einem Baustein von Google. Das Bild wird auf deinem Handy ausgewertet. Weder das Bild noch der gelesene Barcode gehen dabei an Google. ML Kit sendet aber technische Angaben an Google: Hersteller, Modell und Android-Version deines Handys, Name und Version der App, eine Kennung für diese Installation, wie schnell das Lesen lief, Format und Größe der Bilder, Ereignisse wie das Starten und Lesen und Fehlercodes. Wie bei jeder Verbindung sieht Google dabei auch die IP-Adresse deines Handys. Die Kennung soll laut Google weder dich noch dein Handy eindeutig erkennbar machen.</p>
+            <p>Google nutzt diese Angaben, um ML Kit zu messen, Fehler zu beheben, es zu verbessern und Missbrauch zu erkennen. Rechtsgrundlage ist unser berechtigtes Interesse, Barcodes zuverlässig und direkt auf dem Handy zu lesen (Art. 6 Abs. 1 f DSGVO). Google kann die Angaben auch außerhalb der EU verarbeiten, zum Beispiel in den USA. Dafür stützt sich Google auf Angemessenheitsbeschlüsse der EU-Kommission und, wo keiner gilt, auf die Standardvertragsklauseln der EU, siehe <a href="https://policies.google.com/privacy/frameworks" class="text-primary hover:underline">Googles Angaben zur Übermittlung</a>. Mehr steht in der <a href="https://policies.google.com/privacy" class="text-primary hover:underline">Datenschutzerklärung von Google</a>.</p>
           </section>
 
           <section class="space-y-3">
@@ -140,7 +142,7 @@ const title = lang === 'de' ? "Datenschutzerklärung" : "Privacy Policy";
           <section class="space-y-3">
             <h2 class="text-xl font-semibold text-foreground">5. Weitergabe an Dritte</h2>
             <p>
-              Intake gibt keine personenbezogenen Daten an Dritte weiter, außer wenn dies für die Funktion erforderlich ist (z.B. Apple iCloud, Google Drive oder Health-Plattformen) oder gesetzlich vorgeschrieben ist.
+              Intake gibt keine personenbezogenen Daten an Dritte weiter, außer wenn dies für die Funktion erforderlich ist (z.B. Apple iCloud, Google Drive oder Health-Plattformen) oder gesetzlich vorgeschrieben ist. Auf Android sendet außerdem der Barcode-Leser technische Angaben an Google, siehe Abschnitt 2e.
             </p>
             <p>Für das Intake-AI-Abo laufen Anfragen über unseren Server. Er gibt sie nur an OpenAI weiter, die Firma hinter ChatGPT. Das gilt für Schätzungen und ab Version 2.9 auch für Fragen, Tipps und „Dein Tag“.</p>
             <p>Bei Anfragen an Intake AI geben wir Name, E-Mail-Adresse, Konto-ID, Installations-ID, Abo-Nummer und die IP-Adresse deines Handys nicht an OpenAI weiter. Was du schreibst oder auf einem Foto zeigst, kann aber verraten, wer du bist.</p>
@@ -166,15 +168,36 @@ const title = lang === 'de' ? "Datenschutzerklärung" : "Privacy Policy";
           </section>
 
           <section class="space-y-3">
-            <h2 class="text-xl font-semibold text-foreground">7. Daten löschen</h2>
-            <p>Du kannst Daten löschen durch:</p>
+            <h2 id="daten-loeschen" class="scroll-mt-28 text-xl font-semibold text-foreground">7. Daten löschen</h2>
+            <p>So lässt du Daten löschen, die unser Server von der App Intake (Anbieter: Tobias Bechtold) gespeichert hat:</p>
+            <ol class="list-decimal list-inside space-y-1 ml-2">
+              <li>Schreib eine E-Mail an <a href="mailto:support@getintake.de" class="text-primary hover:underline">support@getintake.de</a> und sag uns, welche Daten aus Intake wir löschen sollen.</li>
+              <li>Schreib dazu, was wir brauchen, um sie zu finden, siehe unten. Name und E-Mail-Adresse speichern wir nicht mit diesen Daten, danach können wir also nicht suchen.</li>
+              <li>Wir suchen die Daten und löschen, was wir damit finden.</li>
+            </ol>
+            <h3 class="text-base font-medium leading-7 tracking-normal text-foreground">Was wir auf Anfrage löschen, und was wir dafür brauchen</h3>
+            <ul class="list-disc list-inside space-y-1 ml-2">
+              <li>Nutzungseinträge von Intake AI: Damit wir sie finden, brauchen wir deine Abo-Nummer. Schick uns dafür die Bestellnummer aus der Kaufbestätigung, die du von Apple oder Google per E-Mail bekommen hast, dann suchen wir die Abo-Nummer heraus. In der App kannst du diese Einträge nicht selbst löschen.</li>
+              <li>Eingereichte Produkte, Korrekturen, gemeldete Probleme und fehlende Barcodes: das Produkt oder den Barcode und wann du es eingereicht, gemeldet oder gescannt hast.</li>
+              <li>Gemeldete Antworten von Intake AI: den Text der Antwort oder deines Kommentars und wann du die Meldung geschickt hast.</li>
+            </ul>
+            <h3 class="text-base font-medium leading-7 tracking-normal text-foreground">Was bleibt, und wie lange</h3>
+            <ul class="list-disc list-inside space-y-1 ml-2">
+              <li>Ohne deine Anfrage löschen wir Nutzungseinträge nach 13 Monaten, das Ergebnis von Schätzungen und Scans innerhalb von 24 Stunden und gemeldete Antworten nach 90 Tagen. Eingereichte Produkte, Korrekturen, gemeldete Probleme und fehlende Barcodes löschen wir nicht automatisch.</li>
+              <li>In Sicherungskopien unserer Datenbank kann Gelöschtes noch etwa eine Woche länger liegen.</li>
+              <li>Produktdaten, die wir schon in unsere Lebensmittel-Datenbank übernommen haben, zum Beispiel Name und Nährwerte, bleiben dort.</li>
+              <li>Suchwörter speichern wir ohne Konto-ID und Installations-ID, wir können sie dir also nicht zuordnen. Sie bleiben bis zu etwa sieben Monate.</li>
+              <li>Das Konto ohne Namen, zu dem auch die IP-Adresse der Anmeldung gehören kann, und die Angaben zur Installationsquelle (Abschnitt 6) löschen wir bisher nicht automatisch.</li>
+              <li>OpenAI kann Anfragen und Antworten bis zu 30 Tage aufbewahren, in Ausnahmen länger, siehe Abschnitt 4.</li>
+            </ul>
+            <h3 class="text-base font-medium leading-7 tracking-normal text-foreground">Was du selbst löschen kannst</h3>
+            <p>Daten auf deinem Gerät und in deiner Cloud löschst du durch:</p>
             <ul class="list-disc list-inside space-y-1 ml-2">
               <li>Löschen von App-Einträgen in der App (falls angeboten)</li>
               <li>Deinstallation der App (lokale Daten)</li>
               <li>Deaktivieren von iCloud Sync oder des Google-Drive-Backups (Cloud-Datenverwaltung über die jeweilige Plattform)</li>
             </ul>
             <p>Notizen und Unterhaltungen mit Intake AI (ab Version 2.9): Notizen kannst du in der App ansehen, ändern und löschen, Unterhaltungen einzeln oder alle auf einmal löschen.</p>
-            <p>Nutzungseinträge kannst du in der App nicht selbst löschen. Möchtest du, dass wir sie löschen, schreib uns an <a href="mailto:support@getintake.de" class="text-primary hover:underline">support@getintake.de</a>. Damit wir sie finden, brauchen wir deine Abo-Nummer. Schick uns dafür die Bestellnummer aus der Kaufbestätigung, die du von Apple oder Google per E-Mail bekommen hast, dann suchen wir die Abo-Nummer heraus.</p>
           </section>
 
           <section class="space-y-3">
@@ -275,6 +298,8 @@ const title = lang === 'de' ? "Datenschutzerklärung" : "Privacy Policy";
           <p>If you submit a product or a correction or report a problem, our server stores what you enter for it, for example name, brand, barcode, nutrition, portions and your note, along with language, time and the ID of your account without a name.</p>
           <p>If the app does not find a scanned barcode in our database, it can look it up directly at Open Food Facts. Open Food Facts sees the barcode and your phone’s IP address then. Our server stores the missing barcode with language, country and the ID of your account without a name so that we can add the product.</p>
           <p>The legal basis is our legitimate interest in keeping the food database correct and complete (Art. 6(1)(f) GDPR).</p>
+          <p>On Android, the app reads barcodes with ML Kit, a component from Google. The picture is processed on your phone. Neither the picture nor the barcode read from it goes to Google in the process. But ML Kit sends technical details to Google: your phone’s manufacturer, model and Android version, the app’s name and version, an identifier for this installation, how fast the reading ran, the format and size of the pictures, events such as starting and reading, and error codes. As with any connection, Google also sees your phone’s IP address. According to Google, the identifier is not intended to uniquely identify you or your phone.</p>
+          <p>Google uses these details to measure ML Kit, fix errors, improve it and detect abuse. The legal basis is our legitimate interest in reading barcodes reliably and directly on the phone (Art. 6(1)(f) GDPR). Google can also process the details outside the EU, for example in the United States. For this, Google relies on adequacy decisions by the European Commission and, where none applies, on the EU’s standard contractual clauses, see <a href="https://policies.google.com/privacy/frameworks" class="text-primary hover:underline">Google’s information on data transfers</a>. You can find more in <a href="https://policies.google.com/privacy" class="text-primary hover:underline">Google’s privacy policy</a>.</p>
         </section>
 
         <section class="space-y-3">
@@ -315,7 +340,7 @@ const title = lang === 'de' ? "Datenschutzerklärung" : "Privacy Policy";
         <section class="space-y-3">
           <h2 class="text-xl font-semibold text-foreground">5. Sharing</h2>
           <p>
-            We do not share personal data with third parties except where required to provide the service (e.g. Apple iCloud, Google Drive, or health platform providers) or required by law.
+            We do not share personal data with third parties except where required to provide the service (e.g. Apple iCloud, Google Drive, or health platform providers) or required by law. On Android, the barcode reader also sends technical details to Google, see section 2e.
           </p>
           <p>For the Intake AI subscription, requests go through our server. It passes them on only to OpenAI, the company behind ChatGPT. This applies to estimates and, from version 2.9, also to questions, tips and “Your day”.</p>
           <p>For requests to Intake AI, we do not pass your name, email address, account ID, installation ID, subscription number or your phone’s IP address on to OpenAI. But what you write or show in a photo can reveal who you are.</p>
@@ -341,15 +366,36 @@ const title = lang === 'de' ? "Datenschutzerklärung" : "Privacy Policy";
         </section>
 
         <section class="space-y-3">
-          <h2 class="text-xl font-semibold text-foreground">7. Deleting Data</h2>
-          <p>You can delete data by:</p>
+          <h2 id="delete-data" class="scroll-mt-28 text-xl font-semibold text-foreground">7. Deleting Data</h2>
+          <p>How to have data deleted that our server has stored from the app Intake (provider: Tobias Bechtold):</p>
+          <ol class="list-decimal list-inside space-y-1 ml-2">
+            <li>Send an email to <a href="mailto:support@getintake.de" class="text-primary hover:underline">support@getintake.de</a> and tell us which data from Intake we should delete.</li>
+            <li>Include what we need to find it, see below. We do not store your name or email address with this data, so we cannot search by them.</li>
+            <li>We look for the data and delete what we find with it.</li>
+          </ol>
+          <h3 class="text-base font-medium leading-7 tracking-normal text-foreground">What we delete on request, and what we need for it</h3>
+          <ul class="list-disc list-inside space-y-1 ml-2">
+            <li>Usage records of Intake AI: To find them, we need your subscription number. Send us the order number from the receipt that Apple or Google emailed you, and we will look up the subscription number with it. You cannot delete these records in the app yourself.</li>
+            <li>Submitted products, corrections, reported problems and missing barcodes: the product or the barcode and when you submitted, reported or scanned it.</li>
+            <li>Reported answers from Intake AI: the text of the answer or of your comment and the time you sent the report.</li>
+          </ul>
+          <h3 class="text-base font-medium leading-7 tracking-normal text-foreground">What is kept, and for how long</h3>
+          <ul class="list-disc list-inside space-y-1 ml-2">
+            <li>Without a request from you, we delete usage records after 13 months, the results of estimates and scans within 24 hours and reported answers after 90 days. We do not delete submitted products, corrections, reported problems and missing barcodes automatically.</li>
+            <li>Backup copies of our database can still hold deleted data for about another week.</li>
+            <li>Product data we have already added to our food database, for example name and nutrition, stays there.</li>
+            <li>We store search words without account ID or installation ID, so we cannot link them to you. They stay for up to about seven months.</li>
+            <li>The account without a name, which can include the IP address of its sign-in, and the install source details (section 6) are currently not deleted automatically.</li>
+            <li>OpenAI may keep requests and answers for up to 30 days, in exceptions longer, see section 4.</li>
+          </ul>
+          <h3 class="text-base font-medium leading-7 tracking-normal text-foreground">What you can delete yourself</h3>
+          <p>You delete data on your device and in your cloud by:</p>
           <ul class="list-disc list-inside space-y-1 ml-2">
             <li>removing entries in the app (if available)</li>
             <li>uninstalling the app (local data)</li>
             <li>turning off iCloud sync or the Google Drive backup (cloud data is managed through the respective platform)</li>
           </ul>
           <p>Notes and conversations with Intake AI (from version 2.9): you can view, change and delete notes in the app, and delete conversations one by one or all at once.</p>
-          <p>You cannot delete usage records in the app yourself. If you want us to delete them, write to us at <a href="mailto:support@getintake.de" class="text-primary hover:underline">support@getintake.de</a>. To find them, we need your subscription number. Send us the order number from the receipt that Apple or Google emailed you, and we will look up the subscription number with it.</p>
         </section>
 
         <section class="space-y-3">
