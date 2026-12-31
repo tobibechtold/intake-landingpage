@@ -1,5 +1,6 @@
 ---
 import Header from '@/components/astro/Header.astro';
+import OfferBar from '@/components/astro/OfferBar.astro';
 import Footer from '@/components/astro/Footer.astro';
 import { pageProps } from '@/lib/pageSeo';
 import type { Language } from '@/i18n/translations';
@@ -15,12 +16,15 @@ import type { Language } from '@/i18n/translations';
  */
 interface Props {
   route: string;
+  /** Landing pages carry the offer bar above the header; legal, help, press and recipe pages don't. */
+  offer?: boolean;
 }
 
-const { route } = Astro.props;
+const { route, offer = false } = Astro.props;
 const { lang, alternateHref } = pageProps(route);
 ---
 <div class="flex min-h-screen flex-col">
+  {offer && <OfferBar lang={lang as Language} />}
   <Header lang={lang as Language} alternateHref={alternateHref} />
   <slot />
   <Footer lang={lang as Language} />

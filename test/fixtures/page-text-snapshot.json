@@ -1,47 +1,47 @@
 {
   "/": {
-    "words": 1082,
-    "sha": "74b0721fc478fdeb"
+    "words": 1140,
+    "sha": "6e1989a971e9ea61"
   },
   "/404": {
     "words": 70,
     "sha": "69fd7d53bbe37121"
   },
   "/en": {
-    "words": 1151,
-    "sha": "ade62a0e1ebeac84"
+    "words": 1219,
+    "sha": "ebe901240f22795e"
   },
   "/en/calorie-counter-no-subscription": {
-    "words": 289,
-    "sha": "94f47f0a3748a45e"
+    "words": 357,
+    "sha": "f7a91002d2203f5c"
   },
   "/en/calorie-tracker-no-account": {
-    "words": 298,
-    "sha": "0ae74fd7570d88af"
+    "words": 366,
+    "sha": "dfbb7d4fd9139418"
   },
   "/en/comparisons": {
-    "words": 253,
-    "sha": "96bca70dcc0d4f29"
+    "words": 321,
+    "sha": "84a2cbf751932524"
   },
   "/en/comparisons/fddb-alternative": {
-    "words": 459,
-    "sha": "22d307dbd8064000"
+    "words": 527,
+    "sha": "abe8da89a3612574"
   },
   "/en/comparisons/yazio-alternative": {
-    "words": 475,
-    "sha": "02732f93c83bf7db"
+    "words": 543,
+    "sha": "444c6a56a5620086"
   },
   "/en/features": {
-    "words": 568,
-    "sha": "bfa5bb5f7f32b820"
+    "words": 636,
+    "sha": "025f7f482cace3ee"
   },
   "/en/help": {
     "words": 1325,
     "sha": "f1bc9f741d05290b"
   },
   "/en/intake-ai": {
-    "words": 681,
-    "sha": "8f0ee219889d866d"
+    "words": 749,
+    "sha": "d334ba76a25a7396"
   },
   "/en/press": {
     "words": 771,
@@ -216,24 +216,24 @@
     "sha": "47ff0e7506158bef"
   },
   "/funktionen": {
-    "words": 515,
-    "sha": "98e5246d77cb0525"
+    "words": 573,
+    "sha": "97617fcbba2475ae"
   },
   "/hilfe": {
     "words": 1175,
     "sha": "8fec8a4b4fdee854"
   },
   "/intake-ai": {
-    "words": 643,
-    "sha": "0f53cf07ff11d346"
+    "words": 701,
+    "sha": "331375c2d7934794"
   },
   "/kalorien-tracker-ohne-konto": {
-    "words": 295,
-    "sha": "10f4628ee3e3d9ea"
+    "words": 353,
+    "sha": "449bad1c42008ff1"
   },
   "/kalorienzaehler-ohne-abo": {
-    "words": 286,
-    "sha": "aaf6e846cfc9df6b"
+    "words": 344,
+    "sha": "cc1b25824c2dcd22"
   },
   "/presse": {
     "words": 698,
@@ -252,16 +252,16 @@
     "sha": "3bf75216a61cc0c0"
   },
   "/vergleiche": {
-    "words": 255,
-    "sha": "f70510e633097b34"
+    "words": 313,
+    "sha": "de44246f3a6a22d0"
   },
   "/vergleiche/fddb-alternative": {
-    "words": 432,
-    "sha": "c83c526d614b7a21"
+    "words": 490,
+    "sha": "a22ab31dfe62cc66"
   },
   "/vergleiche/yazio-alternative": {
-    "words": 417,
-    "sha": "5a77b7bf8c7f45d5"
+    "words": 475,
+    "sha": "c7c6a4e7c1a2f947"
   },
   "/whats-new": {
     "words": 3022,

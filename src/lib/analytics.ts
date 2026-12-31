@@ -43,7 +43,7 @@ export const initAnalytics = (): Promise<PostHog | null> => {
   return initPromise;
 };
 
-export type CtaLocation = "hero" | "cta" | "footer" | "navbar";
+export type CtaLocation = "hero" | "cta" | "footer" | "navbar" | "new-year-offer";
 
 export const trackStoreCtaClick = async (
   platform: "ios" | "android" | "unknown",

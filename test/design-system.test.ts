@@ -99,8 +99,11 @@ describe('Refined Dark design system', () => {
 describe('CSS layer ordering', () => {
   const css = () => {
     const dir = 'dist/_astro';
-    const file = readdirSync(dir).find((f) => f.endsWith('.css'))!;
-    return readFileSync(join(dir, file), 'utf8');
+    // The shared sheet: a page's own styles can be a file of their own next to it.
+    return readdirSync(dir)
+      .filter((f) => f.endsWith('.css'))
+      .map((f) => readFileSync(join(dir, f), 'utf8'))
+      .find((sheet) => sheet.includes('.btn-primary{')) ?? '';
   };
 
   it.each(['.px-0', '.px-4', '.px-6', '.w-9', '.w-full'])(

@@ -30,12 +30,31 @@ export const APP_RATING = {
 
 const locale = (lang: Language) => (lang === 'de' ? 'de-DE' : 'en-US');
 
-/** "6,99 €" in German, "$9.99" in English. */
-export const formatAppPrice = (lang: Language): string =>
+const formatPrice = (lang: Language, amount: number): string =>
   new Intl.NumberFormat(locale(lang), {
     style: 'currency',
     currency: APP_PRICE[lang].currency,
-  }).format(APP_PRICE[lang].amount);
+  }).format(amount);
+
+/** "6,99 €" in German, "$9.99" in English. */
+export const formatAppPrice = (lang: Language): string => formatPrice(lang, APP_PRICE[lang].amount);
+
+/**
+ * The New Year offer, shown only by OfferBar.astro. APP_PRICE stays the regular price, and
+ * with it every other price on the site and the structured data.
+ */
+export const OFFER = {
+  /** One moment for everybody: 7 January 2027, 00:00 in Berlin. */
+  end: '2027-01-07T00:00:00+01:00',
+  price: { de: { ios: 3.99, android: 3.99 }, en: { ios: 5.99, android: 4.99 } },
+  /** Intake AI by the month, after the free first one. The yearly plan costs less per month. */
+  aiMonthly: { de: 3.99, en: 5.99 },
+} as const;
+
+export const formatOfferPrice = (lang: Language, store: 'ios' | 'android'): string =>
+  formatPrice(lang, OFFER.price[lang][store]);
+
+export const formatAiMonthlyPrice = (lang: Language): string => formatPrice(lang, OFFER.aiMonthly[lang]);
 
 /** "4,8" in German, "4.8" in English. */
 export const formatRating = (lang: Language): string =>

@@ -1,0 +1,155 @@
+---
+import { buildLocalizedPath } from '@/lib/localeRouting';
+import { formatAiMonthlyPrice, formatAppPrice, formatOfferPrice, OFFER } from '@/lib/appFacts';
+import type { Language } from '@/i18n/translations';
+
+/**
+ * The New Year offer above the header, until OFFER.end.
+ *
+ * The page is static, so the bar waits in a <template>: without JavaScript, or once the offer
+ * is over, there is nothing to show however old the build is. The inline script puts it in
+ * before the first paint, so the page doesn't shift, and takes it away at the end.
+ *
+ * It scrolls away with the page. The header, fixed otherwise, is sticky below it (see the style).
+ */
+interface Props { lang: Language }
+const { lang } = Astro.props;
+const de = lang === 'de';
+/** Long and, for narrow phones, short. */
+const units = de ? [['T', 'T'], ['Std', 'h'], ['Min', 'm'], ['Sek', 's']] : ['d', 'h', 'm', 's'].map((unit) => [unit, unit]);
+---
+<template data-offer>
+  <aside data-offer-bar class="offer" aria-label={de ? 'Neujahrsangebot' : 'New Year offer'}>
+    <div class="container inner">
+      <div class="copy">
+        {de ? (
+          <p class="headline">Neujahrsangebot<span class="date"> bis 6. Januar</span>: Intake für <b>{formatOfferPrice(lang, 'ios')}</b> statt {formatAppPrice(lang)}.</p>
+          <p class="more">Dazu der erste Monat Intake AI kostenlos. Für neue Abos, danach {formatAiMonthlyPrice(lang)} im Monat mit dem Monatsabo, jederzeit kündbar.</p>
+        ) : (
+          <p class="headline">New Year offer<span class="date"> until January 6</span>: Intake for <b>{formatOfferPrice(lang, 'ios')}</b> on iPhone and <b>{formatOfferPrice(lang, 'android')}</b> on Android, instead of {formatAppPrice(lang)}.</p>
+          <p class="more">Plus your first month of Intake AI free. For new subscriptions, then {formatAiMonthlyPrice(lang)} a month on the monthly plan, cancel anytime.</p>
+        )}
+      </div>
+      <div class="action">
+        <p class="sr-only">{de ? 'Das Angebot endet am 7. Januar 2027 um 0:00 Uhr deutscher Zeit.' : 'The offer ends on January 7, 2027 at 12:00 a.m. German time.'}</p>
+        <p class="timer" aria-hidden="true" data-offer-timer>
+          <i>{de ? 'Noch' : 'Ends in'}</i>
+          {units.map(([long, short]) => <span><b></b><i class="long">{long}</i><i class="short">{short}</i></span>)}
+        </p>
+        <a href={`${buildLocalizedPath('home', lang)}#hero`} data-download-link data-lang={lang} data-cta-location="new-year-offer">
+          {de ? 'Zum Angebot' : 'Get the offer'}<span class="sr-only">{de ? ': Intake laden' : ': download Intake'}</span>
+        </a>
+      </div>
+    </div>
+  </aside>
+</template>
+<script is:inline define:vars={{ end: OFFER.end }}>
+  (() => {
+    const template = document.querySelector('template[data-offer]');
+    const left = () => Date.parse(end) - Date.now();
+    if (left() <= 0) return;
+    template.after(template.content.cloneNode(true));
+    const bar = document.querySelector('[data-offer-bar]');
+    const digits = bar.querySelectorAll('[data-offer-timer] b');
+    // Without motion there are no seconds, so the minutes count up to the end: 1 in the last one.
+    const step = matchMedia('(prefers-reduced-motion: reduce)').matches ? 60000 : 1000;
+    const tick = () => {
+      const ms = left();
+      if (ms <= 0) {
+        bar.remove();
+        return document.dispatchEvent(new Event('offer-over')); // the home page's headline listens
+      }
+      const seconds = Math.ceil(ms / step) * (step / 1000);
+      const values = [seconds / 86400, (seconds / 3600) % 24, (seconds / 60) % 60, seconds % 60];
+      values.forEach((value, i) => {
+        digits[i].textContent = String(Math.floor(value)).padStart(i ? 2 : 1, '0');
+      });
+      setTimeout(tick, ms % step || step);
+    };
+    tick();
+  })();
+</script>
+<style is:global>
+  .offer {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    /* White on it is 4.9:1 at the left and 6:1 at the right, and at least 4.6:1 under the shimmer. */
+    background: linear-gradient(100deg, #db0f63, #b8128c);
+    color: #fff;
+  }
+  .offer::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0 auto 0 0;
+    width: 40%;
+    background: linear-gradient(100deg, transparent, rgb(255 255 255 / .08) 40% 60%, transparent);
+    transform: translateX(-100%);
+    animation: offer-shimmer 7s 2s ease-in-out infinite;
+  }
+  @keyframes offer-shimmer {25%, 100% {transform: translateX(250%)}}
+  .offer .inner {display: grid; gap: 10px; padding-block: 12px}
+  .offer .headline {font-size: 15px; line-height: 1.35; font-weight: 500; letter-spacing: -.01em; text-wrap: pretty}
+  .offer .headline b {font-weight: 750}
+  .offer .more {margin-top: 3px; font-size: 12px; line-height: 1.4; text-wrap: pretty}
+  .offer .action {display: flex; align-items: center; justify-content: space-between; gap: 12px}
+  .offer .timer {display: flex; align-items: baseline; gap: 8px; font-size: 13px; white-space: nowrap; font-variant-numeric: tabular-nums}
+  .offer .timer i {font-style: normal}
+  .offer .timer .short {display: none}
+  .offer .timer span {display: inline-flex; align-items: baseline; gap: 4px}
+  .offer .timer b {
+    box-sizing: content-box;
+    min-width: 2ch;
+    padding: 3px 7px;
+    border-radius: 7px;
+    background: rgb(40 0 30 / .45);
+    font-size: 15px;
+    line-height: 1.25;
+    font-weight: 700;
+    text-align: center;
+  }
+  .offer .timer span:first-of-type b {min-width: 1ch}
+  .offer a {
+    flex: none;
+    padding: 7px 14px;
+    border-radius: 999px;
+    background: #fff;
+    color: #1b1118;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  /* The whole bar is the tap target. */
+  .offer a::after {content: ""; position: absolute; inset: 0}
+  .offer a:hover {background: #ffe3ee}
+  .offer a:focus-visible {outline: 2px solid #fff; outline-offset: 2px}
+  @media (max-width: 479px) {
+    .offer .date {display: none}
+    .offer .inner {padding-inline: 16px}
+    .offer .timer {gap: 6px; font-size: 12px}
+    .offer .timer b {font-size: 14px}
+  }
+  @media (max-width: 419px) {.offer .timer > i {display: none}}
+  @media (max-width: 389px) {
+    .offer .timer {gap: 5px}
+    .offer .timer .long {display: none}
+    .offer .timer .short {display: inline}
+    .offer .timer span {gap: 3px}
+    .offer .timer b {padding-inline: 6px; font-size: 13px}
+    .offer a {padding: 6px 9px; font-size: 12px}
+  }
+  @media (min-width: 900px) {
+    .offer .inner {grid-template-columns: 1fr auto; align-items: center; gap: 16px; padding-block: 11px}
+    .offer .action {gap: 14px}
+    .offer .more {font-size: 11.5px}
+  }
+  @media (min-width: 1024px) {.offer .inner {width: 90%}}
+  @media (min-width: 1360px) {.offer .headline {font-size: 16px}}
+  @media (prefers-reduced-motion: reduce) {
+    .offer .timer span:last-child {display: none}
+    .offer::before {display: none}
+  }
+  /* Below the bar the header starts in the page and then stays at the top. The negative margin
+     keeps it out of the flow like the fixed one, so the pages' own top padding still fits. */
+  [data-offer-bar] ~ header {position: sticky; margin-bottom: -76px}
+</style>

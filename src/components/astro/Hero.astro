@@ -7,19 +7,36 @@ import PhoneFrame from '@/components/astro/PhoneFrame.astro';
 
 import { PROMO_VIDEO_SOURCES_BY_LANGUAGE } from '@/lib/videoSupport';
 import { getAppStoreUrl, getGooglePlayUrl } from '@/lib/storeLinks';
-import { formatAppPrice, formatRating } from '@/lib/appFacts';
+import { formatAppPrice, formatOfferPrice, formatRating, OFFER } from '@/lib/appFacts';
 import { useT } from '@/i18n/t';
 import type { Language } from '@/i18n/translations';
 
 interface Props { lang: Language }
 const { lang } = Astro.props;
 const t = useT(lang);
+
+// What scripts/heroOffer.ts turns the price line into while the New Year offer runs. The page
+// itself is built with the regular price, like everything else.
+const [before, after] = t('heroTitleHighlight').split('{price}');
+const heroOffer = (store: 'ios' | 'android', from = '') => {
+  const price = formatOfferPrice(lang, store);
+  return {
+    before, from, price, after,
+    spoken: `${before}${from}${price}${after.replace(/\.$/, '')} ${lang === 'de' ? 'statt' : 'instead of'} ${formatAppPrice(lang)}.`,
+  };
+};
+const storesDiffer = OFFER.price[lang].ios > OFFER.price[lang].android;
+const heroOffers = {
+  ios: heroOffer('ios'),
+  android: heroOffer('android'),
+  unknown: heroOffer('android', storesDiffer ? 'from ' : ''),
+};
 const sources = PROMO_VIDEO_SOURCES_BY_LANGUAGE[lang];
 ---
 <section id="hero" class="intake-hero overflow-hidden pt-20">
   <div class="container grid lg:w-[90%] items-center gap-y-12 pb-16 pt-10 lg:pb-20 lg:pt-14 text-center md:grid-cols-[56%_44%] md:text-left">
     <div>
-      <h1>{t('heroTitle')} <span class="block text-primary">{t('heroTitleHighlight').replace('{price}', formatAppPrice(lang))}</span></h1>
+      <h1>{t('heroTitle')} <span class="block text-primary" data-hero-price data-regular={formatAppPrice(lang)} data-offer={JSON.stringify(heroOffers)}>{t('heroTitleHighlight').replace('{price}', formatAppPrice(lang))}</span></h1>
       <p class="mx-auto mt-6 max-w-md text-balance text-lg leading-relaxed text-foreground/70 md:mx-0 lg:text-xl">
         {lang === 'de' ? 'Kein Konto nötig. Deine Daten bleiben standardmäßig auf deinem Gerät.' : 'No account needed. Your data stays on your device by default.'}{' '}
         <a class="underline decoration-foreground/30 underline-offset-4 hover:text-primary" href={buildLocalizedPath('intakeAI', lang)}>Intake AI</a>{' '}
@@ -86,7 +103,64 @@ const sources = PROMO_VIDEO_SOURCES_BY_LANGUAGE[lang];
     .intake-hero{background:radial-gradient(ellipse 75% 44% at 50% 70%,#fb427322,transparent)}
   }
 </style>
+<style is:global>
+  [data-hero-price] {--from: #ff7999; --to: hsl(var(--primary)); --stop: .68}
+  [data-hero-price] :is(b, i) {font: inherit}
+  [data-hero-price] .show {white-space: nowrap; font-variant-numeric: tabular-nums}
+  /* Safari leaves text out of the line's gradient, so invisible, once it has a layer of its own
+     (position, opacity, clip-path). Only the moving parts may have one: they get plain colours. */
+  [data-hero-price] .price {display: inline-flex; flex-direction: column; align-items: center}
+  [data-hero-price] .from {
+    display: inline-block;
+    max-width: 0;
+    clip-path: inset(0);
+    white-space: pre;
+    font-size: .43em;
+    letter-spacing: -.03em;
+    opacity: 0;
+    transition: max-width .5s ease-out, opacity .4s .2s;
+  }
+  [data-hero-price]:is(.moved, .done) .from {max-width: 3em; opacity: 1}
+  [data-hero-price].done .from {clip-path: none}
+  [data-hero-price] .was {
+    font-size: max(.34em, 17px);
+    line-height: 1.1;
+    font-weight: 550;
+    letter-spacing: -.02em;
+    color: hsl(var(--muted-foreground));
+    text-decoration: line-through .09em;
+    opacity: 0;
+    transition: opacity .45s .3s, transform .6s .3s cubic-bezier(.2, .8, .2, 1);
+  }
+  [data-hero-price] .beside {display: inline-block; margin-left: .45em; transform: translateX(-.8em)}
+  [data-hero-price] .below {display: none}
+  [data-hero-price]:is(.moved, .done) .was {opacity: 1; transform: none}
+  @media (max-width: 767px) {
+    [data-hero-price] .beside {display: none}
+    [data-hero-price] .below {
+      display: block;
+      height: 0;
+      margin-top: .1em;
+      margin-bottom: -.1em;
+      transform: translateY(-.9em);
+    }
+    /* The bar is the switch, so the room for the price below is there from the first paint and
+       goes when the bar goes. */
+    [data-offer-bar] ~ main .intake-hero h1 {padding-bottom: .62em}
+  }
+  .intake-hero h1 [data-hero-price].rolling {background: none}
+  [data-hero-price].rolling .show {color: var(--to)}
+  [data-hero-price] .character {white-space: pre}
+  [data-hero-price] .digit {position: relative; display: inline-block; clip-path: inset(0 -.06em)}
+  [data-hero-price] .place {visibility: hidden}
+  [data-hero-price] .strip {position: absolute; inset: 0 auto auto 0; transition: transform .9s cubic-bezier(.3, .75, .2, 1)}
+  [data-hero-price] .strip i {display: block}
+  @media (prefers-reduced-motion: reduce) {[data-hero-price] * {transition: none !important}}
+</style>
 <script>
+  import { startHeroOffer } from '@/scripts/heroOffer';
+  startHeroOffer();
+
   const video = document.querySelector<HTMLVideoElement>('.film video');
   const toggle = document.querySelector<HTMLButtonElement>('.film button');
   if (video && toggle) {
