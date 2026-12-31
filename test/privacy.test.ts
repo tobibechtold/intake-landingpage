@@ -98,6 +98,12 @@ const points: Point[] = [
   ['a reported answer is an exception to not storing answers', storage, [/Eine Antwort speichern wir außerdem, wenn du sie uns meldest, siehe Abschnitt 2d/], [/We also store an answer if you report it to us, see section 2d/]],
   ['legal bases', processed, [/Einwilligung \(Art\. 6 Abs\. 1 a und Art\. 9 Abs\. 2 a DSGVO\)/, /Art\. 6 Abs\. 1 b/, /berechtigtes Interesse \(Art\. 6 Abs\. 1 f/], [/consent \(Art\. 6\(1\)\(a\) and Art\. 9\(2\)\(a\) GDPR\)/, /Art\. 6\(1\)\(b\)/, /legitimate interest \(Art\. 6\(1\)\(f\)/]],
   ['recipe addresses and recipe search', sharing, [/Rezept.{0,120}unser Server/, /Websuche von OpenAI/], [/recipe.{0,120}our server/i, /OpenAI’s web search/]],
+  ['what is deleted on request, and what is needed to find it', deleting,
+    [/Eingereichte Produkte, Korrekturen, gemeldete Probleme und fehlende Barcodes: das Produkt oder den Barcode und wann/, /Gemeldete Antworten von Intake AI: den Text der Antwort.{0,40}und wann/],
+    [/Submitted products, corrections, reported problems and missing barcodes: the product or the barcode and when/, /Reported answers from Intake AI: the text of the answer.{0,40}and the time/]],
+  ['what is kept after a request, and how long', deleting,
+    [/13 Monaten.*24 Stunden.*90 Tagen.*fehlende Barcodes löschen wir nicht automatisch/, /eine Woche/, /Lebensmittel-Datenbank übernommen.*bleiben dort/, /sieben Monate/, /Konto ohne Namen.*Installationsquelle.*nicht automatisch/, /30 Tage/],
+    [/13 months.*24 hours.*90 days.*missing barcodes automatically/, /another week/, /added to our food database.*stays there/, /seven months/, /account without a name.*install source.*not deleted automatically/, /30 days/]],
   ['deleting', deleting, [/Notizen/, /Unterhaltungen/, /Nutzungseintr/], [/notes/i, /conversations/i, /usage record/]],
 ];
 
@@ -121,6 +127,14 @@ describe('privacy policy', () => {
   it('never says that no product names are stored', () => {
     expect(textOf(pages.de)).not.toMatch(/speichert unser Server Produktname/);
     expect(textOf(pages.en)).not.toMatch(/not store the product name/);
+  });
+
+  it('has the addresses that the store form links to, and starts there with the steps', () => {
+    expect(pages.de).toMatch(/<h2 id="daten-loeschen"[^>]*>7\. Daten löschen<\/h2>/);
+    expect(pages.en).toMatch(/<h2 id="delete-data"[^>]*>7\. Deleting Data<\/h2>/);
+    expect(textOf(deleting.de)).toMatch(/^7\. Daten löschen So lässt du Daten löschen, .{0,40}von der App Intake \(Anbieter: Tobias Bechtold\).{0,60}Schreib eine E-Mail an support@getintake\.de/);
+    expect(textOf(deleting.en)).toMatch(/^7\. Deleting Data How to have data deleted .{0,60}from the app Intake \(provider: Tobias Bechtold\).{0,40}Send an email to support@getintake\.de/);
+    for (const html of Object.values(deleting)) expect(count(html, 'ol')).toBe(1);
   });
 
   it('links Google’s own privacy policy in both languages', () => {

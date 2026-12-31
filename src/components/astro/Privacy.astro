@@ -168,15 +168,36 @@ const title = lang === 'de' ? "Datenschutzerklärung" : "Privacy Policy";
           </section>
 
           <section class="space-y-3">
-            <h2 class="text-xl font-semibold text-foreground">7. Daten löschen</h2>
-            <p>Du kannst Daten löschen durch:</p>
+            <h2 id="daten-loeschen" class="scroll-mt-28 text-xl font-semibold text-foreground">7. Daten löschen</h2>
+            <p>So lässt du Daten löschen, die unser Server von der App Intake (Anbieter: Tobias Bechtold) gespeichert hat:</p>
+            <ol class="list-decimal list-inside space-y-1 ml-2">
+              <li>Schreib eine E-Mail an <a href="mailto:support@getintake.de" class="text-primary hover:underline">support@getintake.de</a> und sag uns, welche Daten aus Intake wir löschen sollen.</li>
+              <li>Schreib dazu, was wir brauchen, um sie zu finden, siehe unten. Name und E-Mail-Adresse speichern wir nicht mit diesen Daten, danach können wir also nicht suchen.</li>
+              <li>Wir suchen die Daten und löschen, was wir damit finden.</li>
+            </ol>
+            <h3 class="text-base font-medium leading-7 tracking-normal text-foreground">Was wir auf Anfrage löschen, und was wir dafür brauchen</h3>
+            <ul class="list-disc list-inside space-y-1 ml-2">
+              <li>Nutzungseinträge von Intake AI: Damit wir sie finden, brauchen wir deine Abo-Nummer. Schick uns dafür die Bestellnummer aus der Kaufbestätigung, die du von Apple oder Google per E-Mail bekommen hast, dann suchen wir die Abo-Nummer heraus. In der App kannst du diese Einträge nicht selbst löschen.</li>
+              <li>Eingereichte Produkte, Korrekturen, gemeldete Probleme und fehlende Barcodes: das Produkt oder den Barcode und wann du es eingereicht, gemeldet oder gescannt hast.</li>
+              <li>Gemeldete Antworten von Intake AI: den Text der Antwort oder deines Kommentars und wann du die Meldung geschickt hast.</li>
+            </ul>
+            <h3 class="text-base font-medium leading-7 tracking-normal text-foreground">Was bleibt, und wie lange</h3>
+            <ul class="list-disc list-inside space-y-1 ml-2">
+              <li>Ohne deine Anfrage löschen wir Nutzungseinträge nach 13 Monaten, das Ergebnis von Schätzungen und Scans innerhalb von 24 Stunden und gemeldete Antworten nach 90 Tagen. Eingereichte Produkte, Korrekturen, gemeldete Probleme und fehlende Barcodes löschen wir nicht automatisch.</li>
+              <li>In Sicherungskopien unserer Datenbank kann Gelöschtes noch etwa eine Woche länger liegen.</li>
+              <li>Produktdaten, die wir schon in unsere Lebensmittel-Datenbank übernommen haben, zum Beispiel Name und Nährwerte, bleiben dort.</li>
+              <li>Suchwörter speichern wir ohne Konto-ID und Installations-ID, wir können sie dir also nicht zuordnen. Sie bleiben bis zu etwa sieben Monate.</li>
+              <li>Das Konto ohne Namen, zu dem auch die IP-Adresse der Anmeldung gehören kann, und die Angaben zur Installationsquelle (Abschnitt 6) löschen wir bisher nicht automatisch.</li>
+              <li>OpenAI kann Anfragen und Antworten bis zu 30 Tage aufbewahren, in Ausnahmen länger, siehe Abschnitt 4.</li>
+            </ul>
+            <h3 class="text-base font-medium leading-7 tracking-normal text-foreground">Was du selbst löschen kannst</h3>
+            <p>Daten auf deinem Gerät und in deiner Cloud löschst du durch:</p>
             <ul class="list-disc list-inside space-y-1 ml-2">
               <li>Löschen von App-Einträgen in der App (falls angeboten)</li>
               <li>Deinstallation der App (lokale Daten)</li>
               <li>Deaktivieren von iCloud Sync oder des Google-Drive-Backups (Cloud-Datenverwaltung über die jeweilige Plattform)</li>
             </ul>
             <p>Notizen und Unterhaltungen mit Intake AI (ab Version 2.9): Notizen kannst du in der App ansehen, ändern und löschen, Unterhaltungen einzeln oder alle auf einmal löschen.</p>
-            <p>Nutzungseinträge kannst du in der App nicht selbst löschen. Möchtest du, dass wir sie löschen, schreib uns an <a href="mailto:support@getintake.de" class="text-primary hover:underline">support@getintake.de</a>. Damit wir sie finden, brauchen wir deine Abo-Nummer. Schick uns dafür die Bestellnummer aus der Kaufbestätigung, die du von Apple oder Google per E-Mail bekommen hast, dann suchen wir die Abo-Nummer heraus.</p>
           </section>
 
           <section class="space-y-3">
@@ -345,15 +366,36 @@ const title = lang === 'de' ? "Datenschutzerklärung" : "Privacy Policy";
         </section>
 
         <section class="space-y-3">
-          <h2 class="text-xl font-semibold text-foreground">7. Deleting Data</h2>
-          <p>You can delete data by:</p>
+          <h2 id="delete-data" class="scroll-mt-28 text-xl font-semibold text-foreground">7. Deleting Data</h2>
+          <p>How to have data deleted that our server has stored from the app Intake (provider: Tobias Bechtold):</p>
+          <ol class="list-decimal list-inside space-y-1 ml-2">
+            <li>Send an email to <a href="mailto:support@getintake.de" class="text-primary hover:underline">support@getintake.de</a> and tell us which data from Intake we should delete.</li>
+            <li>Include what we need to find it, see below. We do not store your name or email address with this data, so we cannot search by them.</li>
+            <li>We look for the data and delete what we find with it.</li>
+          </ol>
+          <h3 class="text-base font-medium leading-7 tracking-normal text-foreground">What we delete on request, and what we need for it</h3>
+          <ul class="list-disc list-inside space-y-1 ml-2">
+            <li>Usage records of Intake AI: To find them, we need your subscription number. Send us the order number from the receipt that Apple or Google emailed you, and we will look up the subscription number with it. You cannot delete these records in the app yourself.</li>
+            <li>Submitted products, corrections, reported problems and missing barcodes: the product or the barcode and when you submitted, reported or scanned it.</li>
+            <li>Reported answers from Intake AI: the text of the answer or of your comment and the time you sent the report.</li>
+          </ul>
+          <h3 class="text-base font-medium leading-7 tracking-normal text-foreground">What is kept, and for how long</h3>
+          <ul class="list-disc list-inside space-y-1 ml-2">
+            <li>Without a request from you, we delete usage records after 13 months, the results of estimates and scans within 24 hours and reported answers after 90 days. We do not delete submitted products, corrections, reported problems and missing barcodes automatically.</li>
+            <li>Backup copies of our database can still hold deleted data for about another week.</li>
+            <li>Product data we have already added to our food database, for example name and nutrition, stays there.</li>
+            <li>We store search words without account ID or installation ID, so we cannot link them to you. They stay for up to about seven months.</li>
+            <li>The account without a name, which can include the IP address of its sign-in, and the install source details (section 6) are currently not deleted automatically.</li>
+            <li>OpenAI may keep requests and answers for up to 30 days, in exceptions longer, see section 4.</li>
+          </ul>
+          <h3 class="text-base font-medium leading-7 tracking-normal text-foreground">What you can delete yourself</h3>
+          <p>You delete data on your device and in your cloud by:</p>
           <ul class="list-disc list-inside space-y-1 ml-2">
             <li>removing entries in the app (if available)</li>
             <li>uninstalling the app (local data)</li>
             <li>turning off iCloud sync or the Google Drive backup (cloud data is managed through the respective platform)</li>
           </ul>
           <p>Notes and conversations with Intake AI (from version 2.9): you can view, change and delete notes in the app, and delete conversations one by one or all at once.</p>
-          <p>You cannot delete usage records in the app yourself. If you want us to delete them, write to us at <a href="mailto:support@getintake.de" class="text-primary hover:underline">support@getintake.de</a>. To find them, we need your subscription number. Send us the order number from the receipt that Apple or Google emailed you, and we will look up the subscription number with it.</p>
         </section>
 
         <section class="space-y-3">
