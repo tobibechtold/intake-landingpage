@@ -79,6 +79,11 @@ const points: Point[] = [
     [/on our behalf\. Our contracting party is OpenAI Ireland Ltd\..*outside the EU.*only on the basis of the EU’s standard contractual clauses or an adequacy decision/, /Supabase.{0,60}data processing agreement.*IP address.*standard contractual clauses/]],
   ['iCloud sync is on at first, and the backups on Android', pages, [/Sync über iCloud am Anfang eingeschaltet/, /Google Drive einschalten/, /System-Backup von Android/], [/sync through iCloud is on at first/, /backup in your Google Drive/, /Android’s system backup/]],
   ['Open Food Facts for a barcode that is missing', processed, [/direkt bei Open Food Facts suchen.{0,80}IP-Adresse/], [/directly at Open Food Facts.{0,80}IP address/]],
+  ['a missing barcode on our server, with the account without a name', processed, [/Unser Server speichert den fehlenden Barcode mit Sprache, Land und der ID deines Kontos ohne Namen/], [/Our server stores the missing barcode with language, country and the ID of your account without a name/]],
+  ['the barcode reader on Android: what Google gets and what not, purpose, legal basis and transfer', processed,
+    [/Auf Android liest die App Barcodes mit ML Kit.{0,80}auf deinem Handy ausgewertet\. Weder das Bild noch der gelesene Barcode gehen dabei an Google\. .{0,200}Kennung für diese Installation.*berechtigtes Interesse, Barcodes zuverlässig.{0,60}\(Art\. 6 Abs\. 1 f DSGVO\)\. .{0,100}in den USA.*Angemessenheitsbeschlüsse.*Standardvertragsklauseln.*Datenschutzerklärung von Google/],
+    [/On Android, the app reads barcodes with ML Kit.{0,80}processed on your phone\. Neither the picture nor the barcode read from it goes to Google in the process\. .{0,200}identifier for this installation.*legitimate interest in reading barcodes reliably.{0,60}\(Art\. 6\(1\)\(f\) GDPR\)\. .{0,100}in the United States.*adequacy decisions.*standard contractual clauses.*Google’s privacy policy/]],
+  ['the barcode reader among the recipients', sharing, [/Auf Android sendet außerdem der Barcode-Leser technische Angaben an Google, siehe Abschnitt 2e/], [/On Android, the barcode reader also sends technical details to Google, see section 2e/]],
   ['legal basis for products and barcodes', processed, [/berechtigtes Interesse, die Lebensmittel-Datenbank richtig und vollständig zu halten \(Art\. 6 Abs\. 1 f DSGVO\)/], [/legitimate interest in keeping the food database correct and complete \(Art\. 6\(1\)\(f\) GDPR\)/]],
   ['the number that is needed to delete usage records', deleting, [/brauchen wir deine Abo-Nummer.*Bestellnummer aus der Kaufbestätigung/], [/need your subscription number.*order number from the receipt/]],
   ['the question before the first estimate', processed,
@@ -116,6 +121,10 @@ describe('privacy policy', () => {
   it('never says that no product names are stored', () => {
     expect(textOf(pages.de)).not.toMatch(/speichert unser Server Produktname/);
     expect(textOf(pages.en)).not.toMatch(/not store the product name/);
+  });
+
+  it('links Google’s own privacy policy in both languages', () => {
+    for (const html of Object.values(pages)) expect(html).toContain('href="https://policies.google.com/privacy"');
   });
 
   it('has a date', () => {
