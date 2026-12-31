@@ -8,6 +8,13 @@ link functions in `api/`. Read `README.md` first: it covers authoring, the conte
 - Install with `npm ci` (`package-lock.json` is the maintained lockfile).
 - After changes run `npm run build`, then `npm test`. Many tests read `dist/`, so they fail or check old output without a fresh build.
 
+## Release notes and help
+
+- Every user-facing app change gets an entry in `content/whats-new/<version>/` (`de.md` and `en.md`) for the version it ships in, under both platforms, iOS or Android. Use the same wording as the apps' in-app release notes.
+- If the change affects how something works, update the matching topics in `content/help/` (`de.md` and `en.md`), or add one if users need steps.
+- `main` is live. Content for an unreleased version goes to that version's release branch.
+- After a text change, build and check `test/fixtures/page-text-snapshot.json`; `scripts/snapshot-text.mjs` records it again.
+
 ## Related repos
 
 The iOS app, the Android app and their backend live in separate repos.
