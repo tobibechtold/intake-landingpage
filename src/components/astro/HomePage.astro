@@ -19,6 +19,7 @@ import CTA from '@/components/astro/CTA.astro';
 import Footer from '@/components/astro/Footer.astro';
 
 import Header from '@/components/astro/Header.astro';
+import OfferBar from '@/components/astro/OfferBar.astro';
 import Hero from '@/components/astro/Hero.astro';
 import Reviews from '@/components/astro/Reviews.astro';
 import ScreenshotGallery from '@/components/astro/ScreenshotGallery.astro';
@@ -31,6 +32,7 @@ const releases = await loadReleases(lang);
 <BaseLayout route={route}>
   <StructuredData schema={[softwareApplication(lang, route), organization(lang)]} />
   <div class="min-h-screen">
+    <OfferBar lang={lang} />
     <Header lang={lang} alternateHref={alternateHref} />
     <main>
       <Hero lang={lang} />

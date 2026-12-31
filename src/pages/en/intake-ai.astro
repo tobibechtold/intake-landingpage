@@ -11,7 +11,7 @@ const { lang } = pageProps(route);
 ---
 <BaseLayout route={route}>
   <StructuredData schema={softwareApplication(lang, route)} />
-  <SiteShell route={route}>
+  <SiteShell route={route} offer>
     <IntakeAIPage lang={lang} />
   </SiteShell>
 </BaseLayout>

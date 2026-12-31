@@ -16,7 +16,7 @@ const route = `/vergleiche/${slug}`;
 const { lang } = pageProps(route);
 ---
 <BaseLayout route={route}>
-  <SiteShell route={route}>
+  <SiteShell route={route} offer>
     <ComparisonDetailPage lang={lang} slug={slug!} />
   </SiteShell>
 </BaseLayout>
