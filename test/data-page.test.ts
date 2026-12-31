@@ -116,6 +116,11 @@ describe('data page', () => {
     expect(en).toMatch(/OpenAI gets the name and address of the page and the recipe with its ingredients and preparation.*compares them with the page.*stores neither the page nor the steps/);
   });
 
+  it('says what a reported answer sends, only on the tap, without the sender, and for how long', () => {
+    expect(de).toMatch(/Wenn deine App-Version „Antwort melden“ anbietet.*Antwort, der Grund, dein Kommentar.*erst mit deinem Tipp auf „Senden“.*in der EU, ohne festzuhalten, von wem sie kommt.*nach 90 Tagen/);
+    expect(en).toMatch(/If your app version offers “Report answer”.*answer, the reason, your comment.*only when you tap “Send”.*in the EU without recording who it comes from.*after 90 days/);
+  });
+
   it('makes no absolute promise', () => {
     expect(de).not.toMatch(/(?:vollständig|komplett|völlig) anonym|nicht zurückverfolg|100 ?%|absolut sicher/i);
     expect(en).not.toMatch(/(?:completely|fully|totally) anonymous|can[’']t be traced|cannot be traced|100 ?%/i);

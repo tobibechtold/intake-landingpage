@@ -85,6 +85,8 @@ If you estimate meals without the new conversations, for example if you agreed t
 
 When Intake AI reads a nutrition label in a conversation, our server neither stores nor logs the values or the answer. If you scan the label in a form you open there from a suggestion, it doesn’t store the result either. Only the search words are counted, as described above.
 
+If your app version offers “Report answer”, the answer, the reason, your comment and a few technical details such as the app version go to our server only when you tap “Send”. We store the report in the EU without recording who it comes from, use it to check and improve Intake AI and to meet the rules of the app stores, and delete it after 90 days.
+
 Backup copies of our database can still hold deleted data for about another week.
 
 ## Is it used to train AI?

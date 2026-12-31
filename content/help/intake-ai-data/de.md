@@ -85,6 +85,8 @@ Schätzt du Mahlzeiten ohne die neuen Unterhaltungen, etwa wenn du nur Schätzun
 
 Liest Intake AI in einer Unterhaltung eine Nährwerttabelle, speichert und protokolliert unser Server weder die Werte noch die Antwort. Scannst du die Tabelle in einem Formular, das du dort aus einem Vorschlag öffnest, speichert er das Ergebnis auch nicht. Nur die Suchwörter werden gezählt, wie oben beschrieben.
 
+Wenn deine App-Version „Antwort melden“ anbietet, gehen die Antwort, der Grund, dein Kommentar und wenige technische Angaben wie die App-Version erst mit deinem Tipp auf „Senden“ an unseren Server. Wir speichern die Meldung in der EU, ohne festzuhalten, von wem sie kommt, prüfen und verbessern damit Intake AI, erfüllen so die Regeln der App-Stores und löschen sie nach 90 Tagen.
+
 In Sicherungskopien unserer Datenbank kann Gelöschtes noch etwa eine Woche länger liegen.
 
 ## Wird damit eine KI trainiert?
